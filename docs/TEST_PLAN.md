@@ -97,3 +97,11 @@
 Codex 执行基础测试、模拟器测试、生成 APK 并提交证据；ChatGPT 审视真实测试结果、版本一致性与验收缺口；人工负责下载 APK、真机验证、反馈和最终确认。不得以模拟器结果替代真机结果；各任务以其冻结验收范围为准。
 
 交付审视按 [项目总规范 §7.3](PROJECT_RULES.md#73-chatgpt-五项交付审视门强制) 执行，并在对应 Issue 保留可检查的结论与证据。
+
+## 8. F1 V1.2 图片输入回归与执行边界
+
+当前 F1 范围见 [F1 输入合同](F1_INPUT_CONTRACT.md)。Main push 的默认 CI 在 Exact-HEAD、JDK 21 和严格 Configuration Cache 下只执行 Unit Tests、Lint、主源码 Kotlin 编译和 Instrumentation Kotlin 源码编译。它上传必要的 JUnit 与 Lint 报告，不运行 Emulator、不生成 APK。
+
+Instrumentation 源码应覆盖真实 MediaStore JPEG/PNG 经系统 Photo Picker 返回、结果预览/尺寸/SHA/Generation ID、选图替换、空状态和已有照片取消；真实系统相机权限拒绝、相册可用、再次授权及 CameraX 预览取消。后续 API36 手动运行还需执行 EXIF 1–8 像素方向、PhotoLoader 身份与 SHA、图片损坏/大小限制、竞争加载、Activity 重建、后台恢复和 PhotoGeometry 坐标回归。测试方法不得用 `currentPackageName` 或固定 Picker 包名判定 Picker 成功。源码编译不能替代这些系统 UI 测试的运行证据。
+
+API36 Instrumentation 与 APK 只保留在手动 `workflow_dispatch`，输入 `run_api36=false`、`build_apk=false` 为默认值；APK Job 还要求两个输入都开启并且 API36 Job 成功。本轮这些运行时任务状态必须记为 `NOT RUN`，不生成或上传 APK。人工 HUAWEI CMS-AL20 / Android 16 验收仍未完成前，Issue #4 保持打开。

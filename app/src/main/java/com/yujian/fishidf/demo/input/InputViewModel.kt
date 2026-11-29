@@ -1,6 +1,7 @@
 package com.yujian.fishidf.demo.input
 
 import android.app.Application
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -13,7 +14,16 @@ import java.io.File
 
 data class InputState(val photo: PhotoInput? = null, val loading: Boolean = false, val error: String? = null)
 
-class InputViewModel(app: Application) : AndroidViewModel(app) {
+fun interface PhotoLoadOperation {
+    suspend fun load(context: Context, uri: Uri): PhotoInput
+}
+
+class InputViewModel internal constructor(
+    app: Application,
+    private val loadPhoto: PhotoLoadOperation
+) : AndroidViewModel(app) {
+    constructor(app: Application) : this(app, PhotoLoadOperation(PhotoLoader::load))
+
     private val mutable = MutableStateFlow(InputState())
     val state = mutable.asStateFlow()
     private var job: Job? = null
@@ -22,22 +32,26 @@ class InputViewModel(app: Application) : AndroidViewModel(app) {
     fun accept(uri: Uri, ownedFile: File? = null) {
         val request = ++generation
         job?.cancel()
-        mutable.value = mutable.value.copy(loading = true, error = null)
-        job = viewModelScope.launch {
+        mutable.value = InputState(loading = true)
+        val requestJob = viewModelScope.launch {
             try {
-                val photo = PhotoLoader.load(getApplication(), uri)
+                val photo = loadPhoto.load(getApplication(), uri)
                 if (request == generation) mutable.value = InputState(photo = photo)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (request == generation) mutable.value = mutable.value.copy(loading = false, error = e.message ?: "图片读取失败")
+                if (request == generation) {
+                    mutable.value = InputState(error = e.message ?: "图片读取失败")
+                }
             }
         }
-        job?.invokeOnCompletion { ownedFile?.delete() }
+        job = requestJob
+        requestJob.invokeOnCompletion { ownedFile?.delete() }
     }
     fun reset() {
         generation++
         job?.cancel()
+        job = null
         mutable.value = InputState()
     }
     // Bitmaps are immutable by contract and owned by the state/consumers;

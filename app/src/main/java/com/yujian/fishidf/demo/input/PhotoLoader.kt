@@ -7,6 +7,8 @@ import android.graphics.Matrix
 import android.net.Uri
 import androidx.exifinterface.media.ExifInterface
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.security.MessageDigest
@@ -18,7 +20,8 @@ data class PhotoInput(
     val canonicalWidth: Int,
     val canonicalHeight: Int,
     val display: Bitmap,
-    val work: Bitmap
+    val work: Bitmap,
+    val geometry: PhotoGeometrySnapshot
 )
 
 object PhotoLoader {
@@ -28,12 +31,14 @@ object PhotoLoader {
     suspend fun load(context: Context, uri: Uri): PhotoInput = withContext(Dispatchers.IO) {
         val temp = File.createTempFile("photo-", ".input", context.cacheDir)
         try {
+            val coroutineContext = currentCoroutineContext()
             val digest = MessageDigest.getInstance("SHA-256")
             context.contentResolver.openInputStream(uri)?.use { input ->
                 temp.outputStream().use { output ->
                     val buffer = ByteArray(64 * 1024)
                     var total = 0L
                     while (true) {
+                        coroutineContext.ensureActive()
                         val n = input.read(buffer)
                         if (n < 0) break
                         total += n
@@ -52,18 +57,42 @@ object PhotoLoader {
             val sample = generateSequence(1) { it * 2 }.first {
                 maxOf(bounds.outWidth, bounds.outHeight) / it <= 4096
             }
+            coroutineContext.ensureActive()
             val raw = BitmapFactory.decodeFile(temp.path, BitmapFactory.Options().apply {
                 inSampleSize = sample
                 inPreferredConfig = Bitmap.Config.ARGB_8888
             }) ?: error("图片解码失败")
             val oriented = orient(raw, orientation)
+            coroutineContext.ensureActive()
             val display = resize(oriented, 2048)
             val work = resize(display, 1024)
-            PhotoInput(UUID.randomUUID().toString(), digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) },
-                if (swap) bounds.outHeight else bounds.outWidth,
-                if (swap) bounds.outWidth else bounds.outHeight,
-                display, work)
-        } finally { temp.delete() }
+            val generationId = UUID.randomUUID().toString()
+            val sourceSha256 = digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) }
+            val canonicalWidth = if (swap) bounds.outHeight else bounds.outWidth
+            val canonicalHeight = if (swap) bounds.outWidth else bounds.outHeight
+            val geometry = PhotoGeometry.snapshot(
+                generationId,
+                sourceSha256,
+                canonicalWidth,
+                canonicalHeight,
+                display.width,
+                display.height,
+                work.width,
+                work.height
+            )
+            coroutineContext.ensureActive()
+            PhotoInput(
+                generationId,
+                sourceSha256,
+                canonicalWidth,
+                canonicalHeight,
+                display,
+                work,
+                geometry
+            )
+        } finally {
+            temp.delete()
+        }
     }
 
     internal fun orient(bitmap: Bitmap, orientation: Int): Bitmap {

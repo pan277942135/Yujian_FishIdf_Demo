@@ -7,7 +7,7 @@
 - 项目名称：Yujian Fish ID Demo
 - 仓库：`pan277942135/Yujian_FishIdf_Demo`
 - 项目类型：轻量级 AI 鱼类识别 Demo
-- 当前状态：双源审计完成；融合架构方向已批准；F1 工程实施已进入审视阶段；后续以 Issue 实际状态为准
+- 当前状态：双源审计完成；融合架构方向已批准；F1 V1.2 四项图片输入修复正在实施；API36 与 APK 验收不在本轮 Host CI 默认范围内
 - 客户端：Android 原生
 - AI：端侧真实推理
 - 项目治理：人工负责总方向、产品/架构决策和真机验收；ChatGPT 负责总体规划、方案设计、Codex 开发指令与结果审视；Codex 负责工程实施、基础/自动化测试、模拟器测试及 APK 交付
@@ -97,6 +97,7 @@
 | M1 产品范围与用户流程冻结 | IN_PROGRESS | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
 | M1-A 双源代码与资源审计 | DONE | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[审计索引](audit/README.md) |
 | M2 技术方案与模型基线冻结 | IN_PROGRESS | [架构批准 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)；视觉/效果复用决策 [#12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)，资产归档与许可仍待完成 |
+| F1 V1.2 Android 图片输入闭环 | IN_PROGRESS | [Issue #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)；本轮执行边界为 Host 回归，API36 运行与 APK 后续手动触发 |
 | M3 核心 Demo 实现 | TODO | 依赖 M1、M2 |
 | M4 基础测试与交付 | TODO | 依赖 M3 |
 

@@ -1,37 +1,157 @@
-name: F1 Android exact HEAD
+name: F1 Android host checks
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_api36:
+        description: Run API36 emulator instrumentation
+        type: boolean
+        required: true
+        default: false
+      build_apk:
+        description: Build and upload a debug APK after API36 passes
+        type: boolean
+        required: true
+        default: false
+
 permissions:
   contents: read
+
 concurrency:
   group: f1-main
   cancel-in-progress: false
+
 jobs:
-  f1:
+  host:
+    name: Host compile, lint and unit tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Verify exact source
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Verify exact source and KVM
+      - name: Confirm Kotlin compile tasks
         run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test -e /dev/kvm
-          sudo chmod a+rw /dev/kvm
-          test -r /dev/kvm && test -w /dev/kvm
-          ls -l /dev/kvm
-          java -version
-      - name: Build and host regression
+          set -euo pipefail
+          ./gradlew :app:tasks --all --configuration-cache --configuration-cache-problems=fail > "$RUNNER_TEMP/app-tasks.txt"
+          grep -Eq '^[[:space:]]*compileDebugKotlin([[:space:]]|$)' "$RUNNER_TEMP/app-tasks.txt"
+          grep -Eq '^[[:space:]]*compileDebugAndroidTestKotlin([[:space:]]|$)' "$RUNNER_TEMP/app-tasks.txt"
+      - name: Unit tests
+        id: unit
         run: |
-          chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest --configuration-cache --configuration-cache-problems=fail -PgitSha="$GITHUB_SHA"
-      - name: API36 actual device tests
+          set -euo pipefail
+          ./gradlew :app:testDebugUnitTest --configuration-cache --configuration-cache-problems=fail -PgitSha="$GITHUB_SHA"
+      - name: Lint
+        id: lint
+        run: ./gradlew :app:lintDebug --configuration-cache --configuration-cache-problems=fail -PgitSha="$GITHUB_SHA"
+      - name: Main Kotlin compile
+        id: main_compile
+        run: ./gradlew :app:compileDebugKotlin --configuration-cache --configuration-cache-problems=fail -PgitSha="$GITHUB_SHA"
+      - name: Instrumentation Kotlin source compile
+        id: android_test_compile
+        run: ./gradlew :app:compileDebugAndroidTestKotlin --configuration-cache --configuration-cache-problems=fail -PgitSha="$GITHUB_SHA"
+      - name: Write host test report
+        if: always()
+        env:
+          UNIT_OUTCOME: ${{ steps.unit.outcome }}
+          LINT_OUTCOME: ${{ steps.lint.outcome }}
+          MAIN_COMPILE_OUTCOME: ${{ steps.main_compile.outcome }}
+          ANDROID_TEST_COMPILE_OUTCOME: ${{ steps.android_test_compile.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          result_dir = Path("app/build/test-results/testDebugUnitTest")
+          xml_files = sorted(result_dir.glob("TEST-*.xml")) if result_dir.exists() else []
+          tests = failures = errors = skipped = 0
+          for path in xml_files:
+              root = ET.parse(path).getroot()
+              cases = root.findall(".//testcase") if root.tag != "testcase" else [root]
+              tests += len(cases)
+              failures += sum(len(case.findall("failure")) for case in cases)
+              errors += sum(len(case.findall("error")) for case in cases)
+              skipped += sum(len(case.findall("skipped")) for case in cases)
+
+          steps = {
+              "unit_tests": os.environ.get("UNIT_OUTCOME", "unknown"),
+              "lint": os.environ.get("LINT_OUTCOME", "unknown"),
+              "main_kotlin_compile": os.environ.get("MAIN_COMPILE_OUTCOME", "unknown"),
+              "instrumentation_kotlin_compile": os.environ.get("ANDROID_TEST_COMPILE_OUTCOME", "unknown"),
+          }
+          counts = {
+              "source_sha": os.environ["GITHUB_SHA"],
+              "run_url": "https://github.com/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "steps": steps,
+              "unit_test_xml_files": len(xml_files),
+              "unit_tests": tests,
+              "unit_failures": failures,
+              "unit_errors": errors,
+              "unit_skipped": skipped,
+              "api36_test": "NOT RUN by Host job",
+              "instrumentation_runtime": "NOT RUN",
+              "apk_build": "NOT RUN",
+          }
+          report_dir = Path("delivery")
+          report_dir.mkdir(exist_ok=True)
+          (report_dir / "test-counts.json").write_text(json.dumps(counts, indent=2) + "\n")
+          lines = [
+              "# F1 V1.2 Host Test Report",
+              "",
+              "- Commit SHA: " + counts["source_sha"],
+              "- Exact-HEAD Actions run: " + counts["run_url"],
+              "- API36: NOT RUN by Host job",
+              "- Instrumentation runtime: NOT RUN",
+              "- APK build and delivery: NOT RUN",
+              "",
+              "| Test category | Result | Tests | Failures | Errors | Skipped |",
+              "|---|---|---:|---:|---:|---:|",
+              "| Unit Tests | " + steps["unit_tests"] + " | " + str(tests) + " | " + str(failures) + " | " + str(errors) + " | " + str(skipped) + " |",
+              "| Lint | " + steps["lint"] + " | — | — | — | — |",
+              "| Main Kotlin compile | " + steps["main_kotlin_compile"] + " | — | — | — | — |",
+              "| Instrumentation Kotlin source compile | " + steps["instrumentation_kotlin_compile"] + " | — | — | — | — |",
+          ]
+          (report_dir / "F1-test-report.md").write_text("\n".join(lines) + "\n")
+          PY
+      - name: Upload host test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: F1-host-test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.txt
+            delivery/F1-test-report.md
+            delivery/test-counts.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  api36:
+    name: Optional API36 instrumentation
+    if: github.event_name == 'workflow_dispatch' && inputs.run_api36
+    needs: host
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact source
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: API36 emulator tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -44,28 +164,46 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated
           disable-animations: true
           script: |
-            adb shell getprop ro.build.version.sdk
+            set -euo pipefail
+            test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
             test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 36
-            ./gradlew :app:connectedDebugAndroidTest -PgitSha="$GITHUB_SHA"
-      - name: Package verified F1 APK
+            ./gradlew \
+              :app:assembleDebug \
+              :app:assembleDebugAndroidTest \
+              :app:connectedDebugAndroidTest \
+              --configuration-cache \
+              --configuration-cache-problems=fail \
+              -PgitSha="$GITHUB_SHA"
+
+  apk:
+    name: Optional APK delivery
+    if: github.event_name == 'workflow_dispatch' && inputs.run_api36 && inputs.build_apk && needs.api36.result == 'success'
+    needs: [host, api36]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact source
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build and verify APK
         run: |
+          set -euo pipefail
+          ./gradlew :app:assembleDebug --configuration-cache --configuration-cache-problems=fail -PgitSha="$GITHUB_SHA"
           mkdir -p delivery
-          cp app/build/outputs/apk/debug/app-debug.apk delivery/Yujian-F1-debug.apk
-          printf '%s\n' "$GITHUB_SHA" > delivery/build_sha.txt
-          cd delivery
-          sha256sum Yujian-F1-debug.apk > SHA256SUMS
-          wc -c Yujian-F1-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk delivery/Yujian-F1-V1.2-debug.apk
+          sha256sum delivery/Yujian-F1-V1.2-debug.apk > delivery/SHA256SUMS
+          wc -c delivery/Yujian-F1-V1.2-debug.apk > delivery/apk-size.txt
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs delivery/Yujian-F1-V1.2-debug.apk > delivery/apksigner-verify.txt 2>&1
+          cat delivery/apk-size.txt
+          cat delivery/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: Yujian-F1-debug
+          name: Yujian-F1-V1.2-debug
           path: delivery/
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: F1-test-evidence
-          path: |
-            app/build/test-results/
-            app/build/reports/
-            app/build/outputs/androidTest-results/
-          if-no-files-found: warn
+          retention-days: 14

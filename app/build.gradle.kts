@@ -15,6 +15,7 @@ android {
         val sha = providers.gradleProperty("gitSha").orElse(providers.environmentVariable("GITHUB_SHA")).orElse("local-unverified").get()
         require(sha == "local-unverified" || sha.matches(Regex("[0-9a-f]{40}")))
         buildConfigField("String", "GIT_BUILD_SHA", "\"$sha\"")
+        testInstrumentationRunnerArguments["expectedGitSha"] = sha
     }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {
