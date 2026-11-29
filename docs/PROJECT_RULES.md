@@ -1,13 +1,14 @@
-# Yujian Fish ID Demo｜项目总规范 V1.3
+# Yujian Fish ID Demo｜项目总规范 V1.4
 
 > 本文件是 Yujian Fish ID Demo 的最高级项目执行规范。所有后续需求、设计、开发、测试、修复和交付任务均必须遵守。除非通过 GitHub Issue 明确提出规范变更，并先更新本文件，否则任何任务指令、临时讨论或局部文档均不得覆盖本规范。
 
 - **项目**：Yujian Fish ID Demo
 - **仓库**：https://github.com/pan277942135/Yujian_FishIdf_Demo
-- **规范版本**：V1.3
+- **规范版本**：V1.4
 - **生效日期**：2026-11-29
 - **规范状态**：ACTIVE
-- **唯一开发分支**：`main`
+- **默认主开发分支**：`main`
+- **唯一专项例外分支**：`feature/26kf-assets-and-dual-source-migration`（仅适用于 Issue #13）
 - **唯一事实来源**：本 GitHub 仓库
 
 ---
@@ -29,22 +30,25 @@ GitHub 是本项目唯一的事实来源（Single Source of Truth）。
 
 聊天记录、口头约定、外部文档、临时工作区或设计工具中的内容，均不能单独构成项目有效基线。外部工具可以辅助制作或执行，但最终有效内容、结论和证据必须及时回存 GitHub。
 
-### 1.2 Main Only：禁止分支，直接更新 main
+### 1.2 Main Only 默认规则与 26KF 专项分支例外
 
-本项目采用单分支开发：
+本项目仍以 `main` 作为唯一默认主开发线。除下述已获用户明确批准的 26KF 专项外，所有常规产品、功能、修复、文档和测试任务继续直接提交 `main`，不得自行创建其他分支或 PR。
 
-1. 所有项目变更直接提交到 `main`。
-2. **禁止创建任何开发分支、功能分支、修复分支、临时分支或长期分支。**
-3. **不使用 Pull Request 作为项目变更流程；不要求通过 PR 才能更新代码或文档。**
-4. 不进行分支合并、分支同步、分支回迁或分支间 cherry-pick。
-5. 每项变更完成必要检查后，直接在 `main` 产生 Commit。
-6. 所有任务、文档、代码、素材和测试更新均以 `main` 最新提交为准。
+**唯一获准的专项例外：**
+- GitHub Issue：[ #13｜26KF 页面资源拆解与双源实现直接迁移 V1.1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/13)
+- 专项分支：`feature/26kf-assets-and-dual-source-migration`
+- 创建基线 Main SHA：`23cf9e6d3e3e22023dfacb517a3a60965cc02afb`
+- 目标：按 `docs/26KF_ASSET_AND_DUAL_SOURCE_MIGRATION_PLAN_V1_1.md` 分阶段完成 26KF 页面资源拆解、AI Orb 和 Fish Contour 直接迁移、Runtime 集成及最终归档。
 
-如果 GitHub 仓库保护规则、权限或工具限制阻止直接更新 `main`：
-- 不得擅自改用新分支或 PR 绕过本规范。
-- 将对应 GitHub Issue 标记为 `BLOCKED`。
-- 记录阻塞原因、受影响任务和解除条件。
-- 等待用户授权调整仓库设置或提供可用的 Main 写入方式。
+该例外严格限定如下：
+1. 仅 Issue #13 中列出的 8 个 Work 及其必要测试、资源、文档和证据可以提交到该专项分支。
+2. 专项任务必须逐 Work 执行、逐 Work 审视；不得一次性执行全部路线，不得将其他无关工作混入。
+3. Main 的其他开发持续独立推进；专项分支不得直接写入、覆盖、重置或阻塞 Main。
+4. 专项分支在 P0-02 后、F5-01 前和最终合并前检查 Main 演进；如需同步，正常合并最新 Main 到专项分支并完整验证，禁止强制覆盖或丢弃提交。
+5. 只有全部专项 Work 通过审视、专项分支同步最新 Main、冲突解决和 Exact-HEAD 完整回归通过后，才允许创建唯一最终 PR 合入 `main`。未经用户明确批准不得合并。
+6. 不得创建第二条 26KF 专项分支；不得将此例外扩展为其他任务的分支权限。
+
+除上述唯一例外外，Main Only 规则继续有效。任何其他任务如遇 Main 权限或保护阻塞，必须标记 `BLOCKED` 并等待用户处理，不得自行绕过。
 
 ### 1.3 规范优先级
 
@@ -75,10 +79,10 @@ GitHub 是本项目唯一的事实来源（Single Source of Truth）。
 | ChatGPT | 总体规划、方案设计、源码只读审计、Codex 开发指令生成、测试结果审视、根因分析、下一轮优化方案及规划/设计/验收文档维护 |
 | Codex | 工程开发、基础测试、自动化回归、Hosted CI/API36 模拟器测试、Main 代码提交、生成 APK、记录校验值和测试证据 |
 
-- Codex 是生产代码、工程测试代码、构建配置和 CI 工作流的唯一实施责任方；ChatGPT 不直接改动这些文件、不承担 APK 构建，不与 Codex 同时实施同一工程任务。
+- Codex 是生产代码、工程测试代码、构建配置和 CI 工作流的唯一实施责任方；ChatGPT 不直接改动这些文件、不承担 APK 构建，不与 Codex 同时实施同一工程任务。常规任务在 `main` 实施；Issue #13 的 26KF 专项任务仅在获准专项分支实施。
 - ChatGPT 可以读取代码、CI、APK 元数据和证据；维护项目规划、设计合同、开发指令、Issue、审视及验收记录。所有有效记录即时归档 GitHub。
 - 用户批准产品与架构重大变更。ChatGPT 提案不是批准；Codex 不得自行改变冻结方向。
-- Main 写入串行：先核对远端 HEAD；已有 Codex 写入任务时不并行写 Main，先将待更新记录写入 Issue，待交接后归档文档。禁止强制覆盖、创建分支或 PR。
+- Main 写入串行：先核对远端 HEAD；已有 Codex 写入任务时不并行写 Main，先将待更新记录写入 Issue，待交接后归档文档。除 Issue #13 获准专项分支外，禁止创建分支或 PR；专项分支不得写入 Main，最终仅允许一个经批准的合并 PR。
 - Codex 自动化验证通过后进入 IN_REVIEW，ChatGPT 审视证据并提出是否进入真机验收；用户负责真机操作与反馈。凡要求真机验收的任务，未取得人工确认不得 DONE。
 - 单次闭环：人工确认目标 → ChatGPT 方案和可执行 Work 指令 → Codex 实施、测试及 APK → ChatGPT 审视 → 人工真机验证与反馈 → ChatGPT 生成下一轮修复指令，或根据实际验收记录关闭任务。
 
@@ -212,6 +216,7 @@ GitHub Issue 的 Open / Closed 表示任务是否仍在处理中；正文中的 
 - 直接在 `main` 修改和提交，不创建分支。
 - 只实现 Issue 授权范围内的内容，不擅自扩大需求或重构。
 - 代码、资源、配置、测试和文档必须保持一致。
+- 常规任务直接提交 `main`；Issue #13 的专项任务只提交 `feature/26kf-assets-and-dual-source-migration`，不得提前合入 Main。
 - Commit 信息应简明说明实际改动，建议使用 `feat:`、`fix:`、`docs:`、`test:`、`build:`、`refactor:` 前缀。
 - 不得提交密钥、访问令牌、个人隐私或其他敏感信息。
 
@@ -316,7 +321,7 @@ ChatGPT 的审视结论归档对应 Issue。模拟器验证与人工真机验证
 
 - [ ] 任务范围与验收标准已明确。
 - [ ] 实现符合本规范及当前有效产品 / 技术文档。
-- [ ] 所有相关修改已直接提交到 `main`。
+- [ ] 常规任务已直接提交到 `main`；Issue #13 专项任务已提交到获准专项分支，并在最终合并阶段通过唯一最终 PR 合入 `main`。
 - [ ] Commit SHA 已记录。
 - [ ] 受影响的文档、资源和测试已同步更新。
 - [ ] 任务要求的测试已实际执行并达到标准。
@@ -340,7 +345,7 @@ ChatGPT 的审视结论归档对应 Issue。模拟器验证与人工真机验证
 4. 在 Issue 中记录新版本和生效 Commit。
 5. 后续任务统一按新版本执行。
 
-除非本文件被正式更新，否则 Main Only、GitHub Only、Android 原生、端侧 AI、人工总控与真机验收、ChatGPT 规划设计与审视、Codex 工程实施与自动验证、五阶段研发流程、AI 真实性和测试证据纪律始终有效。
+除非本文件被正式更新，否则 Main Only（含 Issue #13 的唯一专项例外）、GitHub Only、Android 原生、端侧 AI、人工总控与真机验收、ChatGPT 规划设计与审视、Codex 工程实施与自动验证、五阶段研发流程、AI 真实性和测试证据纪律始终有效。
 
 ---
 
@@ -349,6 +354,7 @@ ChatGPT 的审视结论归档对应 Issue。模拟器验证与人工真机验证
 | 内容 | GitHub 地址 |
 | --- | --- |
 | 项目总规范（本文件） | [PROJECT_RULES.md](PROJECT_RULES.md) |
+| 26KF 专项计划 | [26KF_ASSET_AND_DUAL_SOURCE_MIGRATION_PLAN_V1_1.md](26KF_ASSET_AND_DUAL_SOURCE_MIGRATION_PLAN_V1_1.md)；[Issue #13](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/13) |
 | 项目总览 | [README.md](../README.md) |
 | 项目目标与范围 | [PROJECT.md](PROJECT.md) |
 | 产品与视觉设计 | [DESIGN.md](DESIGN.md) |
