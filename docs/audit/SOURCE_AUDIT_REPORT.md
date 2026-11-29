@@ -39,12 +39,28 @@
 | Kotlin 测试文件 | 37 | 17 |
 | Python 工具脚本 | 69 | 未发现同规模工具集 |
 | Android 主 Assets | 40 个，约 3.33 MB | 18 个，约 23.8 MB |
-| Android 主 Resources | 21 个，约 2.91 MB | 资源较少 |
+| Android 主 Resources | 21 个，2,910,004 bytes（约 2.91 MB） | 22 个，934,773 bytes（约 0.93 MB） |
 | APK / ZIP 历史归档 | 17 APK、14 ZIP | 未发现同类归档堆积 |
 
 AI Orb 的 1,261 项文件树中包含大量历史发布、视觉证据、测试截图、APK 和 ZIP；其中 Water World V2.1 子树有 713 个文件、约 982 MB。不能把整个仓库或 releases 目录复制到目标工程。
 
-Fish Mask 的代码规模更小，模型和测试资源相对集中；其诊断系统和 CI 证据归档仍然较大，不能把生成的诊断 ZIP 当作应用运行资源。
+Fish Mask 的代码规模更小，模型和测试资源相对集中；其 Android Resources 共 22 个文件、934,773 bytes，其中包括 `cinzel.ttf` 与 `plus_jakarta_sans.ttf` 两个字体。字体许可也必须在对外发布前确认。其诊断系统和 CI 证据归档仍然较大，不能把生成的诊断 ZIP 当作应用运行资源。
+
+### 3.1 构建基线
+
+| 配置 | AI Orb | Fish Mask |
+|---|---|---|
+| Gradle Wrapper | 9.3.1 | 9.3.1 |
+| Android Gradle Plugin | 9.1.1 | 9.1.1 |
+| Kotlin | 2.4.21 | 2.4.21 |
+| compileSdk | Android 36 minor API 1 | Android 36 minor API 1 |
+| minSdk / targetSdk | 24 / 36 | 24 / 36 |
+| Java source / target | 11 / 11 | 11 / 11 |
+| CI JDK | 21 | 21 |
+| namespace | `com.example` | `com.example` |
+| applicationId | `com.aistudio.aiorbdemo.vxkrmq` | `com.yujian.fishmasklab` |
+
+两者只有一个 `:app` Gradle Module。Fish 额外启用 CameraX 1.5.0、ONNX Runtime Android 1.31.1、TensorFlow Lite 2.16.1、ExifInterface 1.4.0；AI Orb 的 CameraX 依赖在当前 app Gradle 文件中未启用。
 
 ## 4. AI-Orb-Demo 代码走查
 
@@ -62,6 +78,8 @@ Fish Mask 的代码规模更小，模型和测试资源相对集中；其诊断�
 - Water World Preview：独立预览入口。
 
 Task 页面支持系统 Photo Picker / 图片 URI 选择；没有发现 CameraX 拍照链路或相机权限。TaskRecognitionDemoScreen 中的“正在识别鱼种”等文案属于演示界面状态，不代表已经执行真实分类、检测或分割。
+
+`PhotoTextureRenderer.uploadCustomPhotoBitmap(bitmap)` 已有自定义 Bitmap 上传方法，但当前 `AIOrbScene` Task 渲染路径仍调用基于内置 `fishing_photo.webp` 的 `drawPhoto(..., assetManager)`；没有发现从当前 MainActivity 的 Photo Picker / CameraX 贯通到 AIOrbScene 的完整图片上传桥接。此处是融合时的实际集成缺口。
 
 ### 4.2 Orb 与渲染系统
 
@@ -149,9 +167,9 @@ Water World 是独立的 11-pass GLES 渲染子系统，包含 47 个运动元�
 链路由三类模型组成：
 1. YOLOX-Nano ONNX：检测鱼体 ROI。
 2. SlimSAM-77 Uniform Q8 ONNX：Vision Encoder、Prompt / Mask Decoder，生成候选 Mask。
-3. 15 类 TFLite 分类器：在检测 ROI 上独立分类，和分割链路并行。
+3. 15 类 TFLite 分类器：在检测 ROI 上独立分类，和分割链路异步编排。
 
-分类器由检测完成事件触发，采用独立 TFLite Runtime；SlimSAM 采用 ONNX Runtime CPU Session。YOLOX 可选 NNAPI，但默认配置不是强制 NNAPI。SlimSAM 初始化有内存门控、Session 生命周期保护和 Embedding 缓存。当前验证基线主要是端侧 CPU 推理，不应描述为 GPU AI 推理。
+分类器由 DetectionReady 事件触发，采用独立 TFLite Runtime；SlimSAM 采用 ONNX Runtime CPU Session。API36 Instrumentation 的时间戳证明分类器在 SlimSAM 预处理之前启动，但该测试不能证明所有设备上 CPU 内核会同时并行执行。YOLOX 可选 NNAPI，但默认配置不是强制 NNAPI。SlimSAM 初始化有内存门控、Session 生命周期保护和 Embedding 缓存。当前验证基线主要是端侧 CPU 推理，不应描述为 GPU AI 推理。
 
 ### 5.3 Mask 与轮廓
 
@@ -180,14 +198,17 @@ FishSpeciesRevealPolicy 要求真实轮廓稳定后才允许进入鱼种揭晓�
 - JUnit XML：39 tests，0 failures，0 errors，0 skipped。
 - 包含 SlimSamOnnxRuntimeTest：4 张内置鱼图通过生产 EXIF Loader、Coordinator、SlimSAM Q8 和 refocus 流程。
 - 包含 RecognitionLifecycleTest：验证完整 pipeline 到 PLAYING、tap refocus、切图取消和无鱼场景。
-- API36 Instrumentation：2/2 tests PASS；真实设备环境执行 YOLOX + TFLite 4 张图片 fixture 验证，并验证分类开始顺序。
-- 该 API36 Instrumentation 不是完整 UI + Orb + SlimSAM + Result 全链路验收；融合后仍需补齐。
+- API36 Emulator Instrumentation：2/2 tests PASS；4 张固定图片均完成真实 YOLOX 检测和 TFLite 推理，结果为 3 张 SUCCESS、1 张 UNKNOWN。YOLOX 单图记录约 58–122 ms，TFLite 分类约 8–9 ms，分类端到端记录约 30–40 ms；这些仅是该 CI API36 Emulator 的观测值，不代表目标真机性能。
+- API36 Instrumentation 覆盖的是 YOLOX + TFLite 分类分支，不是 SlimSAM / Mask / Contour / Orb 的完整设备验收。
+- 另有 JUnit 的 `SlimSamOnnxRuntimeTest` 在 CI 主机测试环境中使用真实 SlimSAM Q8 ONNX，对 4 张固定图片执行生产 EXIF Loader / Coordinator / refocus 流程；不能将其表述为 API36 真机 / 模拟器验收。
+- 4 张 API36 图片中 `preset_fish` 的分类结果为 UNKNOWN，其余三张为 SUCCESS，说明 UNKNOWN 路径必须保留。
 
 CI Artifacts：
-- Debug APK ZIP：约 101.2 MB。
-- Diagnostics ZIP：约 1.49 GB。
-- Evidence ZIP：约 1.48 GB。
-- JUnit ZIP：约 18 KB。
+- Debug APK workflow artifact ZIP：101,238,352 bytes（这是包含构建产物的 ZIP，不是 APK 裸文件大小）。
+- Diagnostics ZIP：1,487,583,566 bytes。
+- Evidence ZIP：1,482,992,726 bytes。
+- JUnit ZIP：18,469 bytes。
+- API36 classifier evidence ZIP：11,739 bytes。
 
 大型 Diagnostics / Evidence ZIP 是测试输出，不是运行资源，不得复制进目标 APK。
 
@@ -198,25 +219,29 @@ CI Artifacts：
 - [Tab2 API36 Acceptance Run 46166672967](https://github.com/pan277942135/AI-Orb-Demo/actions/runs/46166672967)：FAIL。
 - [Water World Work 3 Run 46166672954](https://github.com/pan277942135/AI-Orb-Demo/actions/runs/46166672954)：FAIL。
 
-失败至少包含两类独立问题：
-1. V3.2 离线视觉 Fidelity Gate 未通过：Emerald / Sapphire / Aqua 区域分布和 decoded WebP Alpha 连续性存在未达阈值项。
-2. prepareTab2PerimeterAssets Gradle Task 执行时无法解析 sha256(byte[]) 调用。源码中存在 private static sha256 helper，但 Gradle 装饰后的 Task 运行时仍报 No signature of method；这是待修复的构建阻塞。
+失败包含相互独立的视觉 Gate 与构建阻塞：
+1. V3.2 离线视觉 Fidelity Gate 有 5 项未通过：Emerald centroid、Sapphire area / centroid、Aqua area / centroid；Decoded-WebP 360° continuity 也未通过（maxStepAlphaJump=0.28765）。
+2. Exact-HEAD V3.2 Job 的 Kotlin / JVM / Robolectric / APK assemble 步骤本身完成，但最终打包 / 校验流程再次触发 `:app:prepareTab2PerimeterAssets` 并失败。
+3. API36 Main build 在 `:app:prepareTab2PerimeterAssets` 处失败，错误为 `Could not find method sha256() for arguments [[B@...]`；API36 Emulator acceptance job 因前置构建失败而 skipped。
+4. Work 3.2 的 APK 审计阶段同样因该资源准备任务失败，最终没有通过 Exact-HEAD 交付闭环。
 
 因此，AI Orb 当前 Main 不能标记为 Exact-HEAD CI PASS，API36 也不能标记为通过。
 
 ## 7. 当前主要风险与未决项
 
-1. AI Orb 的活动 Task Tab、共享 AIOrbScene Task Perimeter 路径和 WaterWorld Preview 存在多条渲染路径；必须人工选定目标基线。
-2. AI Orb P2 能量回收 / 解体 / 揭晓只有设计合同，尚无完整运行时闭环。
-3. AI Orb 6KF KF06 检查点 7,200 ms，与同仓库 6,000 ms 总视觉合同冲突。
-4. Fish 动画窗口 2,600 ms + 轮廓稳定 1,000 ms，与 Orb 时钟是独立时间系统。
-5. Fish 的 AGSL WaterOverlayShader 与 AI Orb L1–L4 是两套独立外围光效；不能同时独立驱动，否则破坏“所有光效均由 Orb 发出”的产品因果关系。
-6. Fish 模型全部本地运行，但当前主要执行 Provider 为 CPU；YOLOX / SlimSAM / TFLite 并行会有 CPU、内存和首帧时延竞争，需要目标设备实测。
-7. Fish 分类器 15 类测试集 Top-1 Accuracy 约 81.23%、Top-3 约 94.58%、Macro-F1 约 81.30%；这是模型离线测试集指标，不等同于真实钓鱼场景准确率。
-8. YOLOX 和 TFLite 分类器的模型来源 / 再分发许可信息尚不完整；AI Orb 视觉资源也需补齐来源 / 许可记录。SlimSAM 清单声明 Apache-2.0。
-9. 两个源工程的 namespace 都是 com.example，且都包含 com.example.MainActivity；直接复制会冲突。
-10. 两个工程虽然 Gradle / Kotlin 基线接近，但 AI Orb 当前 Main 构建失败，不能以版本相同推断整合后能直接构建。
-11. Water World V2.1 的大体积场景资产和 Fish 的巨型诊断归档均不应默认纳入目标 APK。
+1. AI Orb 的活动 Task Tab 使用独立 `Tab2WaterWorldCanvas` / EGL Context；`AIOrbScene` 虽有共享完整 V3 Orb + Task Perimeter 路径，但不是当前 Main Task Tab 的实际渲染入口。
+2. `PhotoTextureRenderer` 有自定义 Bitmap 上传函数，但用户图片没有贯通到 AIOrbScene 的完整调用链。
+3. Fish Main Assets 的 SlimSAM Manifest 两个 ONNX 文件 size_bytes 与 Git Tree 实际文件大小合计相差 2,399 bytes；SHA 校验存在，但元数据需修正。
+4. AI Orb P2 能量回收 / 解体 / 揭晓只有设计合同，尚无完整运行时闭环。
+5. AI Orb 6KF KF06 检查点 7,200 ms，与同仓库 6,000 ms 总视觉合同冲突。
+6. Fish 动画窗口 2,600 ms + 轮廓稳定 1,000 ms，与 Orb 时钟是独立时间系统。
+7. Fish 的 AGSL WaterOverlayShader 与 AI Orb L1–L4 是两套独立外围光效；不能同时独立驱动，否则破坏“所有光效均由 Orb 发出”的产品因果关系。
+8. Fish 模型全部本地运行，但当前主要执行 Provider 为 CPU；分类与分割异步编排仍会竞争 CPU / 内存，需要目标设备实测。
+9. Fish 分类器 15 类测试集 Top-1 Accuracy 约 81.23%、Top-3 约 94.58%、Macro-F1 约 81.30%；这是模型离线测试集指标，不等同于真实钓鱼场景准确率。
+10. YOLOX、TFLite 分类器、Orb 视觉资源和 Fish 字体的来源 / 再分发许可信息仍需补齐；SlimSAM 清单声明 Apache-2.0。
+11. 两个源工程的 namespace 都是 `com.example`，且都包含 `com.example.MainActivity`；applicationId 不同，但直接复制仍会造成代码 / R / BuildConfig / Manifest 冲突。
+12. 两个工程 Gradle / Kotlin 基线一致，但 AI Orb 当前 Main 的资源准备任务和视觉 Gate 失败，不能以版本相同推断整合后能直接构建。
+13. Water World V2.1 的大体积场景资产和 Fish 的巨型诊断归档均不应默认纳入目标 APK。
 
 ## 8. 最终审计判断
 
