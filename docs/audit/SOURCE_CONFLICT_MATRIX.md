@@ -21,6 +21,10 @@
 | C13 | P1 | CI / 真机验收覆盖 | Fish 当前 CI 通过；API36 Instrumentation 2/2，但不是完整 Orb + Mask + Result；AI Orb 当前 Main CI 失败 | 缺少融合后完整端到端证据 | 建立新的目标仓库 CI / API36 测试合同 |
 | C14 | P1 | 诊断资源体积 | Fish CI 生成约 1.49 GB Diagnostics / Evidence ZIP | 测试归档污染资源和交付 | 只保留必要、可复现、体积受控证据 |
 | C15 | P2 | 模块粒度 / 代码职责 | Fish ViewModel 与诊断 Recorder 较大；AI Orb 包含多个历史渲染路径 | 直接迁移会把旧结构和历史负担带入新仓库 | 按人工批准的最小架构重组，不整体复制 |
+| C16 | P0 | 动态照片输入到 Orb GL 的桥接 | PhotoTextureRenderer 有 uploadCustomPhotoBitmap，但 AIOrbScene 当前 Task draw 仍走内置 fishing_photo.webp；Main Task Tab 则由 WaterWorld Canvas 接收 URI | 选中照片无法直接进入完整 V3 Orb Task 渲染路径 | 新增 GL Thread 图片上传 API，并将 PhotoPicker / CameraX 的归一化图像、photoGenerationId 和纹理身份绑定 |
+| C17 | P1 | SlimSAM Manifest 文件大小元数据 | Git Tree 两个 ONNX 实际大小合计比 slimsam_model_manifest.json 的 size_bytes 多 2,399 bytes；运行时 SHA 有校验 | 资源清单可能产生错误体积 / 资产报告，迁移后难以审计 | 复制前同步 Manifest size_bytes，并用实际文件 SHA / bytes 重新生成清单 |
+| C18 | P1 | 测试证据边界 | Fish API36 2/2 只跑 YOLOX + TFLite；SlimSAM 四图真实 ONNX 回归在 CI 主机 JUnit；没有 API36 Mask / Contour / Orb 端到端证据 | 容易把模型单项通过误判为完整设备流程通过 | 融合仓库新增 API36 完整检测 / 分类 / 分割 / 轮廓 / 能量 / Result Instrumentation |
+| C19 | P1 | 模型 / 字体 / Orb 视觉资源许可 | Fish 有 Cinzel / Plus Jakarta Sans 字体；YOLOX、TFLite、Orb 部分视觉素材缺少完整再分发证据 | 可能阻止 APK 对外发布或仓库公开 | 为每项生产资源记录来源 URL、版本、许可、归属和再分发权限；未确认项标 BLOCKED |
 
 ## 2. 关键冲突详解
 
