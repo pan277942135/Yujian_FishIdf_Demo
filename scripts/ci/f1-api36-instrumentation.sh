@@ -70,6 +70,27 @@ set -e
 cp app/build/outputs/apk/debug/app-debug.apk delivery/api36/apk/gradle-output.apk 2>/dev/null || true
 if [ -f delivery/api36/apk/gradle-output.apk ]; then
   sha256sum delivery/api36/apk/gradle-output.apk > delivery/api36/apk/gradle-output.sha256
+  set +e
+  adb install -r delivery/api36/apk/gradle-output.apk > delivery/api36/apk/install-tested-output.log 2>&1
+  install_status=$?
+  launch_status=1
+  if [ "$install_status" -eq 0 ]; then
+    adb shell monkey -p com.yujian.fishidf.demo 1 > delivery/api36/apk/launch-tested-output.log 2>&1
+    monkey_status=$?
+    if [ "$monkey_status" -eq 0 ]; then
+      for attempt in {1..20}; do
+        adb shell dumpsys activity activities > delivery/api36/apk/launch-activity-state.txt 2>&1
+        if grep -E 'mResumedActivity|topResumedActivity' delivery/api36/apk/launch-activity-state.txt | grep -Fq 'com.yujian.fishidf.demo/.MainActivity'; then
+          launch_status=0
+          break
+        fi
+        sleep 1
+      done
+    fi
+  fi
+  set -e
+  printf '%s\n' "$install_status" > delivery/api36/apk/install-exit-code.txt
+  printf '%s\n' "$launch_status" > delivery/api36/apk/launch-exit-code.txt
 fi
 adb shell pm path com.yujian.fishidf.demo | tr -d '\r' > delivery/api36/apk/installed-paths.txt || true
 index=0
@@ -84,9 +105,12 @@ while IFS= read -r installed_line; do
 done < delivery/api36/apk/installed-paths.txt
 find delivery/api36/apk -maxdepth 1 -name 'installed-*.apk' -type f -print0 | sort -z | xargs -0 -r sha256sum > delivery/api36/apk/installed-apks.sha256
 adb shell pm list instrumentation | tr -d '\r' > delivery/api36/instrumentation/installed-instrumentations.txt || true
-test_package=$(sed -n 's/^instrumentation:\([^/]*\)\/.*target=com.yujian.fishidf.demo).*/\1/p' delivery/api36/instrumentation/installed-instrumentations.txt | head -n1)
-if [ -n "$test_package" ]; then
-  adb shell run-as "$test_package" sh -c 'cd cache && tar -cf - f1-evidence' > delivery/api36/instrumentation/instrumentation-ui.tar 2> delivery/api36/instrumentation/evidence-export.log || true
+if adb pull /sdcard/Download/f1-evidence delivery/api36/instrumentation/ > delivery/api36/instrumentation/evidence-export.log 2>&1; then
+  if [ -d delivery/api36/instrumentation/f1-evidence ]; then
+    tar -cf delivery/api36/instrumentation/instrumentation-ui.tar -C delivery/api36/instrumentation/f1-evidence .
+  fi
+else
+  echo 'Could not pull shared Photo Picker and CameraX UI evidence.' >> delivery/api36/instrumentation/evidence-export.log
 fi
 adb logcat -d -v threadtime > delivery/api36/device/logcat.txt || true
 if [ -d app/build/outputs/androidTest-results ]; then cp -R app/build/outputs/androidTest-results delivery/api36/instrumentation/; fi

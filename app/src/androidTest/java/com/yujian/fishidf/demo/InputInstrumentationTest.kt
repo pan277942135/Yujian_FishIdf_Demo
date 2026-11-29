@@ -59,6 +59,7 @@ import java.security.MessageDigest
 import java.util.UUID
 import java.util.regex.Pattern
 import java.util.zip.CRC32
+import java.util.zip.DeflaterOutputStream
 
 @RunWith(AndroidJUnit4::class)
 class InputInstrumentationTest {
@@ -337,7 +338,7 @@ class InputInstrumentationTest {
         val before = photoStagingFiles(context.cacheDir)
         val tooManyPixels = File.createTempFile("photo-pixel-limit-", ".png", context.cacheDir)
         try {
-            writePngHeader(tooManyPixels, 15_000, 15_000)
+            writePng(tooManyPixels, 15_000, 15_000)
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeFile(tooManyPixels.path, bounds)
             assertEquals(15_000, bounds.outWidth)
@@ -482,7 +483,14 @@ class InputInstrumentationTest {
             val device = device()
             device.pressHome()
             device.waitForIdle()
-            device.executeShellCommand("am start -n " + rule.activity.packageName + "/.MainActivity")
+            val returnIntent = android.content.Intent(rule.activity.intent).apply {
+                addFlags(
+                    android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
+                        android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
+                )
+            }
+            InstrumentationRegistry.getInstrumentation().targetContext.startActivity(returnIntent)
             rule.waitUntil(15_000) {
                 rule.onAllNodesWithTag("photoReady").fetchSemanticsNodes().isNotEmpty()
             }
@@ -815,27 +823,42 @@ class InputInstrumentationTest {
         }
     }
 
-    private fun writePngHeader(file: File, width: Int, height: Int) {
-        val header = ByteArrayOutputStream().use { bytes ->
-            DataOutputStream(bytes).use { output ->
-                output.writeInt(13)
-                output.writeBytes("IHDR")
-                output.writeInt(width)
-                output.writeInt(height)
-                output.writeByte(8)
-                output.writeByte(6)
-                output.writeByte(0)
-                output.writeByte(0)
-                output.writeByte(0)
-            }
-            bytes.toByteArray()
+    private fun writePng(file: File, width: Int, height: Int) {
+        val compressedPixels = ByteArrayOutputStream()
+        val grayscaleRow = ByteArray(width + 1)
+        DeflaterOutputStream(compressedPixels).use { compressed ->
+            repeat(height) { compressed.write(grayscaleRow) }
         }
-        val crc = CRC32().apply { update(header, 4, 17) }
         DataOutputStream(FileOutputStream(file)).use { output ->
             output.write(byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a))
-            output.write(header)
-            output.writeInt(crc.value.toInt())
+            val ihdr = ByteArrayOutputStream().use { bytes ->
+                DataOutputStream(bytes).use { data ->
+                    data.writeInt(width)
+                    data.writeInt(height)
+                    data.writeByte(8)
+                    data.writeByte(0)
+                    data.writeByte(0)
+                    data.writeByte(0)
+                    data.writeByte(0)
+                }
+                bytes.toByteArray()
+            }
+            writePngChunk(output, "IHDR", ihdr)
+            writePngChunk(output, "IDAT", compressedPixels.toByteArray())
+            writePngChunk(output, "IEND", byteArrayOf())
         }
+    }
+
+    private fun writePngChunk(output: DataOutputStream, type: String, data: ByteArray) {
+        val typeBytes = type.toByteArray(Charsets.US_ASCII)
+        val crc = CRC32().apply {
+            update(typeBytes)
+            update(data)
+        }
+        output.writeInt(data.size)
+        output.write(typeBytes)
+        output.write(data)
+        output.writeInt(crc.value.toInt())
     }
 
     private fun photoStagingFiles(directory: File): Set<String> =
@@ -849,15 +872,18 @@ class InputInstrumentationTest {
         rule.activity.cacheDir.listFiles()?.filter { it.name.startsWith("capture-") }.orEmpty()
 
     private fun saveEvidence(name: String) {
-        val testContext = InstrumentationRegistry.getInstrumentation().context
-        val directory = File(testContext.cacheDir, "f1-evidence").apply { mkdirs() }
         val device = device()
-        device.dumpWindowHierarchy(File(directory, name + ".xml"))
-        assertTrue("screenshot for " + name, device.takeScreenshot(File(directory, name + ".png")))
-        File(directory, name + ".txt").writeText(
-            "sdk=" + android.os.Build.VERSION.SDK_INT + "\n" +
-                "model=" + android.os.Build.MODEL + "\n"
-        )
+        val directory = "/sdcard/Download/f1-evidence"
+        val xmlPath = "$directory/$name.xml"
+        val pngPath = "$directory/$name.png"
+        val ready = device.executeShellCommand("mkdir -p '$directory' && test -d '$directory' && echo READY")
+        check(ready.trim() == "READY") { "could not prepare shared evidence directory: $ready" }
+        device.executeShellCommand("uiautomator dump '$xmlPath'")
+        val xmlSaved = device.executeShellCommand("test -s '$xmlPath' && echo SAVED")
+        check(xmlSaved.trim() == "SAVED") { "window hierarchy evidence was not written: $xmlPath" }
+        device.executeShellCommand("screencap -p '$pngPath'")
+        val pngSaved = device.executeShellCommand("test -s '$pngPath' && echo SAVED")
+        check(pngSaved.trim() == "SAVED") { "screenshot evidence was not written: $pngPath" }
     }
 
     private fun sha256(bytes: ByteArray): String =

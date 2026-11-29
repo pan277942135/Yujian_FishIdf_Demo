@@ -245,6 +245,8 @@ jobs:
               if path.is_file(): apk_hashes[key] = digest(path)
           installed_apks = {p.name: digest(p) for p in sorted((root/'apk').glob('installed-*.apk'))}
           sha_match = len(apk_hashes) == 2 and len(set(apk_hashes.values())) == 1
+          install_exit = (root/'apk/install-exit-code.txt').read_text().strip() if (root/'apk/install-exit-code.txt').exists() else None
+          launch_exit = (root/'apk/launch-exit-code.txt').read_text().strip() if (root/'apk/launch-exit-code.txt').exists() else None
           missing = sorted(expected - results.keys())
           def read_json(path):
               try: return json.loads(path.read_text())
@@ -291,6 +293,8 @@ jobs:
             'instrumentation': {'xml_files': len(xmls), 'tests': tests, 'passed': sum(v == 'PASS' for v in results.values()), 'failed': failures, 'errors': errors, 'skipped': skipped, 'expected_methods': len(expected), 'missing_methods': missing, 'method_results': results},
             'picker_camera_ui_evidence': {'archive_present': archive.is_file(), 'screenshots': screenshots, 'window_hierarchy_xml': hierarchies},
             'apk_sha256': apk_hashes, 'installed_apks': installed_apks,
+            'tested_apk_reinstall_exit_code': install_exit,
+            'tested_apk_launch_exit_code': launch_exit,
             'installed_split_count': sum(name != 'installed-base.apk' for name in installed_apks),
             'gradle_installed_binary_match': sha_match,
             'host_reports_present': (root/'host/host-test-report.md').is_file(),
@@ -312,7 +316,7 @@ jobs:
               failure_class = 'BUILD_FAIL'
           elif report['emulator_job'] != 'success':
               failure_class = 'INFRA_BLOCKED'
-          elif not sha_match:
+          elif not sha_match or install_exit != '0' or launch_exit != '0':
               failure_class = 'DELIVERY_BLOCKED'
           elif screenshots == 0 or hierarchies == 0 or not report['host_reports_present']:
               failure_class = 'DELIVERY_BLOCKED'
@@ -320,13 +324,13 @@ jobs:
               failure_class = 'TEST_FAIL'
           else:
               failure_class = None
-          api_ok = report['kvm_check'] == 'success' and report['sdk_install'] == 'success' and report['hosted_environment']['kvm_access_pass'] and report['hosted_environment']['emulator_validation_classification'] == 'EMULATOR_PROFILE_VALIDATED' and report['hosted_environment']['emulator_accel_check_classification'] == 'EMULATOR_ACCEL_CHECK_PASSED' and report['emulator_job'] == 'success' and report['device']['api_level'] == '36' and report['device']['abi'] == 'x86_64' and tests == 19 and failures == errors == skipped == 0 and not missing and all(v == 'PASS' for v in results.values()) and screenshots > 0 and hierarchies > 0 and sha_match and report['host_reports_present']
+          api_ok = report['kvm_check'] == 'success' and report['sdk_install'] == 'success' and report['hosted_environment']['kvm_access_pass'] and report['hosted_environment']['emulator_validation_classification'] == 'EMULATOR_PROFILE_VALIDATED' and report['hosted_environment']['emulator_accel_check_classification'] == 'EMULATOR_ACCEL_CHECK_PASSED' and report['emulator_job'] == 'success' and report['device']['api_level'] == '36' and report['device']['abi'] == 'x86_64' and tests == 19 and failures == errors == skipped == 0 and not missing and all(v == 'PASS' for v in results.values()) and screenshots > 0 and hierarchies > 0 and sha_match and install_exit == '0' and launch_exit == '0' and report['host_reports_present']
           report['acceptance'] = 'PASS' if api_ok else 'FAIL'
           report['failure_classification'] = failure_class
           (root/'api36-test-report.json').write_text(json.dumps(report, indent=2) + '\n')
           lines = ['# F1 V1.2 API36 Runtime Acceptance', '', f"- Source SHA: `{report['source_sha']}`", f"- Exact-HEAD run: {report['run_url']}", f"- Acceptance: **{report['acceptance']}**", f"- Device: API {report['device']['api_level']}, {report['device']['abi']}, {report['device']['model']}", f"- Instrumentation: {tests}/19 actual test cases; {failures} failures, {errors} errors, {skipped} skipped", '', '| Instrumentation method | Result |', '|---|---|']
           lines += [f'| `{name}` | {results.get(name, "NOT RUN")} |' for name in sorted(expected)]
-          lines += ['', f'- Screenshots: {screenshots}; window hierarchy dumps: {hierarchies}', f'- APK hashes: `{json.dumps(apk_hashes, sort_keys=True)}`', f'- All installed APK files: `{json.dumps(installed_apks, sort_keys=True)}`', f'- Installed split APK count (excluding base): {report["installed_split_count"]}', f'- Gradle output APK equals emulator-installed base APK: {sha_match}', f'- KVM check: {report["kvm_check"]} / `{report["hosted_environment"]["kvm_classification"]}`; SDK install: {report["sdk_install"]}', f'- SDK revision delta vs Host: `{report["hosted_environment"]["sdk_revision_delta_vs_host"]["status"]}`; changes `{json.dumps(sdk_revision_changes, sort_keys=True)}`', f'- Emulator profile: `{report["hosted_environment"]["emulator_validation_classification"]}`; acceleration: `{report["hosted_environment"]["emulator_accel_check_classification"]}` (exit {report["hosted_environment"]["emulator_accel_check_exit_code"]}); selected profile: `{report["hosted_environment"]["selected_profile_id"]}`', f'- Failure classification: {failure_class or "none"}', '- See `device/`, `instrumentation/`, and `apk/` for raw evidence.']
+          lines += ['', f'- Screenshots: {screenshots}; window hierarchy dumps: {hierarchies}', f'- APK hashes: `{json.dumps(apk_hashes, sort_keys=True)}`', f'- All installed APK files: `{json.dumps(installed_apks, sort_keys=True)}`', f'- Installed split APK count (excluding base): {report["installed_split_count"]}', f'- Gradle output APK equals emulator-installed base APK: {sha_match}', f'- Tested APK reinstall / launch exit codes: `{install_exit}` / `{launch_exit}`', f'- KVM check: {report["kvm_check"]} / `{report["hosted_environment"]["kvm_classification"]}`; SDK install: {report["sdk_install"]}', f'- SDK revision delta vs Host: `{report["hosted_environment"]["sdk_revision_delta_vs_host"]["status"]}`; changes `{json.dumps(sdk_revision_changes, sort_keys=True)}`', f'- Emulator profile: `{report["hosted_environment"]["emulator_validation_classification"]}`; acceleration: `{report["hosted_environment"]["emulator_accel_check_classification"]}` (exit {report["hosted_environment"]["emulator_accel_check_exit_code"]}); selected profile: `{report["hosted_environment"]["selected_profile_id"]}`', f'- Failure classification: {failure_class or "none"}', '- See `device/`, `instrumentation/`, and `apk/` for raw evidence.']
           (root/'api36-test-report.md').write_text('\n'.join(lines) + '\n')
           if os.environ.get('GITHUB_OUTPUT'):
               with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f"acceptance={'true' if api_ok else 'false'}\n")

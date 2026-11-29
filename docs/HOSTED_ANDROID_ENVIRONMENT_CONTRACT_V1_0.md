@@ -82,3 +82,9 @@ After SDK and AVD creation and before emulator launch, the workflow runs `emulat
 - `environment-summary.md` and `SHA256SUMS`: concise status and hashes of captured evidence.
 
 Each command outcome is kept separately. A missing report or an unrun check remains `NOT RUN`; it is never converted to `PASS`.
+
+## 6. Instrumentation evidence and Tested-Binary capture
+
+Instrumentation writes system UI hierarchy XML and screenshots to the emulator's shared `/sdcard/Download/f1-evidence` directory using `uiautomator dump` and `screencap`. The API36 script pulls this directory before the emulator action shuts the device down, archives it with the JUnit XML and Logcat, and includes the raw files in `f1-api36-tested-output`. This keeps evidence available even when the Gradle connected-test task removes the instrumentation package and its private cache.
+
+After `connectedDebugAndroidTest`, the script installs the exact `app-debug.apk` copied from that same Gradle output, launches `com.yujian.fishidf.demo`, records both exit codes and the resumed activity state, then pulls the installed base APK. The evidence report requires successful install and launch and an identical SHA256 for the Gradle output and emulator-installed APK. The APK delivery job consumes that API36 artifact without rebuilding.
