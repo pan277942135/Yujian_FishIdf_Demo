@@ -1,14 +1,14 @@
 # Yujian Fish ID Demo
 
-> 轻量级 AI 鱼类识别 Demo。GitHub Only · Main Only。所有后续任务必须遵守 [项目总规范 V1.0](docs/PROJECT_RULES.md)。
+> 轻量级 AI 鱼类识别 Demo。GitHub Only · Main Only。所有后续任务必须遵守 [项目总规范 V1.1](docs/PROJECT_RULES.md)。
 
 ## 项目状态
 
-- 当前阶段：项目框架已初始化，正在冻结产品范围
+- 当前阶段：双源代码与资源审计（不进行代码整合）\n- 已冻结：Android 原生、端侧 AI、独立仓库\n- 职责：人工负责产品与架构决策；AI 负责工程实施与自动验证
 - 项目执行规范：[docs/PROJECT_RULES.md](docs/PROJECT_RULES.md)（最高优先级）
 - 开发方式：只使用 `main`，禁止创建分支，不使用 PR
 - 当前基线：GitHub 项目初始化提交
-- 当前执行任务：[Issue #1｜冻结 Demo 产品目标、核心用户流程与范围](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1)
+- 当前执行任务：[Issue #2｜双源代码与资源完整审计](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)
 - 产品功能范围：以 `docs/PROJECT.md` 为准
 - 技术实现方案：以 `docs/TECHNICAL.md` 为准
 - 测试与验收标准：以 `docs/TEST_PLAN.md` 为准
