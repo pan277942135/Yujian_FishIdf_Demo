@@ -25,14 +25,14 @@
 - **测试要求**：需要运行哪些测试
 - **交付物**：代码、文档、素材、APK 或其他产物
 
-任务状态统一使用：
+任务状态统一写在 GitHub Issue 正文顶部的 `Status` 字段：
 - TODO
 - IN_PROGRESS
 - BLOCKED
 - IN_REVIEW
 - DONE
 
-可通过 Issue 标签或 GitHub Project 字段呈现状态，但不得在仓库外另建任务台账。小型 Demo 默认以 Issues 为主，不强制建立复杂 Project 看板。
+Issue 的 Open / Closed 表示任务是否仍在处理中；`Status` 字段表示具体执行阶段。小型 Demo 默认只使用 GitHub Issues，不强制建立 Project 看板，也不依赖额外标签体系。
 
 ## 3. 分支与 Pull Request
 
