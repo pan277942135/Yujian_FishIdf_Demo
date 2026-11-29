@@ -1,10 +1,10 @@
-# Yujian Fish ID Demo｜项目总规范 V1.2
+# Yujian Fish ID Demo｜项目总规范 V1.3
 
 > 本文件是 Yujian Fish ID Demo 的最高级项目执行规范。所有后续需求、设计、开发、测试、修复和交付任务均必须遵守。除非通过 GitHub Issue 明确提出规范变更，并先更新本文件，否则任何任务指令、临时讨论或局部文档均不得覆盖本规范。
 
 - **项目**：Yujian Fish ID Demo
 - **仓库**：https://github.com/pan277942135/Yujian_FishIdf_Demo
-- **规范版本**：V1.2
+- **规范版本**：V1.3
 - **生效日期**：2026-11-29
 - **规范状态**：ACTIVE
 - **唯一开发分支**：`main`
@@ -162,6 +162,7 @@ AI Orb 不只是页面装饰，而是识别过程的视觉能量来源。必须�
 - 可验证的验收标准
 - 必须运行的测试
 - 交付物和需要更新的文档
+- ChatGPT 生成的 Codex Work 指令：Task ID、目标仓库及 Main 基线、冻结合同、明确实施范围、禁止事项、执行步骤、可验证验收标准和证据交付要求。后续执行以 GitHub 最新有效合同与 Issue 为准。
 
 小型 Demo 默认只使用 GitHub Issues 管理任务，不强制建立 GitHub Projects 看板，不在外部工具建立第二份任务表。
 
@@ -275,6 +276,22 @@ GitHub Issue 的 Open / Closed 表示任务是否仍在处理中；正文中的 
 
 测试记录至少包含：Commit SHA、测试环境、测试项、执行结果、通过 / 失败 / 未运行数量、关键日志或证据链接、未验证范围和最终结论。
 
+### 7.3 ChatGPT 五项交付审视门（强制）
+
+每轮 Codex 交付均由 ChatGPT 依据冻结合同、真实源码与可检查的测试证据独立审视，不以 Codex 的文字总结代替证据。
+
+| 审视项 | 必须核查 |
+|---|---|
+| 目标达成度 | 对照当轮 Work 指令和 Issue 逐项判定已完成、未完成及越界项 |
+| 代码质量 | 核对实际 Main Commit、改动范围、架构合同与回归风险；不直接修改工程代码 |
+| 测试质量 | 核对实际执行的构建、基础测试、API36 模拟器、适用模型及视觉验收证据；明确 PASS/FAIL/BLOCKED/NOT RUN |
+| 问题分析 | 记录遗留问题、已证实根因或待验证假设、影响与修复优先级 |
+| 下一轮决策 | 给出继续修复、进入人工真机验收或满足前置条件后推进下一阶段的明确建议 |
+
+Codex 每轮交付至少提供目标仓库 Main 完整 Commit SHA、实际 CI Run 链接及状态、已执行测试和未验证项、适用 APK 下载入口/文件大小/SHA256、必要截图/录屏/日志或 Evidence 链接。ChatGPT 核对证据与交付版本一致；如果仅文档提交导致 Main 前进，应明确证据对应的实际源码 SHA，不把旧运行宣称为新 HEAD 的通过证据。
+
+ChatGPT 的审视结论归档对应 Issue。模拟器验证与人工真机验证独立记录；用户提供真机反馈后，ChatGPT 定位问题、形成修复方案和下一轮 Codex Work 指令。未达任务验收门不得关闭 Issue 或越级启动依赖任务。人工负责最终产品方向和验收确认。
+
 ---
 
 ## 8. 版本与交付规则
@@ -340,5 +357,7 @@ GitHub Issue 的 Open / Closed 表示任务是否仍在处理中；正文中的 
 | GitHub 工作流 | [WORKFLOW.md](WORKFLOW.md) |
 | 当前产品范围冻结任务 | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
 | 双源代码与资源审计 | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2) |
+| 三方协作职责冻结 | [Issue #10](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/10) |
+| 总控合同 V1.3 审视门冻结 | [Issue #11](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/11) |
 
 **本规范是所有后续 Codex Work、代码修改、设计任务、测试任务和交付任务的共同前置条件。执行任务前必须先读取本文件。**

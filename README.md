@@ -1,6 +1,6 @@
 # Yujian Fish ID Demo
 
-> 轻量级 AI 鱼类识别 Demo。GitHub Only · Main Only。所有后续任务必须遵守 [项目总规范 V1.2](docs/PROJECT_RULES.md)。
+> 轻量级 AI 鱼类识别 Demo。GitHub Only · Main Only。所有后续任务必须遵守 [项目总规范 V1.3](docs/PROJECT_RULES.md)。
 
 ## 项目状态
 

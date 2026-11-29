@@ -1,6 +1,6 @@
 # GitHub 唯一工作流
 
-> 本文件从属于 [项目总规范 V1.2](PROJECT_RULES.md)。如有冲突，以项目总规范为准。
+> 本文件从属于 [项目总规范 V1.3](PROJECT_RULES.md)。如有冲突，以项目总规范为准。
 
 ## 1. GitHub Only
 
@@ -51,7 +51,7 @@ Issue 的 Open / Closed 表示任务是否仍在处理中；`Status` 字段表�
 2. ChatGPT 读取最新 Main、当前 Issue 和相关合同，进行方案设计、风险分析，生成可执行 Codex Work 指令并归档 Issue。
 3. Codex 核对 Main 最新 HEAD 和工作区，更新任务状态，按批准范围实施、基础测试、自动回归、Hosted CI/API36 模拟器测试。
 4. Codex 直接提交 Main，并提供实际 Commit、CI、APK 下载入口、大小、SHA256、证据及未完成项；更新 Issue 为 IN_REVIEW 或 BLOCKED。
-5. ChatGPT 只读审视源码与证据，给出通过/未通过及整改结论，不代替 Codex 修改生产/测试/构建代码。
+5. ChatGPT 按总规范 §7.3 五项强制审视门（目标达成度、代码质量、测试质量、问题分析、下一轮决策）只读审视源码与证据，并即时归档结论，不代替 Codex 修改生产/测试/构建代码。
 6. 人工下载经审视的 APK，执行约定真机验证，提供截图/视频/日志和体验反馈。
 7. ChatGPT 归档验收结果；未达标则生成下一轮 Codex 修复指令；满足全部任务验收条件才更新 DONE 并关闭。
 8. 文档和工程提交串行，不并行更新 Main；最新 HEAD 变化时重新读取，禁止强制覆盖。

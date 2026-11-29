@@ -1,6 +1,6 @@
 # 产品与视觉设计
 
-> 本文件从属于 [项目总规范 V1.2](PROJECT_RULES.md)。设计、视觉和交互任务必须遵守 GitHub Only / Main Only 规则。
+> 本文件从属于 [项目总规范 V1.3](PROJECT_RULES.md)。设计、视觉和交互任务必须遵守 GitHub Only / Main Only 规则。
 
 ## 1. 唯一设计来源
 

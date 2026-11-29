@@ -1,6 +1,6 @@
 # 技术方案
 
-> 本文件从属于 [项目总规范 V1.2](PROJECT_RULES.md)。所有技术任务必须遵守 GitHub Only / Main Only 规则。
+> 本文件从属于 [项目总规范 V1.3](PROJECT_RULES.md)。所有技术任务必须遵守 GitHub Only / Main Only 规则。
 
 ## 1. 设计原则
 

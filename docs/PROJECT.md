@@ -1,6 +1,6 @@
 # 项目定义与范围
 
-> 本文件从属于 [项目总规范 V1.2](PROJECT_RULES.md)。
+> 本文件从属于 [项目总规范 V1.3](PROJECT_RULES.md)。
 
 ## 1. 项目基本信息
 
@@ -95,7 +95,7 @@
 
 ## 7. 决策记录
 
-2026-11-29：三方职责分工 V1.2 已获人工确认，见 [Issue #10](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/10) 与项目总规范。
+2026-11-29：三方职责分工及五项交付审视门 V1.3 已获人工确认，见 [Issue #10](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/10)、[Issue #11](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/11) 与项目总规范。
 
 新增决策按时间倒序记录：
 
