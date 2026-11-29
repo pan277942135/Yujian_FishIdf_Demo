@@ -4,14 +4,15 @@
 
 ## 项目状态
 
-- 当前阶段：双源审计已完成；等待人工架构决策（不进行代码整合）
+- 当前阶段：双源审计已完成；融合架构方向已批准；实施任务已建立，生产代码未开始
 - 已冻结：Android 原生、端侧 AI、独立仓库
 - 职责：人工负责产品与架构决策；AI 负责工程实施与自动验证
 - 项目执行规范：[docs/PROJECT_RULES.md](docs/PROJECT_RULES.md)（最高优先级）
 - 开发方式：只使用 `main`，禁止创建分支，不使用 PR
 - 当前基线：以 `main` 最新 Commit 为准
 - 已完成审计：[Issue #2｜双源代码与资源完整审计](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)
-- 当前评审入口：[双源融合提案](docs/audit/FUSION_PROPOSAL.md)
+- 现行架构：[技术合同 V1](docs/TECHNICAL.md)；[批准记录 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)
+- 首个实施任务：[F1 工程壳与图片输入 #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)（待前置合同冻结）
 - 审计文档索引：[docs/audit/README.md](docs/audit/README.md)
 - 产品功能范围：以 `docs/PROJECT.md` 为准
 - 技术实现方案：以 `docs/TECHNICAL.md` 为准
