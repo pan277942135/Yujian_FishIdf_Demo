@@ -20,7 +20,7 @@
 
 已冻结：Android 原生客户端、端侧 AI 推理、拍照 / 选择图片输入、鱼体边框绘画与 AI Orb 能量回收 / 解体 / 鱼种揭晓、独立项目仓库、人工负责总方向、产品/架构决策和真机验收；ChatGPT 负责总体规划、方案设计、Codex 开发指令与结果审视；Codex 负责工程实施、基础/自动化测试、模拟器测试及 APK 交付。
 
-融合架构方向已获批准，见 [TECHNICAL.md](TECHNICAL.md) 与 [Issue #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)。以下具体事项仍不得自行假设：
+融合架构方向已获批准，见 [TECHNICAL.md](TECHNICAL.md) 与 [Issue #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)。唯一高保真视觉基准及既有 Orb/Contour 效果复用已于 2026-11-29 冻结，见 [DESIGN.md](DESIGN.md) 与 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)。以下具体事项仍不得自行假设：
 - 最低系统版本及目标设备
 - 已批准 YOLOX + 15 类 TFLite + SlimSAM Q8；模型二进制一致性、来源和授权仍须核验
 - 已批准沿用源 15 类分类器；用户可见候选项及扩展字段待确认
@@ -35,6 +35,15 @@
 - [Fish-Mask-Gold-Contour-Lab-Demo](https://github.com/18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo)
 
 源仓库仅作只读参考，目标仓库是独立 Android 工程；不使用 Git Submodule 或跨仓库运行时依赖。正式融合后的代码、资源和验收基线只保存在本项目仓库。
+
+## 2.1 唯一高保真视觉基准与复用决策
+
+- 用户上传的 `AI_26KF_HighRes_Overview (1).png` 是唯一高保真视觉基准；原始 PNG 目标归档路径为 `design/references/AI_26KF_HighRes_Overview.png`，资产归档由 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) 跟踪。
+- AI Orb 复用 AI-Orb-Demo 锁定版本中 `AIOrbScene V3 / TASK_PERIMETER_DEMO` 已实现效果。
+- 鱼体绘制复用 Fish-Mask-Gold-Contour-Lab-Demo 锁定版本中的真实 Mask、闭合 Contour 和 `FishContourGlowCanvas`。
+- 首页、拍照/选图、业务流程、识别状态、结果页和统一集成在本项目独立仓库持续开发；不得复制整个源工程。
+- F1 V1.1 不包含 Orb/Contour 迁移；其输入功能验证壳不要求提前达到最终高保真。
+- Orb 能量回收、解体和鱼种揭晓是目标工程的集成闭环，不得假设源 Demo 已具备完整运行时实现。
 
 ## 3. 范围管理
 
@@ -87,7 +96,7 @@
 | M0 GitHub 项目框架初始化 | DONE | [初始化文档提交](https://github.com/pan277942135/Yujian_FishIdf_Demo/commits/main/) |
 | M1 产品范围与用户流程冻结 | IN_PROGRESS | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
 | M1-A 双源代码与资源审计 | DONE | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[审计索引](audit/README.md) |
-| M2 技术方案与模型基线冻结 | IN_PROGRESS | [架构批准 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)；剩余具体合同待冻结 |
+| M2 技术方案与模型基线冻结 | IN_PROGRESS | [架构批准 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)；视觉/效果复用决策 [#12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)，资产归档与许可仍待完成 |
 | M3 核心 Demo 实现 | TODO | 依赖 M1、M2 |
 | M4 基础测试与交付 | TODO | 依赖 M3 |
 
@@ -105,6 +114,7 @@
 | 2026-11-29 | 项目采用轻量流程：定义 → 设计 → 实现 → 验证 → 交付 | 项目初始化约定 | 不建设大型项目管理体系 |
 | 2026-11-29 | 冻结 Android 原生、端侧 AI、独立仓库 | 用户明确决策 | 不采用云端推理作为核心识别路径；源仓库只读参考 |
 | 2026-11-29 | 人工负责产品和架构决策，AI 负责工程实施与自动验证 | 用户明确决策 | AI 提案不等于架构批准 |
+| 2026-11-29 | 用户冻结唯一 26KF 高保真图；Orb 复用 AIOrbScene V3 / TASK_PERIMETER_DEMO；鱼体绘制复用 FishContourGlowCanvas 与真实 Mask/Contour | [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) | 视觉基准锁定；原图 GitHub 归档、许可证和源资产核验待完成 |
 | 2026-11-29 | 双源代码、功能、模型资源、冲突和融合候选审计完成；暂不开始代码整合 | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[FUSION_PROPOSAL.md](audit/FUSION_PROPOSAL.md) | 架构候选仍待人工批准；目标设备、模型范围、渲染路径和时间合同未冻结 |
 
 后续决策必须附对应 GitHub Issue 和 main Commit 链接。

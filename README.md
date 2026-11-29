@@ -12,6 +12,7 @@
 - 当前基线：以 `main` 最新 Commit 为准
 - 已完成审计：[Issue #2｜双源代码与资源完整审计](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)
 - 现行架构：[技术合同 V1](docs/TECHNICAL.md)；[批准记录 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)
+- 唯一高保真视觉基准与效果复用决策：[Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)（原图资产归档待完成）
 - 首个实施任务：[F1 工程壳与图片输入 #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)（状态以 Issue 为准）
 - 审计文档索引：[docs/audit/README.md](docs/audit/README.md)
 - 产品功能范围：以 `docs/PROJECT.md` 为准
@@ -23,7 +24,7 @@
 | 内容 | 唯一维护位置 |
 | --- | --- |
 | 项目目标、范围、里程碑 | [docs/PROJECT.md](docs/PROJECT.md) |
-| 产品流程、交互与视觉设计 | [docs/DESIGN.md](docs/DESIGN.md) |
+| 产品流程、交互与唯一高保真视觉基准 | [docs/DESIGN.md](docs/DESIGN.md) + [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) |
 | 技术架构、模块边界与接口 | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 | 测试策略与验收标准 | [docs/TEST_PLAN.md](docs/TEST_PLAN.md) |
 | 项目最高执行规范 | [docs/PROJECT_RULES.md](docs/PROJECT_RULES.md) |

@@ -61,6 +61,25 @@ Input 负责图片解码、EXIF、显示/工作图和生命周期；Recognition 
 
 AI Orb 源 Main 的资源任务 sha256() 失败及离线视觉 Gate 失败尚未解决；迁移需恢复可重复构建与真实 GPU 证据，不把旧 Demo 的 PASS 当目标 PASS。动态用户图片进入 AIOrbScene 的桥接必须实现。Fish 源 API36 验证主要是 YOLOX/TFLite，SlimSAM 四图真实回归在 CI 主机；目标项目须新增完整设备链路验收。资产许可未确认时不得迁移未经授权资产或对外发布。
 
+## 2.5 已实现视觉效果复用合同（人工冻结 2026-11-29）
+
+本项目不重新设计或从零重写 AI Orb 和鱼体金色轮廓绘制效果。以两个只读源仓库的已实现效果为唯一技术复用来源，并以 [唯一高保真视觉基准](DESIGN.md#21-唯一高保真视觉基准人工冻结-2026-11-29) 验收目标融合后的实际呈现。
+
+| 能力 | 复用来源与锁定基线 | 必须复用的既有实现 | 目标工程适配边界 |
+|---|---|---|---|
+| AI Orb 与照片外围水光 | [AI-Orb-Demo](https://github.com/pan277942135/AI-Orb-Demo)，`620d0e9acf8f9d85184294d15de1e9fb232e4419` | `AIOrbScene V3 / TASK_PERIMETER_DEMO`、Orb V3 内核、既有光学/材质、Task Energy 与 L1–L4 照片外围水光 | 迁移并适配到目标工程单一 GLES Host；接入真实用户 Bitmap、PhotoGeometry、Orb Anchor 和统一 Session/Energy 状态。不得改用完整 WaterWorld Tab2 作为替代，不得再造第二套 Orb 或外围渲染器 |
+| 鱼体 Mask 与金色轮廓绘制 | [Fish-Mask-Gold-Contour-Lab-Demo](https://github.com/18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo)，`d838a8a716c221ca01a76fcd7d44d101c7d4b893` | 真实 Mask 后处理/质量门、闭合 Contour、`FishContourGlowCanvas` 及其实际金色绘制效果 | 适配目标工程统一照片坐标和 Orb Energy 快照；保留真实 Mask、闭合质量门、绘制回执与现有效果。不得用静态描边、固定框、伪造 Mask 或全新同类 renderer 替代 |
+
+### 复用边界
+
+1. “复用效果”指复用真实源码、算法、渲染组件、必要资源和可验证运行行为，不是复制截图、录屏、预渲染视频或静态合成图片。
+2. 可以进行包名、接口、线程、生命周期、坐标和状态桥接所必需的适配；不得借适配名义改变 Orb 内核造型、光学表现、外围水光效果或鱼体金色绘制风格。
+3. AI Orb 与鱼体绘制必须消费同一用户照片身份和统一几何快照；轮廓绘制必须来自真实 Mask/Contour。
+4. Orb 能量回收、Orb 解体、鱼种名称揭晓的完整运行时闭环，在既有源代码审计中未被证明已经完整实现。目标工程需要新增统一状态/事件编排，但复用已有视觉效果；不得把新集成状态误称为源 Demo 已有功能。
+5. 源仓库后续 Main 更新不会自动改变上述锁定基线。任何更新、替换 renderer 或视觉偏离必须先经人工批准。
+6. 迁移前核验源码路径、资源 SHA、依赖、许可证/再分发权和构建兼容性。未确认许可的资产不得纳入对外发布 APK。
+
+
 ## 3. 决策与职责边界
 
 - 人工批准产品、架构、模块边界、模型和 Runtime 选型。

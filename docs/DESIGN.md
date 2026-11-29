@@ -13,11 +13,44 @@
 
 ## 2. 用户流程
 
-当前状态：**核心流程方向已冻结，页面细节和视觉规格待进一步冻结**。
+当前状态：**核心流程方向与唯一高保真视觉基准已由人工冻结；原图 GitHub 资产归档待完成**。
 
 核心用户流程：**Android 原生首页 → 拍照 / 选择图片 → 端侧 AI 识别 → 绘画鱼体边框 → AI Orb 能量回收 → AI Orb 解体 → 鱼种名称揭晓 → 结果展示**。
 
 AI Orb 是识别能量来源：图片四周光效和鱼体轮廓绘画光效均由 Orb 发出；绘制完成后能量回收至 Orb，随后 Orb 解体并揭晓真实识别得到的鱼种名称。具体动效曲线、时长、资源和视觉验收指标在后续设计任务中由人工确认后冻结。AI 负责实现和自动化视觉验证，不得自行改变产品视觉方向。
+
+## 2.1 唯一高保真视觉基准（人工冻结 2026-11-29）
+
+**唯一视觉基准：** 用户本轮上传的 `AI_26KF_HighRes_Overview (1).png`（26KF 流程关键帧总览）。对应 GitHub 归档目标：`design/references/AI_26KF_HighRes_Overview.png`，由 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) 跟踪。
+
+- 该图是整个 Demo 的唯一高保真视觉来源和视觉验收基准；不得以旧 Demo 截图、其他历史方案、临时探索稿或 AI 生成图替代。
+- 必须将原始 PNG 实际归档至上述路径，保持原始分辨率、比例和完整画面，并在 Issue #12 记录文件大小与 SHA256。仅记录文件名不等于完成归档。
+- 在原图进入目标仓库前，设计决策已由人工冻结，但 GitHub 资产归档项保持 BLOCKED；Codex 不得自行重绘或生成近似替代图。
+- 视觉验收必须对照总览图中的完整连续流程与关键帧，不得只验收单张静态首页或单个 Orb 截图。
+
+### 可见流程结构
+
+按总览图所表达的顺序组织页面与关键状态：
+
+1. 首页：渔见入口、渔获概览与拍摄入口。
+2. 拍摄 / 图片输入：相机取景及输入控制。
+3. 识别过程：真实用户照片进入识别画面，Orb 位于照片下方并作为能量来源。
+4. 照片外围能量效果：由 Orb 向照片区域发射，形成图像外围水光。
+5. 鱼体绘制：真实 Mask 对应的金色轮廓效果逐步绘制在鱼体边缘。
+6. 能量回收：照片外围和鱼体绘制能量回流至 Orb。
+7. Orb 解体：能量回收完成后进入解体/释放阶段。
+8. 鱼种揭晓：显示当前识别会话真实推理得到的鱼种名称。
+9. 结果页：展示识别照片、鱼种名称和总览图可见的结果信息布局。
+
+上列是对总览图可见阶段的结构化描述，不得据此擅自补造图片中无法确认的文案、业务字段、动效时长或隐藏交互；不明确细节通过 Issue 决策。
+
+### 视觉一致性约束
+
+- 保持总览图的整体浅青/水色视觉氛围、照片与 Orb 的相对关系、照片卡片比例、外围水光层次、鱼体金色轮廓和结果揭晓的视觉重心。
+- 不得放大/缩小 Orb、改变照片与 Orb 的相对布局、替换背景或改变主色体系，除非人工通过新 Issue 明确批准。
+- 禁止 HUD、雷达线、霓虹描边、固定 BBox、静态 Mask 或硬编码鱼种名称冒充真实流程。
+- F1 仍是功能验证壳，只验收输入能力；不得为追求当前高保真图而把 F2/F3/F4/F5 的实现提前塞入 F1。
+
 
 后续在此补全每个阶段的页面、状态和验收细节：
 
@@ -34,7 +67,7 @@ AI Orb 是识别能量来源：图片四周光效和鱼体轮廓绘画光效均�
 - 状态变化与下一步动作
 - 可验证的验收条件
 
-已批准 AIOrbScene V3 为唯一主视觉能量引擎，默认不迁移完整 WaterWorld；轮廓先验证 Compose Canvas Overlay 消费同一能量快照，失败需复审 GLES 候选。具体页面、动效时间和像素指标仍待冻结；见 [TECHNICAL.md](TECHNICAL.md) 与 [Issue #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)。
+已冻结 AIOrbScene V3 / TASK_PERIMETER_DEMO 作为 Orb 与照片外围水光的复用实现；鱼体金色轮廓复用 Fish 的 FishContourGlowCanvas 与真实 Mask/Contour。统一复用合同见 [TECHNICAL.md §2.5](TECHNICAL.md#25-已实现视觉效果复用合同人工冻结-2026-11-29) 和 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)。能量回收、Orb 解体和揭晓的完整运行时集成仍需实现；具体时长和性能阈值不得自行推定。
 
 ## 3. 页面与交互规格
 
@@ -83,5 +116,7 @@ design/
 | --- | --- | --- |
 | 核心用户流程 | 方向已冻结，细节待补全 | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
 | 页面结构 | 待冻结 | 待建立 Issue |
-| 视觉方向 | 待冻结 | 待建立 Issue |
+| 唯一高保真视觉基准 | 已冻结；原始 PNG 归档待完成 | [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) |
+| AI Orb 效果 | 复用 AIOrbScene V3 / TASK_PERIMETER_DEMO | [Issue #5](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/5) |
+| 鱼体金色轮廓 | 复用 FishContourGlowCanvas + 真实 Mask/Contour | [Issue #7](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/7) |
 | 交互与状态 | 待冻结 | 待建立 Issue |
