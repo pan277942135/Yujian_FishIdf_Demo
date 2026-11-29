@@ -9,7 +9,8 @@
 | app/src/main/assets | 40 文件，约 3.33 MB | 18 文件，约 23.8 MB |
 | app/src/main/res | 21 个，2,910,004 bytes | 22 个，934,773 bytes |
 | 模型二进制 | 未发现 TFLite / ONNX 鱼类模型 | 4 个模型文件，23,784,881 bytes |
-| 测试图片 | 主要是演示 / 视觉样本 | 多张真实鱼图 fixture，约 2.33 MB |
+| 字体文件 | 未发现 app/src/main/res/font | 2 个字体，63,096 bytes（许可待核验） |
+| 测试图片 | 主要是演示 / 视觉样本 | 多张真实鱼图 fixture，2,328,009 bytes |
 | 大型归档 | WaterWorld、历史 APK、ZIP、证据包 | CI 生成的大型诊断 / 证据包 |
 
 ## 2. AI-Orb-Demo 资源
