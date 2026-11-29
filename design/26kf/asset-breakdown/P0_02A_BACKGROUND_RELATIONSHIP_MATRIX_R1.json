@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.1.0",
+  "task_id": "YUJIAN_26KF_P0_02A_R1_BACKGROUND_OWNERSHIP_PIXEL_PARITY_CLOSURE",
+  "relationship_types": [
+    "SHARED_CONFIRMED",
+    "SHARED_CANDIDATE_UNVERIFIED",
+    "VARIANT_OF",
+    "DISTINCT",
+    "NOT_COMPARABLE",
+    "UNRESOLVED"
+  ],
+  "relationship_count": 9,
+  "relationships": [
+    {
+      "source_layer_id": "BG_LAYER_HOME_BASE_SURFACE",
+      "target_layer_id": "BG_LAYER_RESULT_HERO_BASE_SURFACE",
+      "relationship_type": "SHARED_CANDIDATE_UNVERIFIED",
+      "evidence_refs": [
+        "design/26kf/keyframes/viewports/KF01_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF21_VIEWPORT.png",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_HOME_BASE_SURFACE",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_HERO_BASE_SURFACE"
+      ],
+      "visual_similarity_evidence": "Both show aqua/turquoise water surfaces; no same bitmap or renderer identity.",
+      "geometry_similarity": "Different page composition; no geometry parity.",
+      "material_similarity": "Palette similarity only; material parameters unknown.",
+      "motion_similarity": "No temporal evidence.",
+      "confidence": 0.34,
+      "unresolved_reason": "Keep separate until isolated source or aligned material proof."
+    },
+    {
+      "source_layer_id": "BG_LAYER_CAPTURE_APP_SURFACE",
+      "target_layer_id": "BG_LAYER_RECOGNITION_BASE_SURFACE",
+      "relationship_type": "SHARED_CANDIDATE_UNVERIFIED",
+      "evidence_refs": [
+        "design/26kf/keyframes/viewports/KF02_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF03_VIEWPORT.png",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_CAPTURE_APP_SURFACE",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RECOGNITION_BASE_SURFACE"
+      ],
+      "visual_similarity_evidence": "Pale aqua appearance; capture samples are mostly preview content, weakening comparison.",
+      "geometry_similarity": "Capture base visible only in narrow bands; recognition surrounds photo.",
+      "material_similarity": "Unverified.",
+      "motion_similarity": "No temporal evidence.",
+      "confidence": 0.28,
+      "unresolved_reason": "Capture app surface is mostly occluded by viewfinder."
+    },
+    {
+      "source_layer_id": "BG_LAYER_RECOGNITION_PHOTO_PERIMETER",
+      "target_layer_id": "BG_LAYER_RECOGNITION_BASE_SURFACE",
+      "relationship_type": "DISTINCT",
+      "evidence_refs": [
+        "design/26kf/keyframes/viewports/KF06_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF20_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF03_VIEWPORT.png",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RECOGNITION_PHOTO_PERIMETER",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RECOGNITION_BASE_SURFACE"
+      ],
+      "visual_similarity_evidence": "Perimeter follows photo edge; base occupies exposed page margins.",
+      "geometry_similarity": "Photo-tracing bounds vs full viewport surface.",
+      "material_similarity": "Different material and owner scope.",
+      "motion_similarity": "Perimeter GPU effect; base motion unresolved.",
+      "confidence": 0.96,
+      "unresolved_reason": "Photo perimeter must not be merged into page background."
+    },
+    {
+      "source_layer_id": "BG_LAYER_RESULT_HERO_BASE_SURFACE",
+      "target_layer_id": "BG_LAYER_RESULT_DETAIL_BASE_SURFACE",
+      "relationship_type": "SHARED_CANDIDATE_UNVERIFIED",
+      "evidence_refs": [
+        "design/26kf/keyframes/viewports/KF21_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF22_VIEWPORT.png",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_HERO_BASE_SURFACE",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_DETAIL_BASE_SURFACE"
+      ],
+      "visual_similarity_evidence": "Both result states use aqua/teal page surroundings; detail evidence limited to gutters.",
+      "geometry_similarity": "Hero open water; detail card occludes most background.",
+      "material_similarity": "Unverified.",
+      "motion_similarity": "No temporal evidence.",
+      "confidence": 0.41,
+      "unresolved_reason": "No clean detail sample or shared asset ID."
+    },
+    {
+      "source_layer_id": "BG_LAYER_RESULT_DETAIL_BASE_SURFACE",
+      "target_layer_id": "BG_LAYER_RESULT_DETAIL_CARD_SURFACE",
+      "relationship_type": "DISTINCT",
+      "evidence_refs": [
+        "design/26kf/keyframes/viewports/KF22_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF26_VIEWPORT.png",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_DETAIL_BASE_SURFACE",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_DETAIL_CARD_SURFACE"
+      ],
+      "visual_similarity_evidence": "Page surface visible outside card; card has bounded rounded surface.",
+      "geometry_similarity": "Card bbox is nested inside viewport.",
+      "material_similarity": "Card transparency unresolved but role is distinct.",
+      "motion_similarity": "Card contents/states vary across KF22-KF26.",
+      "confidence": 0.88,
+      "unresolved_reason": "Separate page background from card surface."
+    },
+    {
+      "source_layer_id": "BG_LAYER_HOME_FOREGROUND_VEGETATION",
+      "target_layer_id": "BG_LAYER_RESULT_HERO_VEGETATION",
+      "relationship_type": "SHARED_CANDIDATE_UNVERIFIED",
+      "evidence_refs": [
+        "design/26kf/keyframes/viewports/KF01_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF21_VIEWPORT.png",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_HOME_FOREGROUND_VEGETATION",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_HERO_VEGETATION"
+      ],
+      "visual_similarity_evidence": "Both show green aquatic vegetation near lower corners.",
+      "geometry_similarity": "Framing and extent differ.",
+      "material_similarity": "Material similarity only qualitative.",
+      "motion_similarity": "No temporal evidence.",
+      "confidence": 0.47,
+      "unresolved_reason": "Do not reuse until silhouette/material identity verified."
+    },
+    {
+      "source_layer_id": "BG_LAYER_RESULT_HERO_CAUSTICS",
+      "target_layer_id": "BG_LAYER_RESULT_DETAIL_CAUSTICS",
+      "relationship_type": "SHARED_CANDIDATE_UNVERIFIED",
+      "evidence_refs": [
+        "design/26kf/keyframes/viewports/KF21_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF22_VIEWPORT.png",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_HERO_CAUSTICS",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_DETAIL_CAUSTICS"
+      ],
+      "visual_similarity_evidence": "Both show lower-page water-like highlights.",
+      "geometry_similarity": "Different geometry; detail card/action UI occludes.",
+      "material_similarity": "Unverified.",
+      "motion_similarity": "No temporal evidence.",
+      "confidence": 0.36,
+      "unresolved_reason": "Preserve as separate layer candidates."
+    },
+    {
+      "source_layer_id": "BG_LAYER_RESULT_DETAIL_EDGE_BUBBLES",
+      "target_layer_id": "BG_LAYER_RESULT_DETAIL_CARD_SURFACE",
+      "relationship_type": "DISTINCT",
+      "evidence_refs": [
+        "design/26kf/keyframes/viewports/KF22_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF26_VIEWPORT.png",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_DETAIL_EDGE_BUBBLES",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_DETAIL_CARD_SURFACE"
+      ],
+      "visual_similarity_evidence": "Right-edge bubble appears outside card boundary.",
+      "geometry_similarity": "Bubble bbox outside most of card.",
+      "material_similarity": "Particle vs card material.",
+      "motion_similarity": "Motion unresolved.",
+      "confidence": 0.75,
+      "unresolved_reason": "Narrow edge sample remains semantic unresolved."
+    },
+    {
+      "source_layer_id": "BG_LAYER_RESULT_DETAIL_CARD_DECORATION",
+      "target_layer_id": "BG_LAYER_RESULT_DETAIL_CARD_SURFACE",
+      "relationship_type": "DISTINCT",
+      "evidence_refs": [
+        "design/26kf/keyframes/viewports/KF22_VIEWPORT.png",
+        "design/26kf/keyframes/viewports/KF26_VIEWPORT.png",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_DETAIL_CARD_DECORATION",
+        "P0_02A_BACKGROUND_LAYER_INVENTORY_R1.json#layers/BG_LAYER_RESULT_DETAIL_CARD_SURFACE"
+      ],
+      "visual_similarity_evidence": "Dividers/icons/action outlines sit within card surface.",
+      "geometry_similarity": "Nested within CMP_RESULT_CARD.",
+      "material_similarity": "Separate line/icon/text styles.",
+      "motion_similarity": "Some elements are data/state-driven.",
+      "confidence": 0.84,
+      "unresolved_reason": "Requires component-level mapping later."
+    }
+  ],
+  "decision_policy": "Do not merge by palette similarity alone; no SHARED_CONFIRMED without source identity or aligned material evidence."
+}

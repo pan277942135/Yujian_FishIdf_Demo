@@ -1,0 +1,1219 @@
+{
+  "schema_version": "1.1.0",
+  "task_id": "YUJIAN_26KF_P0_02A_R1_BACKGROUND_OWNERSHIP_PIXEL_PARITY_CLOSURE",
+  "correction_policy": "Immutable V1 rows; corrections exist only as effective overlays.",
+  "waterlight_occurrence_count": 16,
+  "photo_perimeter_occurrence_count": 15,
+  "result_page_environment_occurrence_count": 1,
+  "corrections": [
+    {
+      "kf_id": "KF06",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        1152,
+        86,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF06:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF07",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        1380,
+        86,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF07:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF08",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        1608,
+        86,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF08:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF09",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        1837,
+        86,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF09:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF10",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        10,
+        504,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF10:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF11",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        239,
+        504,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF11:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF12",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        468,
+        504,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF12:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF13",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        696,
+        504,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF13:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF14",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        924,
+        504,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF14:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF15",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        1152,
+        504,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF15:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF16",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        1380,
+        504,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF16:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF17",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        1608,
+        504,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF17:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF18",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        1837,
+        504,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF18:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF19",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        10,
+        922,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF19:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF20",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "photo-perimeter-effect",
+      "source_bbox_viewport": [
+        10,
+        25,
+        202,
+        257
+      ],
+      "source_bbox_frame": [
+        10,
+        42,
+        202,
+        257
+      ],
+      "source_bbox_atlas": [
+        239,
+        922,
+        202,
+        257
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "PHOTO_PERIMETER_EFFECT",
+      "implementation_owner": "AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419:PerimeterWaterLightRenderer",
+      "source_reuse_status": "SOURCE_CODE_CONFIRMED",
+      "photo_perimeter_renderer_owner": true,
+      "requires_source_owner_audit": false,
+      "evidence_refs": [
+        "V1 occurrence:KF20:CMP_PERIMETER_WATERLIGHT",
+        "AI-Orb-Demo/app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt@620d0e9acf8f9d85184294d15de1e9fb232e4419#L16-L20,L345-L457,L679-L689"
+      ]
+    },
+    {
+      "kf_id": "KF21",
+      "source_component_id": "CMP_PERIMETER_WATERLIGHT",
+      "source_state": "page-environment",
+      "source_bbox_viewport": [
+        4,
+        20,
+        214,
+        370
+      ],
+      "source_bbox_frame": [
+        4,
+        37,
+        214,
+        370
+      ],
+      "source_bbox_atlas": [
+        462,
+        917,
+        214,
+        370
+      ],
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_asset_family_id": "FAM_PERIMETER_WATERLIGHT",
+      "effective_visual_role": "RESULT_PAGE_ENVIRONMENT",
+      "implementation_owner": "UNRESOLVED",
+      "source_reuse_status": "UNVERIFIED",
+      "photo_perimeter_renderer_owner": false,
+      "requires_source_owner_audit": true,
+      "evidence_refs": [
+        "V1 occurrence:KF21:CMP_PERIMETER_WATERLIGHT",
+        "KF21 full-page bbox [4,20,214,370], state page-environment",
+        "No dedicated ResultPage/ResultEnvironment renderer found in locked source search"
+      ]
+    }
+  ],
+  "dynamic_content_no_bake_overlays": [
+    {
+      "kf_id": "KF01",
+      "component_id": "CMP_HOME_CATCH_PREVIEW",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_HOME_PHOTO_DATA",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF03",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF04",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF05",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF06",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF07",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF08",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF09",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF10",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF10",
+      "component_id": "CMP_FISH_BODY",
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_SUBJECT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF11",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF11",
+      "component_id": "CMP_FISH_BODY",
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_SUBJECT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF12",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF12",
+      "component_id": "CMP_FISH_BODY",
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_SUBJECT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF13",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF13",
+      "component_id": "CMP_FISH_BODY",
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_SUBJECT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF14",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF14",
+      "component_id": "CMP_FISH_BODY",
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_SUBJECT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF15",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF15",
+      "component_id": "CMP_FISH_BODY",
+      "source_classification": "SOURCE_REUSE_RESERVED",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_SUBJECT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF16",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF17",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF18",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF18",
+      "component_id": "CMP_SPECIES_GLYPH",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_SPECIES_GLYPH",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF19",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF19",
+      "component_id": "CMP_SPECIES_GLYPH",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_SPECIES_GLYPH",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF20",
+      "component_id": "CMP_PHOTO_CONTAINER",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF20",
+      "component_id": "CMP_SPECIES_GLYPH",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_SPECIES_GLYPH",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF21",
+      "component_id": "CMP_SPECIES_GLYPH",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_SPECIES_GLYPH",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF21",
+      "component_id": "CMP_RESULT_HERO_PHOTO",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF22",
+      "component_id": "CMP_SPECIES_GLYPH",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_SPECIES_GLYPH",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF22",
+      "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF22",
+      "component_id": "CMP_RESULT_METADATA",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "DYNAMIC_METADATA",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF23",
+      "component_id": "CMP_SPECIES_GLYPH",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_SPECIES_GLYPH",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF23",
+      "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF23",
+      "component_id": "CMP_RESULT_METADATA",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "DYNAMIC_METADATA",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF24",
+      "component_id": "CMP_SPECIES_GLYPH",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_SPECIES_GLYPH",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF24",
+      "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF24",
+      "component_id": "CMP_RESULT_METADATA",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "DYNAMIC_METADATA",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF25",
+      "component_id": "CMP_SPECIES_GLYPH",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_SPECIES_GLYPH",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF25",
+      "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF25",
+      "component_id": "CMP_RESULT_METADATA",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "DYNAMIC_METADATA",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF26",
+      "component_id": "CMP_SPECIES_GLYPH",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "DYNAMIC_SPECIES_GLYPH",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF26",
+      "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+      "source_classification": "DYNAMIC_SLOT",
+      "source_static_bake_prohibited": true,
+      "effective_visual_role": "PHOTO_CONTENT",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    },
+    {
+      "kf_id": "KF26",
+      "component_id": "CMP_RESULT_METADATA",
+      "source_classification": "NATIVE_COMPOSE",
+      "source_static_bake_prohibited": false,
+      "effective_visual_role": "DYNAMIC_METADATA",
+      "effective_static_bake_prohibited": true,
+      "effective_dynamic_slot_contract": "static_payload_prohibited",
+      "effective_static_asset_output_path": null,
+      "reason": "R1 no-bake conflict closure; immutable V1 row."
+    }
+  ],
+  "locked_implementation_sources": [
+    {
+      "component_id": "CMP_AI_ORB_SCENE",
+      "occurrence_count": 18,
+      "repository": "pan277942135/AI-Orb-Demo",
+      "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "source_reference": "pan277942135/AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "decision": "REFERENCE_ONLY_DIRECT_REUSE; no screenshot/code/assets copied in P0-02A.",
+      "license_status": "Carry forward source audit; verify rights before P0-02B binary/code migration."
+    },
+    {
+      "component_id": "CMP_ORB_CORE",
+      "occurrence_count": 15,
+      "repository": "pan277942135/AI-Orb-Demo",
+      "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "source_reference": "pan277942135/AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "decision": "REFERENCE_ONLY_DIRECT_REUSE; no screenshot/code/assets copied in P0-02A.",
+      "license_status": "Carry forward source audit; verify rights before P0-02B binary/code migration."
+    },
+    {
+      "component_id": "CMP_ORB_GLASS_OPTICAL",
+      "occurrence_count": 15,
+      "repository": "pan277942135/AI-Orb-Demo",
+      "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "source_reference": "pan277942135/AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "decision": "REFERENCE_ONLY_DIRECT_REUSE; no screenshot/code/assets copied in P0-02A.",
+      "license_status": "Carry forward source audit; verify rights before P0-02B binary/code migration."
+    },
+    {
+      "component_id": "CMP_ORB_TASK_ENERGY",
+      "occurrence_count": 18,
+      "repository": "pan277942135/AI-Orb-Demo",
+      "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "source_reference": "pan277942135/AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "decision": "REFERENCE_ONLY_DIRECT_REUSE; no screenshot/code/assets copied in P0-02A.",
+      "license_status": "Carry forward source audit; verify rights before P0-02B binary/code migration."
+    },
+    {
+      "component_id": "CMP_PERIMETER_WATERLIGHT",
+      "occurrence_count": 16,
+      "repository": "pan277942135/AI-Orb-Demo",
+      "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "source_reference": "pan277942135/AI-Orb-Demo@620d0e9acf8f9d85184294d15de1e9fb232e4419",
+      "decision": "REFERENCE_ONLY_DIRECT_REUSE; no screenshot/code/assets copied in P0-02A.",
+      "license_status": "Carry forward source audit; verify rights before P0-02B binary/code migration."
+    },
+    {
+      "component_id": "CMP_FISH_BODY",
+      "occurrence_count": 6,
+      "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+      "commit": "d838a8a716c221ca01a76fcd7d44d101c7d4b893",
+      "source_reference": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo@d838a8a716c221ca01a76fcd7d44d101c7d4b893",
+      "decision": "REFERENCE_ONLY_DIRECT_REUSE; no screenshot/code/assets copied in P0-02A.",
+      "license_status": "Carry forward source audit; verify rights before P0-02B binary/code migration."
+    },
+    {
+      "component_id": "CMP_FISH_MASK",
+      "occurrence_count": 0,
+      "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+      "commit": "d838a8a716c221ca01a76fcd7d44d101c7d4b893",
+      "source_reference": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo@d838a8a716c221ca01a76fcd7d44d101c7d4b893",
+      "decision": "REFERENCE_ONLY_DIRECT_REUSE; no screenshot/code/assets copied in P0-02A.",
+      "license_status": "Carry forward source audit; verify rights before P0-02B binary/code migration."
+    },
+    {
+      "component_id": "CMP_GOLD_CONTOUR",
+      "occurrence_count": 5,
+      "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+      "commit": "d838a8a716c221ca01a76fcd7d44d101c7d4b893",
+      "source_reference": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo@d838a8a716c221ca01a76fcd7d44d101c7d4b893",
+      "decision": "REFERENCE_ONLY_DIRECT_REUSE; no screenshot/code/assets copied in P0-02A.",
+      "license_status": "Carry forward source audit; verify rights before P0-02B binary/code migration."
+    },
+    {
+      "component_id": "CMP_CONTOUR_GLOW",
+      "occurrence_count": 5,
+      "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+      "commit": "d838a8a716c221ca01a76fcd7d44d101c7d4b893",
+      "source_reference": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo@d838a8a716c221ca01a76fcd7d44d101c7d4b893",
+      "decision": "REFERENCE_ONLY_DIRECT_REUSE; no screenshot/code/assets copied in P0-02A.",
+      "license_status": "Carry forward source audit; verify rights before P0-02B binary/code migration."
+    }
+  ],
+  "source_code_audit": {
+    "locked_repository": "pan277942135/AI-Orb-Demo",
+    "locked_commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+    "commit_tree_sha": "8b651fc94e8f3f164aa631edabc06d9fda224cd1",
+    "result_page_renderer_search": {
+      "scope": "1261 tracked tree entries; Kotlin/Java and app asset/config paths inspected",
+      "result_path_hits": [],
+      "finding": "No independently scoped ResultPage/ResultEnvironment renderer/resource owner/direct Result-page background implementation found; bounded search, not proof against indirect runtime paths."
+    },
+    "answers": {
+      "perimeter_renderer": "Rounded-photo perimeter waterlight follows live photo frame; does not own full-page background.",
+      "independent_result_environment_renderer": "NOT_FOUND_IN_LOCKED_TREE_SEARCH",
+      "background_materials": "PhotoTextureRenderer documents Tab2 light-cyan studio background/animated caustics; AIOrbBackground is Orb-internal deep emerald backdrop.",
+      "tab2_background_cross_page_reuse": "NOT_AUTHORIZED_BY_SOURCE; explicitly scoped to Tab2; source says Tab1/Tab3 never invoke.",
+      "result_page_source_evidence": "NOT_FOUND; KF21 implementation_owner remains UNRESOLVED."
+    },
+    "evidence": [
+      {
+        "repository": "pan277942135/AI-Orb-Demo",
+        "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+        "commit_tree_sha": "8b651fc94e8f3f164aa631edabc06d9fda224cd1",
+        "path": "app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt",
+        "git_blob_sha": "64f07889170b6cf7cfeedf8ba81801dbd8f6a67e",
+        "line_ranges": [
+          "16-20",
+          "345-457",
+          "679-689"
+        ],
+        "finding": "Rounded-photo perimeter light follows live photo frame; not full-page environment."
+      },
+      {
+        "repository": "pan277942135/AI-Orb-Demo",
+        "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+        "commit_tree_sha": "8b651fc94e8f3f164aa631edabc06d9fda224cd1",
+        "path": "app/src/main/java/com/example/orb/task/Tab2UnderwaterBackgroundRenderer.kt",
+        "git_blob_sha": "722007182472801ec59ee2ae4ca40de2fbdef6f5",
+        "line_ranges": [
+          "13-20",
+          "63"
+        ],
+        "finding": "Frozen background renderer is Tab2-scoped; says Tab1/Tab3 never invoke it."
+      },
+      {
+        "repository": "pan277942135/AI-Orb-Demo",
+        "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+        "commit_tree_sha": "8b651fc94e8f3f164aa631edabc06d9fda224cd1",
+        "path": "app/src/main/java/com/example/orb/scene/AIOrbScene.kt",
+        "git_blob_sha": "9cf8f99775b6c5be61bbc16c4e890fd69f1f6b3d",
+        "line_ranges": [
+          "78-86",
+          "104-114",
+          "633-650",
+          "714-828"
+        ],
+        "finding": "Scene separates AI Orb backdrop from Tab2 photo/energy/perimeter passes; no Result page environment owner evidenced."
+      },
+      {
+        "repository": "pan277942135/AI-Orb-Demo",
+        "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+        "commit_tree_sha": "8b651fc94e8f3f164aa631edabc06d9fda224cd1",
+        "path": "app/src/main/java/com/example/orb/task/PhotoTextureRenderer.kt",
+        "git_blob_sha": "24b548b044dae53f00273c40734237758de24942",
+        "line_ranges": [
+          "14-20",
+          "22"
+        ],
+        "finding": "Tab2 TASK_PERIMETER_DEMO studio background, animated caustics and cropped fishing photo."
+      },
+      {
+        "repository": "pan277942135/AI-Orb-Demo",
+        "commit": "620d0e9acf8f9d85184294d15de1e9fb232e4419",
+        "commit_tree_sha": "8b651fc94e8f3f164aa631edabc06d9fda224cd1",
+        "path": "app/src/main/java/com/example/orb/scene/AIOrbBackground.kt",
+        "git_blob_sha": "39605e61370785171adeaad56268b4aaee4ba37e",
+        "line_ranges": [
+          "10-17",
+          "23-40"
+        ],
+        "finding": "Internal AI Orb emerald/bokeh backdrop, not full Result page."
+      }
+    ]
+  },
+  "result_owner_resolution": "UNRESOLVED_WITH_EVIDENCE",
+  "direct_extraction_started": false
+}
