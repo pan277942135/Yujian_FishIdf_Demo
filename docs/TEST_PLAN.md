@@ -89,7 +89,7 @@
 - F1–F6 验收范围以 [项目任务索引](PROJECT.md) 和各 Issue 为准；源仓库测试不是目标工程通过证据。
 - 实测用户照片纹理身份、EXIF / UV / Mask / Contour 坐标一致、真实绘制稳定回执、能量回收和解体顺序、同一结果快照交接。
 - 模型验收必须覆盖 YOLOX + TFLite + SlimSAM Encoder/Decoder 真实运行、连续识别、切图取消、UNKNOWN / NO_FISH / 错误路径及 native 生命周期。
-- 目标 API36 环境和真机型号、时间合同、性能预算、视觉参考与像素门仍待确认；相关任务执行前冻结，不得凭空宣称 PASS。
+- 目标 API36 环境、真机型号、时间合同和性能预算按对应 Issue 冻结；唯一 26KF 视觉参考已由人工冻结（[Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)），但原始 PNG 的 GitHub 归档仍待完成，具体像素数值门不得从总览图自行臆造。
 - AI Orb 源构建错误和视觉 Gate 失败须在目标迁移中恢复验证，不得降低阈值掩盖失败。
 
 ## 三方验收职责（V1.3）

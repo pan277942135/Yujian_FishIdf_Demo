@@ -115,7 +115,7 @@ design/
 | 设计项 | 状态 | 依据 |
 | --- | --- | --- |
 | 核心用户流程 | 方向已冻结，细节待补全 | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
-| 页面结构 | 待冻结 | 待建立 Issue |
+| 页面结构与关键帧顺序 | 已按唯一 26KF 总览图冻结；未显示的业务细节不自行推定 | [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) |
 | 唯一高保真视觉基准 | 已冻结；原始 PNG 归档待完成 | [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) |
 | AI Orb 效果 | 复用 AIOrbScene V3 / TASK_PERIMETER_DEMO | [Issue #5](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/5) |
 | 鱼体金色轮廓 | 复用 FishContourGlowCanvas + 真实 Mask/Contour | [Issue #7](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/7) |
