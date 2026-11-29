@@ -2,7 +2,7 @@
 
 **Status: BLOCKED before the API36 runner started**  
 **API / Instrumentation / APK status: NOT RUN**  
-**Issue #4 remains OPEN / IN_REVIEW; human device validation is pending.**
+**Issue #4 is OPEN; its description says `IN_REVIEW`, while the public Projects status currently reads `Backlog`. Human device validation is pending.**
 
 ## Source and Host CI
 
@@ -26,6 +26,10 @@ It returned `Forbidden` while resolving the workflow through `api.github.com`; n
 The managed runtime reports enforced restricted egress without `api.github.com`. The saved environment configuration draft includes `api.github.com`, but it requires review and publish before it affects this runtime. The draft's `GH_TASK_TOKEN` user-provided secret has no saved binding. The cloud desktop interaction tool is unavailable in this chat, so the GitHub Actions page cannot be used to dispatch interactively.
 
 This is an environment access block. It is not an emulator, Gradle, application test, or APK delivery failure. No production source or assertion was changed to work around it.
+
+## Issue #4 status
+
+The public Issue page currently reports the issue state as OPEN, includes `Status IN_REVIEW` in its description, and exposes a Projects status of `Backlog`. This attempt could not write to GitHub, so no label, issue comment, or Projects status was changed. After access is restored, the successful automation must add `F1_V1_2_READY_FOR_HUMAN_QA` and leave the issue open for device review.
 
 ## API36 19-method matrix
 
