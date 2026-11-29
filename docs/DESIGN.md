@@ -21,7 +21,7 @@ AI Orb 是识别能量来源：图片四周光效和鱼体轮廓绘画光效均�
 
 ## 2.1 唯一高保真视觉基准（人工冻结 2026-11-29）
 
-**唯一视觉基准：** 用户本轮上传的 `AI_26KF_HighRes_Overview (1).png`（26KF 流程关键帧总览）。对应 GitHub 归档目标：`design/references/AI_26KF_HighRes_Overview.png`，由 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) 跟踪。
+**唯一视觉基准：** 用户本轮上传的 `26KF_HighRes_Overview.png`（26KF 流程关键帧总览）。对应 GitHub 归档目标：`design/references/26KF_HighRes_Overview.png`，由 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) 跟踪。
 
 - 该图是整个 Demo 的唯一高保真视觉来源和视觉验收基准；不得以旧 Demo 截图、其他历史方案、临时探索稿或 AI 生成图替代。
 - 必须将原始 PNG 实际归档至上述路径，保持原始分辨率、比例和完整画面，并在 Issue #12 记录文件大小与 SHA256。仅记录文件名不等于完成归档。
