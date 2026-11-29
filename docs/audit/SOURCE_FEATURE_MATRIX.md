@@ -12,6 +12,7 @@
 | 相机拍照 | 未发现完整 CameraX 实现 | 有，CameraX | 以 Fish 的 CameraX 为候选，接入统一图片输入 |
 | EXIF / 图片方向 | 有基础图片解码处理 | 有专门 ExifPhotoLoader | 以 Fish 的 EXIF 归一化为候选基线 |
 | 图片显示与 UV | PhotoFrameGeometry / PhotoUvTransform / GLES 纹理 | Compose Image + ImageCoordinateMapper | 统一唯一图片几何和坐标合同 |
+| 用户动态照片进入完整 Orb Task Scene | PhotoTextureRenderer 有 uploadCustomPhotoBitmap helper，但 AIOrbScene 未接入 Main 的用户图片 URI | Fish Main 的 PhotoPicker / CameraX URI 进入 ExifPhotoLoader / ViewModel | 新增受控 GL Thread 上传桥接，绑定 photoGenerationId；不能继续使用内置 demo photo 作为用户结果 |
 | AI Orb 3D 内核 | 有，V3 32 Z-slice WebP / GLES 3.0 | 无 | 复用候选，需人工确认完整 Orb 视觉路径 |
 | Orb 玻璃 / 光学 | 有，Crystal Lens / Refraction / Bloom 等 | 无 | 复用候选；不复制 WaterWorld 的第二套球体 |
 | Orb Resident / 内部光丝 | 有多套 Orb / WaterWorld Resident 实现 | 无 | 人工决定采用哪套，不默认叠加两套 Resident |
