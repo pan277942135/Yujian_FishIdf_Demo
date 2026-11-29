@@ -24,7 +24,7 @@
 | WaterWorld | 不迁移完整生态子系统及其历史资产 |
 | AI Runtime | 复用 Fish 的 ONNX Runtime 与 TFLite 本地推理 |
 | 模型组合 | YOLOX + MODEL_CROP_M1_v0.2（15 类）+ SlimSAM-77 Uniform Q8 |
-| 轮廓绘画 | 复用真实 Mask / Contour；先验证 Compose Canvas Overlay，若失败提交 GLES 方案复审 |
+| 轮廓绘画 | 直接复用 FishContourGlowCanvas 与真实 Mask/闭合 Contour；仅适配统一坐标、照片身份和 Orb Energy 快照；改变 renderer 或视觉效果须先获人工批准 |
 | 业务状态 | 唯一 RecognitionSession / Attempt / PhotoGeneration；不可变 RecognitionResultSnapshot |
 | 坐标 | 唯一 EXIF 归一化图片身份与 PhotoGeometrySnapshot；显式原图、推理图、裁剪、屏幕、GL UV 变换 |
 | 能量与时钟 | 唯一 Orb Energy Controller、同一能量身份、单调会话时钟；真实事件门控 |
