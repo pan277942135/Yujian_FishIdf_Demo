@@ -28,9 +28,9 @@
 | 业务状态 | 唯一 RecognitionSession / Attempt / PhotoGeneration；不可变 RecognitionResultSnapshot |
 | 坐标 | 唯一 EXIF 归一化图片身份与 PhotoGeometrySnapshot；显式原图、推理图、裁剪、屏幕、GL UV 变换 |
 | 能量与时钟 | 唯一 Orb Energy Controller、同一能量身份、单调会话时钟；真实事件门控 |
-| 构建版本 | 两源共同基线 Gradle 9.3.1 / AGP 9.1.1 / Kotlin 2.4.21；精确目标工具链与 SDK 待确认 |
-| Namespace / applicationId | 独立新包名方向确定；具体值待确认 |
-| 目标设备与性能 | 待确认；API36 Emulator 是建议验收环境，真机型号及性能预算未在本次批准中冻结 |
+| 构建版本 | 两源共同基线 Gradle 9.3.1 / AGP 9.1.1 / Kotlin 2.4.21；F1 冻结：JDK21、compileSdk 36.1、minSdk24、targetSdk36 |
+| Namespace / applicationId | F1：`com.yujian.fishidf.demo`（两者相同） |
+| 目标设备与性能 | F1：Hosted ubuntu-24.04 / API36 x86_64 KVM；人工目标真机 HUAWEI CMS-AL20 / Android 16；性能预算仍待后续冻结 |
 | 网络 | 核心推理全离线；不引入云端识别替代方案 |
 
 ### 2.1 锁定只读来源
