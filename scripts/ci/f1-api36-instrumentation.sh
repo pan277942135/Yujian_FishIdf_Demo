@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+set -uo pipefail
+mkdir -p delivery/api36/device delivery/api36/apk delivery/api36/instrumentation
+adb wait-for-device || { echo 'adb wait-for-device failed'; exit 1; }
+device_checks=0
+adb get-state > delivery/api36/device/adb-state.txt 2>&1 || device_checks=1
+adb shell getprop > delivery/api36/device/getprop.txt 2>&1 || device_checks=1
+adb shell settings get global animator_duration_scale > delivery/api36/device/animation-scale.txt 2>&1 || true
+adb shell getprop ro.build.version.sdk | tr -d '\r' > delivery/api36/device/api-level.txt || device_checks=1
+adb shell getprop ro.build.version.release | tr -d '\r' > delivery/api36/device/android-release.txt || device_checks=1
+adb shell getprop ro.product.cpu.abi | tr -d '\r' > delivery/api36/device/abi.txt || device_checks=1
+adb shell getprop ro.product.model | tr -d '\r' > delivery/api36/device/model.txt || device_checks=1
+adb shell getprop ro.build.fingerprint | tr -d '\r' > delivery/api36/device/build-fingerprint.txt || device_checks=1
+adb shell getprop sys.boot_completed | tr -d '\r' > delivery/api36/device/boot-completed.txt || device_checks=1
+adb devices -l > delivery/api36/device/adb-devices.txt || device_checks=1
+test "$(cat delivery/api36/device/adb-state.txt 2>/dev/null | tr -d '\r')" = device || device_checks=1
+test "$(cat delivery/api36/device/boot-completed.txt 2>/dev/null)" = 1 || device_checks=1
+test "$(cat delivery/api36/device/api-level.txt 2>/dev/null)" = 36 || device_checks=1
+test "$(cat delivery/api36/device/abi.txt 2>/dev/null)" = x86_64 || device_checks=1
+grep -Eq '[[:space:]]device([[:space:]]|$)' delivery/api36/device/adb-devices.txt || device_checks=1
+cat > delivery/api36/device/api36-environment.txt <<EOF
+Runner: ubuntu-24.04
+JDK: 21
+Emulator: API 36, google_apis, x86_64
+CPU cores: 4
+RAM: 4096M
+VM heap: 512M
+Back camera: emulated
+KVM: /dev/kvm checked readable and writable
+Device model: $(cat delivery/api36/device/model.txt)
+Android release: $(cat delivery/api36/device/android-release.txt)
+API level: $(cat delivery/api36/device/api-level.txt)
+ABI: $(cat delivery/api36/device/abi.txt)
+Build fingerprint: $(cat delivery/api36/device/build-fingerprint.txt)
+EOF
+if [ "$device_checks" -ne 0 ]; then
+  echo 'API36 device environment validation failed' > delivery/api36/device/device-validation-error.txt
+  adb logcat -d -v threadtime > delivery/api36/device/logcat.txt 2>/dev/null || true
+  exit 1
+fi
+bash scripts/ci/hosted-android-env.sh collect --phase post-boot --output-dir delivery/environment
+if ! python3 - <<'PY'
+import json, sys
+from pathlib import Path
+try:
+    accel = json.loads(Path('delivery/environment/emulator-accel-check.json').read_text()).get('passed') is True
+except (OSError, ValueError):
+    accel = False
+try:
+    profile = json.loads(Path('delivery/environment/emulator-validation.json').read_text()).get('passed') is True
+except (OSError, ValueError):
+    profile = False
+if not profile:
+    print('EMULATOR_PROFILE_MISMATCH; instrumentation not started')
+if not accel:
+    print('EMULATOR_ACCEL_CHECK_FAILED; instrumentation not started')
+sys.exit(0 if profile and accel else 1)
+PY
+then
+  echo 'Emulator profile or acceleration gate failed; instrumentation not started' > delivery/api36/device/emulator-preflight-gate.txt
+  adb logcat -d -v threadtime > delivery/api36/device/logcat.txt 2>/dev/null || true
+  exit 1
+fi
+set +e
+./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:connectedDebugAndroidTest \
+  --configuration-cache --configuration-cache-problems=fail \
+  -PgitSha="$GITHUB_SHA" 2>&1 | tee delivery/api36/gradle-api36.log
+gradle_status=${PIPESTATUS[0]}
+set -e
+cp app/build/outputs/apk/debug/app-debug.apk delivery/api36/apk/gradle-output.apk 2>/dev/null || true
+if [ -f delivery/api36/apk/gradle-output.apk ]; then
+  sha256sum delivery/api36/apk/gradle-output.apk > delivery/api36/apk/gradle-output.sha256
+fi
+adb shell pm path com.yujian.fishidf.demo | tr -d '\r' > delivery/api36/apk/installed-paths.txt || true
+index=0
+while IFS= read -r installed_line; do
+  installed_path=${installed_line#package:}
+  [ -n "$installed_path" ] || continue
+  installed_name=$(basename "$installed_path")
+  if [ "$installed_name" = base.apk ]; then installed_dest=delivery/api36/apk/installed-base.apk
+  else installed_dest="delivery/api36/apk/installed-split-${index}.apk"; fi
+  adb pull "$installed_path" "$installed_dest" || true
+  index=$((index + 1))
+done < delivery/api36/apk/installed-paths.txt
+find delivery/api36/apk -maxdepth 1 -name 'installed-*.apk' -type f -print0 | sort -z | xargs -0 -r sha256sum > delivery/api36/apk/installed-apks.sha256
+adb shell pm list instrumentation | tr -d '\r' > delivery/api36/instrumentation/installed-instrumentations.txt || true
+test_package=$(sed -n 's/^instrumentation:\([^/]*\)\/.*target=com.yujian.fishidf.demo).*/\1/p' delivery/api36/instrumentation/installed-instrumentations.txt | head -n1)
+if [ -n "$test_package" ]; then
+  adb shell run-as "$test_package" sh -c 'cd cache && tar -cf - f1-evidence' > delivery/api36/instrumentation/instrumentation-ui.tar 2> delivery/api36/instrumentation/evidence-export.log || true
+fi
+adb logcat -d -v threadtime > delivery/api36/device/logcat.txt || true
+if [ -d app/build/outputs/androidTest-results ]; then cp -R app/build/outputs/androidTest-results delivery/api36/instrumentation/; fi
+if [ -d app/build/reports/androidTests ]; then cp -R app/build/reports/androidTests delivery/api36/instrumentation/; fi
+printf '%s\n' "$gradle_status" > delivery/api36/gradle-exit-code.txt
+exit "$gradle_status"
