@@ -7,7 +7,7 @@
 | 资源域 | AI Orb | Fish Mask |
 |---|---:|---:|
 | app/src/main/assets | 40 文件，约 3.33 MB | 18 文件，约 23.8 MB |
-| app/src/main/res | 21 文件，约 2.91 MB | 常规 Android 资源 |
+| app/src/main/res | 21 个，2,910,004 bytes | 22 个，934,773 bytes |
 | 模型二进制 | 未发现 TFLite / ONNX 鱼类模型 | 4 个模型文件，23,784,881 bytes |
 | 测试图片 | 主要是演示 / 视觉样本 | 多张真实鱼图 fixture，约 2.33 MB |
 | 大型归档 | WaterWorld、历史 APK、ZIP、证据包 | CI 生成的大型诊断 / 证据包 |
@@ -62,6 +62,20 @@ Orb V3 的 32 张 WebP 是 256×256×32 空间体积切片，不得误当作 32 
 
 WaterWorld AssetStaging 会把 65+ 场景纹理 / Mesh / Draw Bindings / Motion Profile 解包到应用 Cache。若目标 Demo 不保留完整生态球，不应携带该资源链路。
 
+### 2.5 Orb / Photo 资源消费者映射
+
+| 资源 | 代码消费者 / 当前路径 | 迁移注意 |
+|---|---|---|
+| `orb_v3/volume/fluid_color_z00…z31.webp` | Orb V3 WebP Asset Loader / 3D Volume Texture / AIOrbCore | 32 张空间 Z-slice；保持完整 SHA / Manifest |
+| `orb_v3/maps/emerald_distribution.webp` | Orb V3 材质 / Volume 分布 | 与 MASTER_FIDELITY_V32 版本绑定 |
+| `orb_v3/optics/caustics.webp`、`glass_environment.webp` | Orb 光学 / Shader 渲染 | 保留真实消费者关系和授权 |
+| `tab2_background/tab2_underwater_bg.png` | Tab2 / WaterWorld 背景资源 | 是否进入目标产品由人工决定 |
+| `task_demo/fishing_photo.webp` | PhotoTextureRenderer 的默认演示照片 | 仅演示 / 回归素材，不得替代用户图片 |
+| `docs/tab2/assets/*` | 外围水光设计参考、图层包和结构图 | 属于设计 / 构建输入，不是全部直接打入 APK |
+| `releases/water-world-v2-v21/*` | WaterWorldAssetStaging / Loader / RenderGraph | 默认不迁移完整子系统 |
+
+**动态图片接入缺口：** `PhotoTextureRenderer.uploadCustomPhotoBitmap(bitmap)` 已存在，但锁定 Main 的 `AIOrbScene` Task 绘制路径仍调用内置 `fishing_photo.webp`；用户图片 URI 目前由 Main 的 `Tab2WaterWorldCanvas` 接收。两条路径没有形成统一动态照片桥接。
+
 ## 3. Fish-Mask-Gold-Contour-Lab-Demo 模型资产
 
 ### 3.1 模型二进制
@@ -75,6 +89,8 @@ WaterWorld AssetStaging 会把 65+ 场景纹理 / Mesh / Draw Bindings / Motion 
 | **模型二进制合计** | 4 个文件 | **23,784,881 bytes** | 各模型分别校验 | 端侧本地推理 |
 
 模型文件在 APK assets 内，运行时通过 SHA-256 校验；SlimSAM ONNX 文件会安装到应用 Cache 并再次校验。当前模型链路不要求云端推理。
+
+**Manifest 大小差异：** `slimsam_model_manifest.json` 中 Vision Encoder / Decoder 的 `size_bytes` 分别为 8,880,692 / 4,902,884 bytes；锁定 Git Tree 中实际文件分别为 8,882,165 / 4,903,810 bytes，合计相差 2,399 bytes。当前代码 / CI 有 SHA-256 校验，但 Manifest 的大小元数据需要在迁移前按实际文件重新生成。
 
 ### 3.2 模型合同与配置
 
@@ -102,6 +118,20 @@ WaterWorld AssetStaging 会把 65+ 场景纹理 / Mesh / Draw Bindings / Motion 
 - SlimSAM 模型来源为 Xenova/slimsam-77-uniform，Revision 5850ab45f587c112167512ffef949107115e26a0，清单声明 Apache-2.0；Q8 ONNX，CPU Execution Provider。
 - YOLOX 和 TFLite 分类器的来源 / 再分发许可在当前模型清单中不够完整，复制前必须补齐授权确认。
 - 分类器 metadata 记录了 GCS 训练资产来源 URI；这属于训练 / 模型溯源信息，不代表 Android 运行时调用 GCS。
+
+### 3.5 Fish 模型 / 资源消费者映射
+
+| 资源 | 代码消费者 | 迁移注意 |
+|---|---|---|
+| YOLOX ONNX | ModelAssetAudit / YoloxFishDetector | SHA、输入输出 Tensor、NMS 参数一起迁移 |
+| TFLite classifier | FishClassifierAssetAudit / FishSpeciesClassifier / FishClassifierPreprocessor | class_map、tensor_contract、metadata、metrics 和 release contract 必须成套 |
+| SlimSAM Encoder / Decoder ONNX | ModelAssetAudit / SlimSamSegmenter / ONNX Runtime Session | 两个 ONNX 与预处理配置、Tensor Contract、Embedding 生命周期一起迁移 |
+| class_map.json | FishClassifierAssetAudit / 分类结果中文映射 | class order 必须与 TFLite 输出索引一致 |
+| metrics.json | 模型质量审计 | 是离线数据集指标，不是实际场景承诺 |
+| test fixtures | SlimSamOnnxRuntimeTest / FishClassifierFourPhotoInstrumentationTest | 仅测试资源，不进入生产 APK |
+| font/*.ttf | 当前 `res/font` 中有 Cinzel / Plus Jakarta Sans 两个文件 | 本次静态代码搜索未确认实际引用；迁移前确认是否使用及许可 |
+
+## 4. Fish Mask 测试资源与证据
 
 ### 3.4 SlimSAM Tensor 与内存要点
 
@@ -131,7 +161,10 @@ Exact-HEAD CI 46167979537：
 - Debug APK ZIP：101,238,352 bytes。
 - Diagnostics ZIP：约 1.49 GB。
 - Evidence ZIP：约 1.48 GB。
-- JUnit ZIP：约 18 KB。
+- JUnit ZIP：18,469 bytes。
+- API36 classifier evidence ZIP：11,739 bytes。
+- API36 Instrumentation：2/2 tests PASS；四张 fixture 全部完成 YOLOX + TFLite 推理，3 张 SUCCESS、1 张 UNKNOWN。
+- API36 测试记录中的 YOLOX 单图耗时约 58–122 ms，分类器约 8–9 ms；这是 CI Emulator 的单次观测，不作为目标真机性能承诺。
 
 Diagnostics / Evidence 是 CI 运行生成物，禁止进入目标 APK。目标工程只应保留精简的模型校验、关键阶段日志、必要 Mask / PixelCopy / 关键帧证据和 SHA 清单。
 
