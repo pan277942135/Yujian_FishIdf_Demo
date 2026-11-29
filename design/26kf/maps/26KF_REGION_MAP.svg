@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="2048px" height="1327px" viewBox="0 0 2048 1327">
+<title>26KF Atlas region map</title><desc>Editable layered overlay. Coordinates are source PNG pixels.</desc>
+<g id="layer-atlas-reference" inkscape:groupmode="layer" inkscape:label="01 Atlas reference">
+<image x="0" y="0" width="2048" height="1327" href="../../references/26KF_HighRes_Overview.png" xlink:href="../../references/26KF_HighRes_Overview.png" preserveAspectRatio="none"/>
+</g>
+<g id="layer-frame-boundaries" inkscape:groupmode="layer" inkscape:label="02 Frame boundaries" fill="none" stroke="#e31b23" stroke-width="1.6">
+<rect id="KF01-frame" x="0" y="44" width="222" height="412"><title>KF01 source KF00; bbox [0, 44, 222, 412]</title></rect>
+<rect id="KF02-frame" x="229" y="44" width="221" height="412"><title>KF02 source KF01; bbox [229, 44, 221, 412]</title></rect>
+<rect id="KF03-frame" x="458" y="44" width="221" height="412"><title>KF03 source KF02; bbox [458, 44, 221, 412]</title></rect>
+<rect id="KF04-frame" x="686" y="44" width="221" height="412"><title>KF04 source KF03; bbox [686, 44, 221, 412]</title></rect>
+<rect id="KF05-frame" x="914" y="44" width="221" height="412"><title>KF05 source KF04; bbox [914, 44, 221, 412]</title></rect>
+<rect id="KF06-frame" x="1142" y="44" width="221" height="412"><title>KF06 source KF05; bbox [1142, 44, 221, 412]</title></rect>
+<rect id="KF07-frame" x="1370" y="44" width="221" height="412"><title>KF07 source KF06; bbox [1370, 44, 221, 412]</title></rect>
+<rect id="KF08-frame" x="1598" y="44" width="222" height="412"><title>KF08 source KF07; bbox [1598, 44, 222, 412]</title></rect>
+<rect id="KF09-frame" x="1827" y="44" width="221" height="412"><title>KF09 source KF08; bbox [1827, 44, 221, 412]</title></rect>
+<rect id="KF10-frame" x="0" y="462" width="222" height="412"><title>KF10 source KF09; bbox [0, 462, 222, 412]</title></rect>
+<rect id="KF11-frame" x="229" y="462" width="221" height="412"><title>KF11 source KF10; bbox [229, 462, 221, 412]</title></rect>
+<rect id="KF12-frame" x="458" y="462" width="221" height="412"><title>KF12 source KF11; bbox [458, 462, 221, 412]</title></rect>
+<rect id="KF13-frame" x="686" y="462" width="221" height="412"><title>KF13 source KF12; bbox [686, 462, 221, 412]</title></rect>
+<rect id="KF14-frame" x="914" y="462" width="221" height="412"><title>KF14 source KF13; bbox [914, 462, 221, 412]</title></rect>
+<rect id="KF15-frame" x="1142" y="462" width="221" height="412"><title>KF15 source KF14; bbox [1142, 462, 221, 412]</title></rect>
+<rect id="KF16-frame" x="1370" y="462" width="221" height="412"><title>KF16 source KF15; bbox [1370, 462, 221, 412]</title></rect>
+<rect id="KF17-frame" x="1598" y="462" width="222" height="412"><title>KF17 source KF16; bbox [1598, 462, 222, 412]</title></rect>
+<rect id="KF18-frame" x="1827" y="462" width="221" height="412"><title>KF18 source KF17; bbox [1827, 462, 221, 412]</title></rect>
+<rect id="KF19-frame" x="0" y="880" width="222" height="412"><title>KF19 source KF18; bbox [0, 880, 222, 412]</title></rect>
+<rect id="KF20-frame" x="229" y="880" width="221" height="412"><title>KF20 source KF19; bbox [229, 880, 221, 412]</title></rect>
+<rect id="KF21-frame" x="458" y="880" width="221" height="412"><title>KF21 source KF20; bbox [458, 880, 221, 412]</title></rect>
+<rect id="KF22-frame" x="686" y="880" width="221" height="412"><title>KF22 source KF21; bbox [686, 880, 221, 412]</title></rect>
+<rect id="KF23-frame" x="914" y="880" width="221" height="412"><title>KF23 source KF22; bbox [914, 880, 221, 412]</title></rect>
+<rect id="KF24-frame" x="1142" y="880" width="221" height="412"><title>KF24 source KF23; bbox [1142, 880, 221, 412]</title></rect>
+<rect id="KF25-frame" x="1370" y="880" width="221" height="412"><title>KF25 source KF24; bbox [1370, 880, 221, 412]</title></rect>
+<rect id="KF26-frame" x="1598" y="880" width="222" height="412"><title>KF26 source KF25; bbox [1598, 880, 222, 412]</title></rect>
+</g>
+<g id="layer-viewports" inkscape:groupmode="layer" inkscape:label="03 App viewports" fill="none" stroke="#006bff" stroke-width="1.4" stroke-dasharray="5 3">
+<rect id="VP_KF01" x="0" y="61" width="222" height="395"><title>KF01 displayed page viewport [222, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF02" x="229" y="61" width="221" height="395"><title>KF02 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF03" x="458" y="61" width="221" height="395"><title>KF03 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF04" x="686" y="61" width="221" height="395"><title>KF04 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF05" x="914" y="61" width="221" height="395"><title>KF05 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF06" x="1142" y="61" width="221" height="395"><title>KF06 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF07" x="1370" y="61" width="221" height="395"><title>KF07 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF08" x="1598" y="61" width="222" height="395"><title>KF08 displayed page viewport [222, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF09" x="1827" y="61" width="221" height="395"><title>KF09 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF10" x="0" y="479" width="222" height="395"><title>KF10 displayed page viewport [222, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF11" x="229" y="479" width="221" height="395"><title>KF11 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF12" x="458" y="479" width="221" height="395"><title>KF12 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF13" x="686" y="479" width="221" height="395"><title>KF13 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF14" x="914" y="479" width="221" height="395"><title>KF14 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF15" x="1142" y="479" width="221" height="395"><title>KF15 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF16" x="1370" y="479" width="221" height="395"><title>KF16 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF17" x="1598" y="479" width="222" height="395"><title>KF17 displayed page viewport [222, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF18" x="1827" y="479" width="221" height="395"><title>KF18 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF19" x="0" y="897" width="222" height="395"><title>KF19 displayed page viewport [222, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF20" x="229" y="897" width="221" height="395"><title>KF20 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF21" x="458" y="897" width="221" height="395"><title>KF21 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF22" x="686" y="897" width="221" height="395"><title>KF22 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF23" x="914" y="897" width="221" height="395"><title>KF23 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF24" x="1142" y="897" width="221" height="395"><title>KF24 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF25" x="1370" y="897" width="221" height="395"><title>KF25 displayed page viewport [221, 395]; native resolution unknown</title></rect>
+<rect id="VP_KF26" x="1598" y="897" width="222" height="395"><title>KF26 displayed page viewport [222, 395]; native resolution unknown</title></rect>
+</g>
+<g id="layer-04-photo-regions" inkscape:groupmode="layer" inkscape:label="04 Photo regions" fill="none" stroke="#ff1493" stroke-width="1.2">
+<rect x="477" y="92" width="184" height="245"><title>KF03 CMP_PHOTO_CONTAINER photo-recognition; bbox [477, 92, 184, 245]</title></rect>
+<rect x="705" y="92" width="184" height="245"><title>KF04 CMP_PHOTO_CONTAINER photo-recognition; bbox [705, 92, 184, 245]</title></rect>
+<rect x="933" y="92" width="184" height="245"><title>KF05 CMP_PHOTO_CONTAINER photo-recognition; bbox [933, 92, 184, 245]</title></rect>
+<rect x="1161" y="92" width="184" height="245"><title>KF06 CMP_PHOTO_CONTAINER photo-recognition; bbox [1161, 92, 184, 245]</title></rect>
+<rect x="1389" y="92" width="184" height="245"><title>KF07 CMP_PHOTO_CONTAINER photo-recognition; bbox [1389, 92, 184, 245]</title></rect>
+<rect x="1617" y="92" width="184" height="245"><title>KF08 CMP_PHOTO_CONTAINER photo-recognition; bbox [1617, 92, 184, 245]</title></rect>
+<rect x="1846" y="92" width="184" height="245"><title>KF09 CMP_PHOTO_CONTAINER photo-recognition; bbox [1846, 92, 184, 245]</title></rect>
+<rect x="19" y="510" width="184" height="245"><title>KF10 CMP_PHOTO_CONTAINER photo-recognition; bbox [19, 510, 184, 245]</title></rect>
+<rect x="248" y="510" width="184" height="245"><title>KF11 CMP_PHOTO_CONTAINER photo-recognition; bbox [248, 510, 184, 245]</title></rect>
+<rect x="477" y="510" width="184" height="245"><title>KF12 CMP_PHOTO_CONTAINER photo-recognition; bbox [477, 510, 184, 245]</title></rect>
+<rect x="705" y="510" width="184" height="245"><title>KF13 CMP_PHOTO_CONTAINER photo-recognition; bbox [705, 510, 184, 245]</title></rect>
+<rect x="933" y="510" width="184" height="245"><title>KF14 CMP_PHOTO_CONTAINER photo-recognition; bbox [933, 510, 184, 245]</title></rect>
+<rect x="1161" y="510" width="184" height="245"><title>KF15 CMP_PHOTO_CONTAINER photo-recognition; bbox [1161, 510, 184, 245]</title></rect>
+<rect x="1389" y="510" width="184" height="245"><title>KF16 CMP_PHOTO_CONTAINER photo-recognition; bbox [1389, 510, 184, 245]</title></rect>
+<rect x="1618" y="510" width="182" height="245"><title>KF17 CMP_PHOTO_CONTAINER photo-recognition; bbox [1618, 510, 182, 245]</title></rect>
+<rect x="1847" y="510" width="182" height="245"><title>KF18 CMP_PHOTO_CONTAINER photo-recognition; bbox [1847, 510, 182, 245]</title></rect>
+<rect x="20" y="928" width="182" height="245"><title>KF19 CMP_PHOTO_CONTAINER photo-recognition; bbox [20, 928, 182, 245]</title></rect>
+<rect x="249" y="928" width="182" height="245"><title>KF20 CMP_PHOTO_CONTAINER photo-recognition; bbox [249, 928, 182, 245]</title></rect>
+<rect x="489" y="928" width="160" height="151"><title>KF21 CMP_RESULT_HERO_PHOTO visible; bbox [489, 928, 160, 151]</title></rect>
+<rect x="752" y="922" width="94" height="137"><title>KF22 CMP_RESULT_PHOTO_THUMBNAIL visible; bbox [752, 922, 94, 137]</title></rect>
+<rect x="980" y="922" width="94" height="137"><title>KF23 CMP_RESULT_PHOTO_THUMBNAIL visible; bbox [980, 922, 94, 137]</title></rect>
+<rect x="1208" y="922" width="94" height="137"><title>KF24 CMP_RESULT_PHOTO_THUMBNAIL visible; bbox [1208, 922, 94, 137]</title></rect>
+<rect x="1436" y="922" width="94" height="137"><title>KF25 CMP_RESULT_PHOTO_THUMBNAIL visible; bbox [1436, 922, 94, 137]</title></rect>
+<rect x="1664" y="922" width="94" height="137"><title>KF26 CMP_RESULT_PHOTO_THUMBNAIL visible; bbox [1664, 922, 94, 137]</title></rect>
+</g>
+<g id="layer-05-orb-and-waterlight-regions" inkscape:groupmode="layer" inkscape:label="05 Orb and waterlight regions" fill="none" stroke="#08bd3d" stroke-width="1.2">
+<rect x="523" y="357" width="92" height="91"><title>KF03 CMP_AI_ORB_SCENE orb-active; bbox [523, 357, 92, 91]</title></rect>
+<rect x="541" y="368" width="56" height="61"><title>KF03 CMP_ORB_CORE core-visible; bbox [541, 368, 56, 61]</title></rect>
+<rect x="536" y="363" width="66" height="71"><title>KF03 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [536, 363, 66, 71]</title></rect>
+<rect x="523" y="357" width="92" height="91"><title>KF03 CMP_ORB_TASK_ENERGY energy-active; bbox [523, 357, 92, 91]</title></rect>
+<rect x="751" y="357" width="92" height="91"><title>KF04 CMP_AI_ORB_SCENE orb-active; bbox [751, 357, 92, 91]</title></rect>
+<rect x="769" y="368" width="56" height="61"><title>KF04 CMP_ORB_CORE core-visible; bbox [769, 368, 56, 61]</title></rect>
+<rect x="764" y="363" width="66" height="71"><title>KF04 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [764, 363, 66, 71]</title></rect>
+<rect x="751" y="357" width="92" height="91"><title>KF04 CMP_ORB_TASK_ENERGY energy-active; bbox [751, 357, 92, 91]</title></rect>
+<rect x="979" y="357" width="92" height="91"><title>KF05 CMP_AI_ORB_SCENE orb-active; bbox [979, 357, 92, 91]</title></rect>
+<rect x="997" y="368" width="56" height="61"><title>KF05 CMP_ORB_CORE core-visible; bbox [997, 368, 56, 61]</title></rect>
+<rect x="992" y="363" width="66" height="71"><title>KF05 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [992, 363, 66, 71]</title></rect>
+<rect x="979" y="357" width="92" height="91"><title>KF05 CMP_ORB_TASK_ENERGY energy-active; bbox [979, 357, 92, 91]</title></rect>
+<rect x="1207" y="357" width="92" height="91"><title>KF06 CMP_AI_ORB_SCENE orb-active; bbox [1207, 357, 92, 91]</title></rect>
+<rect x="1225" y="368" width="56" height="61"><title>KF06 CMP_ORB_CORE core-visible; bbox [1225, 368, 56, 61]</title></rect>
+<rect x="1220" y="363" width="66" height="71"><title>KF06 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [1220, 363, 66, 71]</title></rect>
+<rect x="1207" y="357" width="92" height="91"><title>KF06 CMP_ORB_TASK_ENERGY energy-active; bbox [1207, 357, 92, 91]</title></rect>
+<rect x="1152" y="86" width="202" height="257"><title>KF06 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [1152, 86, 202, 257]</title></rect>
+<rect x="1435" y="357" width="92" height="91"><title>KF07 CMP_AI_ORB_SCENE orb-active; bbox [1435, 357, 92, 91]</title></rect>
+<rect x="1453" y="368" width="56" height="61"><title>KF07 CMP_ORB_CORE core-visible; bbox [1453, 368, 56, 61]</title></rect>
+<rect x="1448" y="363" width="66" height="71"><title>KF07 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [1448, 363, 66, 71]</title></rect>
+<rect x="1435" y="357" width="92" height="91"><title>KF07 CMP_ORB_TASK_ENERGY energy-active; bbox [1435, 357, 92, 91]</title></rect>
+<rect x="1380" y="86" width="202" height="257"><title>KF07 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [1380, 86, 202, 257]</title></rect>
+<rect x="1663" y="357" width="92" height="91"><title>KF08 CMP_AI_ORB_SCENE orb-active; bbox [1663, 357, 92, 91]</title></rect>
+<rect x="1681" y="368" width="56" height="61"><title>KF08 CMP_ORB_CORE core-visible; bbox [1681, 368, 56, 61]</title></rect>
+<rect x="1676" y="363" width="66" height="71"><title>KF08 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [1676, 363, 66, 71]</title></rect>
+<rect x="1663" y="357" width="92" height="91"><title>KF08 CMP_ORB_TASK_ENERGY energy-active; bbox [1663, 357, 92, 91]</title></rect>
+<rect x="1608" y="86" width="202" height="257"><title>KF08 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [1608, 86, 202, 257]</title></rect>
+<rect x="1892" y="357" width="92" height="91"><title>KF09 CMP_AI_ORB_SCENE orb-active; bbox [1892, 357, 92, 91]</title></rect>
+<rect x="1910" y="368" width="56" height="61"><title>KF09 CMP_ORB_CORE core-visible; bbox [1910, 368, 56, 61]</title></rect>
+<rect x="1905" y="363" width="66" height="71"><title>KF09 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [1905, 363, 66, 71]</title></rect>
+<rect x="1892" y="357" width="92" height="91"><title>KF09 CMP_ORB_TASK_ENERGY energy-active; bbox [1892, 357, 92, 91]</title></rect>
+<rect x="1837" y="86" width="202" height="257"><title>KF09 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [1837, 86, 202, 257]</title></rect>
+<rect x="65" y="775" width="92" height="91"><title>KF10 CMP_AI_ORB_SCENE orb-active; bbox [65, 775, 92, 91]</title></rect>
+<rect x="83" y="786" width="56" height="61"><title>KF10 CMP_ORB_CORE core-visible; bbox [83, 786, 56, 61]</title></rect>
+<rect x="78" y="781" width="66" height="71"><title>KF10 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [78, 781, 66, 71]</title></rect>
+<rect x="65" y="775" width="92" height="91"><title>KF10 CMP_ORB_TASK_ENERGY energy-active; bbox [65, 775, 92, 91]</title></rect>
+<rect x="10" y="504" width="202" height="257"><title>KF10 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [10, 504, 202, 257]</title></rect>
+<rect x="294" y="775" width="92" height="91"><title>KF11 CMP_AI_ORB_SCENE orb-active; bbox [294, 775, 92, 91]</title></rect>
+<rect x="312" y="786" width="56" height="61"><title>KF11 CMP_ORB_CORE core-visible; bbox [312, 786, 56, 61]</title></rect>
+<rect x="307" y="781" width="66" height="71"><title>KF11 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [307, 781, 66, 71]</title></rect>
+<rect x="294" y="775" width="92" height="91"><title>KF11 CMP_ORB_TASK_ENERGY energy-active; bbox [294, 775, 92, 91]</title></rect>
+<rect x="239" y="504" width="202" height="257"><title>KF11 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [239, 504, 202, 257]</title></rect>
+<rect x="523" y="775" width="92" height="91"><title>KF12 CMP_AI_ORB_SCENE orb-active; bbox [523, 775, 92, 91]</title></rect>
+<rect x="541" y="786" width="56" height="61"><title>KF12 CMP_ORB_CORE core-visible; bbox [541, 786, 56, 61]</title></rect>
+<rect x="536" y="781" width="66" height="71"><title>KF12 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [536, 781, 66, 71]</title></rect>
+<rect x="523" y="775" width="92" height="91"><title>KF12 CMP_ORB_TASK_ENERGY energy-active; bbox [523, 775, 92, 91]</title></rect>
+<rect x="468" y="504" width="202" height="257"><title>KF12 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [468, 504, 202, 257]</title></rect>
+<rect x="751" y="775" width="92" height="91"><title>KF13 CMP_AI_ORB_SCENE orb-active; bbox [751, 775, 92, 91]</title></rect>
+<rect x="769" y="786" width="56" height="61"><title>KF13 CMP_ORB_CORE core-visible; bbox [769, 786, 56, 61]</title></rect>
+<rect x="764" y="781" width="66" height="71"><title>KF13 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [764, 781, 66, 71]</title></rect>
+<rect x="751" y="775" width="92" height="91"><title>KF13 CMP_ORB_TASK_ENERGY energy-active; bbox [751, 775, 92, 91]</title></rect>
+<rect x="696" y="504" width="202" height="257"><title>KF13 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [696, 504, 202, 257]</title></rect>
+<rect x="979" y="775" width="92" height="91"><title>KF14 CMP_AI_ORB_SCENE orb-active; bbox [979, 775, 92, 91]</title></rect>
+<rect x="997" y="786" width="56" height="61"><title>KF14 CMP_ORB_CORE core-visible; bbox [997, 786, 56, 61]</title></rect>
+<rect x="992" y="781" width="66" height="71"><title>KF14 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [992, 781, 66, 71]</title></rect>
+<rect x="979" y="775" width="92" height="91"><title>KF14 CMP_ORB_TASK_ENERGY energy-active; bbox [979, 775, 92, 91]</title></rect>
+<rect x="924" y="504" width="202" height="257"><title>KF14 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [924, 504, 202, 257]</title></rect>
+<rect x="1207" y="775" width="92" height="91"><title>KF15 CMP_AI_ORB_SCENE orb-active; bbox [1207, 775, 92, 91]</title></rect>
+<rect x="1225" y="786" width="56" height="61"><title>KF15 CMP_ORB_CORE core-visible; bbox [1225, 786, 56, 61]</title></rect>
+<rect x="1220" y="781" width="66" height="71"><title>KF15 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [1220, 781, 66, 71]</title></rect>
+<rect x="1207" y="775" width="92" height="91"><title>KF15 CMP_ORB_TASK_ENERGY energy-active; bbox [1207, 775, 92, 91]</title></rect>
+<rect x="1152" y="504" width="202" height="257"><title>KF15 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [1152, 504, 202, 257]</title></rect>
+<rect x="1409" y="758" width="144" height="109"><title>KF16 CMP_AI_ORB_SCENE orb-active; bbox [1409, 758, 144, 109]</title></rect>
+<rect x="1440" y="777" width="78" height="68"><title>KF16 CMP_ORB_CORE core-visible; bbox [1440, 777, 78, 68]</title></rect>
+<rect x="1435" y="772" width="88" height="78"><title>KF16 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [1435, 772, 88, 78]</title></rect>
+<rect x="1409" y="758" width="144" height="109"><title>KF16 CMP_ORB_TASK_ENERGY energy-active; bbox [1409, 758, 144, 109]</title></rect>
+<rect x="1380" y="504" width="202" height="257"><title>KF16 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [1380, 504, 202, 257]</title></rect>
+<rect x="1610" y="759" width="198" height="100"><title>KF17 CMP_AI_ORB_SCENE orb-active; bbox [1610, 759, 198, 100]</title></rect>
+<rect x="1664" y="779" width="90" height="68"><title>KF17 CMP_ORB_CORE core-visible; bbox [1664, 779, 90, 68]</title></rect>
+<rect x="1659" y="774" width="100" height="78"><title>KF17 CMP_ORB_GLASS_OPTICAL glass-optics-visible; bbox [1659, 774, 100, 78]</title></rect>
+<rect x="1610" y="759" width="198" height="100"><title>KF17 CMP_ORB_TASK_ENERGY energy-active; bbox [1610, 759, 198, 100]</title></rect>
+<rect x="1608" y="504" width="202" height="257"><title>KF17 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [1608, 504, 202, 257]</title></rect>
+<rect x="1838" y="763" width="200" height="105"><title>KF18 CMP_AI_ORB_SCENE energy-transition; bbox [1838, 763, 200, 105]</title></rect>
+<rect x="1838" y="763" width="200" height="105"><title>KF18 CMP_ORB_TASK_ENERGY energy-transition; bbox [1838, 763, 200, 105]</title></rect>
+<rect x="1837" y="504" width="202" height="257"><title>KF18 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [1837, 504, 202, 257]</title></rect>
+<rect x="11" y="1181" width="200" height="105"><title>KF19 CMP_AI_ORB_SCENE energy-transition; bbox [11, 1181, 200, 105]</title></rect>
+<rect x="11" y="1181" width="200" height="105"><title>KF19 CMP_ORB_TASK_ENERGY energy-transition; bbox [11, 1181, 200, 105]</title></rect>
+<rect x="10" y="922" width="202" height="257"><title>KF19 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [10, 922, 202, 257]</title></rect>
+<rect x="240" y="1181" width="200" height="105"><title>KF20 CMP_AI_ORB_SCENE energy-transition; bbox [240, 1181, 200, 105]</title></rect>
+<rect x="240" y="1181" width="200" height="105"><title>KF20 CMP_ORB_TASK_ENERGY energy-transition; bbox [240, 1181, 200, 105]</title></rect>
+<rect x="239" y="922" width="202" height="257"><title>KF20 CMP_PERIMETER_WATERLIGHT photo-perimeter-effect; bbox [239, 922, 202, 257]</title></rect>
+<rect x="462" y="917" width="214" height="370"><title>KF21 CMP_PERIMETER_WATERLIGHT page-environment; bbox [462, 917, 214, 370]</title></rect>
+</g>
+<g id="layer-06-fish-and-contour-regions" inkscape:groupmode="layer" inkscape:label="06 Fish and contour regions" fill="none" stroke="#ffa500" stroke-width="1.2">
+<rect x="51" y="518" width="75" height="230"><title>KF10 CMP_FISH_BODY photo-subject; bbox [51, 518, 75, 230]</title></rect>
+<rect x="280" y="518" width="75" height="230"><title>KF11 CMP_FISH_BODY photo-subject; bbox [280, 518, 75, 230]</title></rect>
+<rect x="275" y="514" width="86" height="238"><title>KF11 CMP_GOLD_CONTOUR contour-progress-01; bbox [275, 514, 86, 238]</title></rect>
+<rect x="272" y="511" width="92" height="244"><title>KF11 CMP_CONTOUR_GLOW contour-glow-01; bbox [272, 511, 92, 244]</title></rect>
+<rect x="509" y="518" width="75" height="230"><title>KF12 CMP_FISH_BODY photo-subject; bbox [509, 518, 75, 230]</title></rect>
+<rect x="504" y="514" width="86" height="238"><title>KF12 CMP_GOLD_CONTOUR contour-progress-02; bbox [504, 514, 86, 238]</title></rect>
+<rect x="501" y="511" width="92" height="244"><title>KF12 CMP_CONTOUR_GLOW contour-glow-02; bbox [501, 511, 92, 244]</title></rect>
+<rect x="737" y="518" width="75" height="230"><title>KF13 CMP_FISH_BODY photo-subject; bbox [737, 518, 75, 230]</title></rect>
+<rect x="732" y="514" width="86" height="238"><title>KF13 CMP_GOLD_CONTOUR contour-progress-03; bbox [732, 514, 86, 238]</title></rect>
+<rect x="729" y="511" width="92" height="244"><title>KF13 CMP_CONTOUR_GLOW contour-glow-03; bbox [729, 511, 92, 244]</title></rect>
+<rect x="965" y="518" width="75" height="230"><title>KF14 CMP_FISH_BODY photo-subject; bbox [965, 518, 75, 230]</title></rect>
+<rect x="960" y="514" width="86" height="238"><title>KF14 CMP_GOLD_CONTOUR contour-progress-04; bbox [960, 514, 86, 238]</title></rect>
+<rect x="957" y="511" width="92" height="244"><title>KF14 CMP_CONTOUR_GLOW contour-glow-04; bbox [957, 511, 92, 244]</title></rect>
+<rect x="1193" y="518" width="75" height="230"><title>KF15 CMP_FISH_BODY photo-subject; bbox [1193, 518, 75, 230]</title></rect>
+<rect x="1188" y="514" width="86" height="238"><title>KF15 CMP_GOLD_CONTOUR contour-progress-05; bbox [1188, 514, 86, 238]</title></rect>
+<rect x="1185" y="511" width="92" height="244"><title>KF15 CMP_CONTOUR_GLOW contour-glow-05; bbox [1185, 511, 92, 244]</title></rect>
+</g>
+<g id="layer-07-glyph-and-result-regions" inkscape:groupmode="layer" inkscape:label="07 Glyph and result regions" fill="none" stroke="#8a2be2" stroke-width="1.2">
+<rect x="1852" y="781" width="172" height="72"><title>KF18 CMP_SPECIES_GLYPH forming-in-energy; bbox [1852, 781, 172, 72]</title></rect>
+<rect x="16" y="1179" width="190" height="104"><title>KF19 CMP_SPECIES_GLYPH glyph-visible; bbox [16, 1179, 190, 104]</title></rect>
+<rect x="245" y="1179" width="190" height="104"><title>KF20 CMP_SPECIES_GLYPH glyph-visible; bbox [245, 1179, 190, 104]</title></rect>
+<rect x="477" y="1077" width="184" height="66"><title>KF21 CMP_SPECIES_GLYPH result-hero-glyph; bbox [477, 1077, 184, 66]</title></rect>
+<rect x="699" y="915" width="196" height="304"><title>KF22 CMP_RESULT_CARD result-detail; bbox [699, 915, 196, 304]</title></rect>
+<rect x="706" y="1072" width="180" height="59"><title>KF22 CMP_SPECIES_GLYPH result-glyph; bbox [706, 1072, 180, 59]</title></rect>
+<rect x="707" y="1129" width="180" height="90"><title>KF22 CMP_RESULT_METADATA visible; bbox [707, 1129, 180, 90]</title></rect>
+<rect x="704" y="1234" width="186" height="50"><title>KF22 CMP_RESULT_ACTIONS visible; bbox [704, 1234, 186, 50]</title></rect>
+<rect x="927" y="915" width="196" height="304"><title>KF23 CMP_RESULT_CARD result-detail; bbox [927, 915, 196, 304]</title></rect>
+<rect x="934" y="1072" width="180" height="59"><title>KF23 CMP_SPECIES_GLYPH result-glyph; bbox [934, 1072, 180, 59]</title></rect>
+<rect x="935" y="1129" width="180" height="90"><title>KF23 CMP_RESULT_METADATA visible; bbox [935, 1129, 180, 90]</title></rect>
+<rect x="932" y="1234" width="186" height="50"><title>KF23 CMP_RESULT_ACTIONS visible; bbox [932, 1234, 186, 50]</title></rect>
+<rect x="1155" y="915" width="196" height="304"><title>KF24 CMP_RESULT_CARD result-detail; bbox [1155, 915, 196, 304]</title></rect>
+<rect x="1162" y="1072" width="180" height="59"><title>KF24 CMP_SPECIES_GLYPH result-glyph; bbox [1162, 1072, 180, 59]</title></rect>
+<rect x="1163" y="1129" width="180" height="90"><title>KF24 CMP_RESULT_METADATA visible; bbox [1163, 1129, 180, 90]</title></rect>
+<rect x="1160" y="1234" width="186" height="50"><title>KF24 CMP_RESULT_ACTIONS visible; bbox [1160, 1234, 186, 50]</title></rect>
+<rect x="1383" y="915" width="196" height="304"><title>KF25 CMP_RESULT_CARD result-detail; bbox [1383, 915, 196, 304]</title></rect>
+<rect x="1390" y="1072" width="180" height="59"><title>KF25 CMP_SPECIES_GLYPH result-glyph; bbox [1390, 1072, 180, 59]</title></rect>
+<rect x="1391" y="1129" width="180" height="90"><title>KF25 CMP_RESULT_METADATA visible; bbox [1391, 1129, 180, 90]</title></rect>
+<rect x="1388" y="1234" width="186" height="50"><title>KF25 CMP_RESULT_ACTIONS visible; bbox [1388, 1234, 186, 50]</title></rect>
+<rect x="1611" y="915" width="196" height="304"><title>KF26 CMP_RESULT_CARD result-detail; bbox [1611, 915, 196, 304]</title></rect>
+<rect x="1618" y="1072" width="180" height="59"><title>KF26 CMP_SPECIES_GLYPH result-glyph; bbox [1618, 1072, 180, 59]</title></rect>
+<rect x="1619" y="1129" width="180" height="90"><title>KF26 CMP_RESULT_METADATA visible; bbox [1619, 1129, 180, 90]</title></rect>
+<rect x="1616" y="1234" width="186" height="50"><title>KF26 CMP_RESULT_ACTIONS visible; bbox [1616, 1234, 186, 50]</title></rect>
+</g>
+<g id="layer-non-frame-annotation" inkscape:groupmode="layer" inkscape:label="08 Excluded annotation" fill="none" stroke="#ff7800" stroke-width="2">
+<rect x="1827" y="880" width="221" height="412"><title>P0-01 timing panel; not a keyframe</title></rect></g>
+<g id="layer-labels" inkscape:groupmode="layer" inkscape:label="09 KF labels" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b30012" stroke="#fff" stroke-width=".6" paint-order="stroke">
+<text x="4" y="62">KF01</text>
+<text x="233" y="62">KF02</text>
+<text x="462" y="62">KF03</text>
+<text x="690" y="62">KF04</text>
+<text x="918" y="62">KF05</text>
+<text x="1146" y="62">KF06</text>
+<text x="1374" y="62">KF07</text>
+<text x="1602" y="62">KF08</text>
+<text x="1831" y="62">KF09</text>
+<text x="4" y="480">KF10</text>
+<text x="233" y="480">KF11</text>
+<text x="462" y="480">KF12</text>
+<text x="690" y="480">KF13</text>
+<text x="918" y="480">KF14</text>
+<text x="1146" y="480">KF15</text>
+<text x="1374" y="480">KF16</text>
+<text x="1602" y="480">KF17</text>
+<text x="1831" y="480">KF18</text>
+<text x="4" y="898">KF19</text>
+<text x="233" y="898">KF20</text>
+<text x="462" y="898">KF21</text>
+<text x="690" y="898">KF22</text>
+<text x="918" y="898">KF23</text>
+<text x="1146" y="898">KF24</text>
+<text x="1374" y="898">KF25</text>
+<text x="1602" y="898">KF26</text>
+</g></svg>

@@ -1,0 +1,2926 @@
+{
+  "schema_version": "1.1.0",
+  "task_id": "YUJIAN_26KF_VISUAL_STRUCTURE_EXTRACTION_P0_01_V1_1",
+  "source_image": {
+    "repository": "pan277942135/Yujian_FishIdf_Demo",
+    "path": "design/references/26KF_HighRes_Overview.png",
+    "dimensions_px": [
+      2048,
+      1327
+    ],
+    "format": "PNG",
+    "bytes": 5121802,
+    "sha256": "55fae4da07a9d7880b535d470c71bc7f123e7a608810fe5dfe989055a3060e53",
+    "git_blob_sha": "9f13dd41755b4d83b1c8a9c078063bb537756a30",
+    "reference_only": true,
+    "production_asset": false
+  },
+  "atlas_size": [
+    2048,
+    1327
+  ],
+  "coordinate_conventions": {
+    "L0_atlas": {
+      "origin": "top-left",
+      "x": "right",
+      "y": "down",
+      "unit": "source PNG px",
+      "size_px": [
+        2048,
+        1327
+      ]
+    },
+    "L1_frame": {
+      "origin": "crop top-left",
+      "unit": "source PNG px",
+      "scale": "1:1, no resampling"
+    },
+    "L2_viewport": {
+      "origin": "displayed APP area top-left within frame",
+      "unit": "atlas display px; not native resolution"
+    },
+    "L3_parent": {
+      "origin": "direct parent's top-left",
+      "unit": "same raster px",
+      "transform": "translation only where axis aligned"
+    },
+    "L4_normalized": {
+      "formula": [
+        "x/W",
+        "y/H",
+        "w/W",
+        "h/H"
+      ],
+      "precision_decimal_places": 6,
+      "dp_conversion": "NOT_AVAILABLE"
+    },
+    "atlas_to_frame": "bbox_atlas = frame_origin + bbox_frame",
+    "frame_to_viewport": "bbox_viewport = bbox_frame - viewport_origin",
+    "frame_to_parent": "bbox_parent = bbox_frame - parent_origin",
+    "coordinate_source": "Manual visual trace of locked original PNG; source raster pixel coordinates."
+  },
+  "canonical_id_mapping": "Source labels KF00-KF25 are preserved; canonical KF01-KF26 maps source label KFn to KF(n+1).",
+  "non_keyframe_annotations": [
+    {
+      "annotation_id": "ANNOTATION_P0-01",
+      "atlas_bbox": [
+        1827,
+        880,
+        221,
+        412
+      ],
+      "description": "Bottom-right P0-01 timing/specification panel, not a 27th KF.",
+      "in_keyframe_count": false
+    },
+    {
+      "annotation_id": "ANNOTATION_ATLAS_TITLE",
+      "atlas_bbox": [
+        0,
+        0,
+        2048,
+        42
+      ],
+      "description": "Atlas title/subtitle band.",
+      "in_keyframe_count": false
+    },
+    {
+      "annotation_id": "ANNOTATION_ATLAS_FOOTER",
+      "atlas_bbox": [
+        0,
+        1297,
+        2048,
+        30
+      ],
+      "description": "Atlas footer note band.",
+      "in_keyframe_count": false
+    }
+  ],
+  "keyframes": [
+    {
+      "kf_id": "KF01",
+      "sequence": 1,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF00",
+      "frame_type": "FULL_PAGE",
+      "page_id": "HOME",
+      "stage_id": "HOME",
+      "atlas_bbox": [
+        0,
+        44,
+        222,
+        412
+      ],
+      "frame_size": [
+        222,
+        412
+      ],
+      "viewport_id": "VP_KF01",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        222,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        0,
+        61,
+        222,
+        395
+      ],
+      "viewport_size": [
+        222,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_PAGE_TITLE",
+        "CMP_HOME_CATCH_PREVIEW",
+        "CMP_CAMERA_TRAY",
+        "CMP_CAPTURE_BUTTON"
+      ],
+      "previous_kf": null,
+      "state_changes": "完整首页与近期渔获预览。",
+      "confidence": 0.92,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "home-title"
+        },
+        {
+          "component_id": "CMP_HOME_CATCH_PREVIEW",
+          "state": "recent-catch-preview"
+        },
+        {
+          "component_id": "CMP_CAMERA_TRAY",
+          "state": "home-camera-entry"
+        },
+        {
+          "component_id": "CMP_CAPTURE_BUTTON",
+          "state": "home-camera-entry"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF02",
+      "sequence": 2,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF01",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_CAPTURE",
+      "stage_id": "CAPTURE_IDLE",
+      "atlas_bbox": [
+        229,
+        44,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF02",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        229,
+        61,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_CAMERA_VIEWFINDER",
+        "CMP_ZOOM_CONTROL",
+        "CMP_CAMERA_TRAY",
+        "CMP_CAPTURE_BUTTON"
+      ],
+      "previous_kf": "KF01",
+      "state_changes": "空相机取景页；取景框、缩放提示、拍摄控件可见。",
+      "confidence": 0.92,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_CAMERA_VIEWFINDER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_ZOOM_CONTROL",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_CAMERA_TRAY",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_CAPTURE_BUTTON",
+          "state": "visible"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF03",
+      "sequence": 3,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF02",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "PHOTO_SCAN_01",
+      "atlas_bbox": [
+        458,
+        44,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF03",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        458,
+        61,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY"
+      ],
+      "previous_kf": "KF02",
+      "state_changes": "照片首次进入识别页；照片与 AI Orb 同时出现。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF04",
+      "sequence": 4,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF03",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "PHOTO_SCAN_02",
+      "atlas_bbox": [
+        686,
+        44,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF04",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        686,
+        61,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY"
+      ],
+      "previous_kf": "KF03",
+      "state_changes": "扫描状态延续；照片和 Orb 光学状态变化。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF05",
+      "sequence": 5,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF04",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "PHOTO_SCAN_03",
+      "atlas_bbox": [
+        914,
+        44,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF05",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        914,
+        61,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY"
+      ],
+      "previous_kf": "KF04",
+      "state_changes": "扫描持续；照片与 Orb 同页。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF06",
+      "sequence": 6,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF05",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "PHOTO_SCAN_04",
+      "atlas_bbox": [
+        1142,
+        44,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF06",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1142,
+        61,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF05",
+      "state_changes": "扫描持续；照片周边高光更加明显。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF07",
+      "sequence": 7,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF06",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "PHOTO_SCAN_05",
+      "atlas_bbox": [
+        1370,
+        44,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF07",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1370,
+        61,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF06",
+      "state_changes": "扫描持续；照片及 Orb 能量形态变化。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF08",
+      "sequence": 8,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF07",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "PHOTO_SCAN_06",
+      "atlas_bbox": [
+        1598,
+        44,
+        222,
+        412
+      ],
+      "frame_size": [
+        222,
+        412
+      ],
+      "viewport_id": "VP_KF08",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        222,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1598,
+        61,
+        222,
+        395
+      ],
+      "viewport_size": [
+        222,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF07",
+      "state_changes": "扫描持续；照片与进度状态可见。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF09",
+      "sequence": 9,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF08",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "PHOTO_SCAN_07",
+      "atlas_bbox": [
+        1827,
+        44,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF09",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1827,
+        61,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF08",
+      "state_changes": "扫描持续；照片与 Orb 保持同页。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF10",
+      "sequence": 10,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF09",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "PATH_TO_FISH",
+      "atlas_bbox": [
+        0,
+        462,
+        222,
+        412
+      ],
+      "frame_size": [
+        222,
+        412
+      ],
+      "viewport_id": "VP_KF10",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        222,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        0,
+        479,
+        222,
+        395
+      ],
+      "viewport_size": [
+        222,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_FISH_BODY",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF09",
+      "state_changes": "进入路径指向鱼体阶段；未见完整金色轮廓。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "state": "photo-subject"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF11",
+      "sequence": 11,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF10",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "CONTOUR_DRAW_01",
+      "atlas_bbox": [
+        229,
+        462,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF11",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        229,
+        479,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_FISH_BODY",
+        "CMP_GOLD_CONTOUR",
+        "CMP_CONTOUR_GLOW",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF10",
+      "state_changes": "鱼体边缘出现第一段金色轮廓。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "state": "photo-subject"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "state": "contour-progress-01"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "state": "contour-glow-01"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF12",
+      "sequence": 12,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF11",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "CONTOUR_DRAW_02",
+      "atlas_bbox": [
+        458,
+        462,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF12",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        458,
+        479,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_FISH_BODY",
+        "CMP_GOLD_CONTOUR",
+        "CMP_CONTOUR_GLOW",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF11",
+      "state_changes": "金色轮廓沿鱼体继续绘制。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "state": "photo-subject"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "state": "contour-progress-02"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "state": "contour-glow-02"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF13",
+      "sequence": 13,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF12",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "CONTOUR_DRAW_03",
+      "atlas_bbox": [
+        686,
+        462,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF13",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        686,
+        479,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_FISH_BODY",
+        "CMP_GOLD_CONTOUR",
+        "CMP_CONTOUR_GLOW",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF12",
+      "state_changes": "鱼体轮廓覆盖范围扩大。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "state": "photo-subject"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "state": "contour-progress-03"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "state": "contour-glow-03"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF14",
+      "sequence": 14,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF13",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "CONTOUR_DRAW_04",
+      "atlas_bbox": [
+        914,
+        462,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF14",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        914,
+        479,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_FISH_BODY",
+        "CMP_GOLD_CONTOUR",
+        "CMP_CONTOUR_GLOW",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF13",
+      "state_changes": "金色轮廓更完整并带有亮边。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "state": "photo-subject"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "state": "contour-progress-04"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "state": "contour-glow-04"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF15",
+      "sequence": 15,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF14",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "CONTOUR_SETTLE",
+      "atlas_bbox": [
+        1142,
+        462,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF15",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1142,
+        479,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_FISH_BODY",
+        "CMP_GOLD_CONTOUR",
+        "CMP_CONTOUR_GLOW",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF14",
+      "state_changes": "轮廓阶段接近稳定；照片与 Orb 布局可见。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "state": "photo-subject"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "state": "contour-progress-05"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "state": "contour-glow-05"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF16",
+      "sequence": 16,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF15",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "ORB_RETURN_01",
+      "atlas_bbox": [
+        1370,
+        462,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF16",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1370,
+        479,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF15",
+      "state_changes": "照片轮廓减弱；Orb 周围能量结构扩大。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF17",
+      "sequence": 17,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF16",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "ORB_RETURN_02",
+      "atlas_bbox": [
+        1598,
+        462,
+        222,
+        412
+      ],
+      "frame_size": [
+        222,
+        412
+      ],
+      "viewport_id": "VP_KF17",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        222,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1598,
+        479,
+        222,
+        395
+      ],
+      "viewport_size": [
+        222,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_CORE",
+        "CMP_ORB_GLASS_OPTICAL",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF16",
+      "state_changes": "Orb 周围能量从球状向横向流动变化。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "orb-active"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "state": "core-visible"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "state": "glass-optics-visible"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-active"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF18",
+      "sequence": 18,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF17",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "GLYPH_FORM",
+      "atlas_bbox": [
+        1827,
+        462,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF18",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1827,
+        479,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_SPECIES_GLYPH",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF17",
+      "state_changes": "鱼种字形从横向能量效果中显现。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "energy-transition"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-transition"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "state": "forming-in-energy"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF19",
+      "sequence": 19,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF18",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "GLYPH_HOLD_01",
+      "atlas_bbox": [
+        0,
+        880,
+        222,
+        412
+      ],
+      "frame_size": [
+        222,
+        412
+      ],
+      "viewport_id": "VP_KF19",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        222,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        0,
+        897,
+        222,
+        395
+      ],
+      "viewport_size": [
+        222,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_PERIMETER_WATERLIGHT",
+        "CMP_SPECIES_GLYPH"
+      ],
+      "previous_kf": "KF18",
+      "state_changes": "鱼种字形在照片下方稳定显示。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "energy-transition"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-transition"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "state": "glyph-visible"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF20",
+      "sequence": 20,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF19",
+      "frame_type": "FULL_PAGE",
+      "page_id": "FISH_RECOGNITION",
+      "stage_id": "GLYPH_HOLD_02",
+      "atlas_bbox": [
+        229,
+        880,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF20",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        229,
+        897,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_PHOTO_CONTAINER",
+        "CMP_RECOGNITION_STATUS",
+        "CMP_AI_ORB_SCENE",
+        "CMP_ORB_TASK_ENERGY",
+        "CMP_PERIMETER_WATERLIGHT",
+        "CMP_SPECIES_GLYPH"
+      ],
+      "previous_kf": "KF19",
+      "state_changes": "鱼种字形保持；进入结果页前的状态。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "拍照识鱼"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "state": "photo-recognition"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "state": "progress-caption"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "state": "energy-transition"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "state": "energy-transition"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "photo-perimeter-effect"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "state": "glyph-visible"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF21",
+      "sequence": 21,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF20",
+      "frame_type": "FULL_PAGE",
+      "page_id": "RECOGNITION_RESULT",
+      "stage_id": "RESULT_HERO",
+      "atlas_bbox": [
+        458,
+        880,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF21",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        458,
+        897,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_RESULT_HERO_PHOTO",
+        "CMP_SPECIES_GLYPH",
+        "CMP_PERIMETER_WATERLIGHT"
+      ],
+      "previous_kf": "KF20",
+      "state_changes": "照片与鱼种字形组合的结果英雄页。",
+      "confidence": 0.92,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "识别结果"
+        },
+        {
+          "component_id": "CMP_RESULT_HERO_PHOTO",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "state": "result-hero-glyph"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "state": "page-environment"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF22",
+      "sequence": 22,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF21",
+      "frame_type": "FULL_PAGE",
+      "page_id": "RECOGNITION_RESULT",
+      "stage_id": "RESULT_DETAIL_01",
+      "atlas_bbox": [
+        686,
+        880,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF22",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        686,
+        897,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_RESULT_CARD",
+        "CMP_RESULT_PHOTO_THUMBNAIL",
+        "CMP_SPECIES_GLYPH",
+        "CMP_RESULT_METADATA",
+        "CMP_RESULT_ACTIONS"
+      ],
+      "previous_kf": "KF21",
+      "state_changes": "缩略照片、字形、资料区和操作按钮可见。",
+      "confidence": 0.92,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "识别结果"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "state": "result-detail"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "state": "result-glyph"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "state": "visible"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF23",
+      "sequence": 23,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF22",
+      "frame_type": "FULL_PAGE",
+      "page_id": "RECOGNITION_RESULT",
+      "stage_id": "RESULT_DETAIL_02",
+      "atlas_bbox": [
+        914,
+        880,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF23",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        914,
+        897,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_RESULT_CARD",
+        "CMP_RESULT_PHOTO_THUMBNAIL",
+        "CMP_SPECIES_GLYPH",
+        "CMP_RESULT_METADATA",
+        "CMP_RESULT_ACTIONS"
+      ],
+      "previous_kf": "KF22",
+      "state_changes": "结果详情保持；可见信息区状态变化有限。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "识别结果"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "state": "result-detail"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "state": "result-glyph"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "state": "visible"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF24",
+      "sequence": 24,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF23",
+      "frame_type": "FULL_PAGE",
+      "page_id": "RECOGNITION_RESULT",
+      "stage_id": "RESULT_DETAIL_03",
+      "atlas_bbox": [
+        1142,
+        880,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF24",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1142,
+        897,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_RESULT_CARD",
+        "CMP_RESULT_PHOTO_THUMBNAIL",
+        "CMP_SPECIES_GLYPH",
+        "CMP_RESULT_METADATA",
+        "CMP_RESULT_ACTIONS"
+      ],
+      "previous_kf": "KF23",
+      "state_changes": "结果详情保持；卡片与底部操作可见。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "识别结果"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "state": "result-detail"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "state": "result-glyph"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "state": "visible"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF25",
+      "sequence": 25,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF24",
+      "frame_type": "FULL_PAGE",
+      "page_id": "RECOGNITION_RESULT",
+      "stage_id": "RESULT_DETAIL_04",
+      "atlas_bbox": [
+        1370,
+        880,
+        221,
+        412
+      ],
+      "frame_size": [
+        221,
+        412
+      ],
+      "viewport_id": "VP_KF25",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        221,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1370,
+        897,
+        221,
+        395
+      ],
+      "viewport_size": [
+        221,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_RESULT_CARD",
+        "CMP_RESULT_PHOTO_THUMBNAIL",
+        "CMP_SPECIES_GLYPH",
+        "CMP_RESULT_METADATA",
+        "CMP_RESULT_ACTIONS"
+      ],
+      "previous_kf": "KF24",
+      "state_changes": "结果详情保持；照片及元数据区域可见。",
+      "confidence": 0.86,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "识别结果"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "state": "result-detail"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "state": "result-glyph"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "state": "visible"
+        }
+      ]
+    },
+    {
+      "kf_id": "KF26",
+      "sequence": 26,
+      "sequence_basis": "Original panel label KF00-KF25 plus visual atlas order; canonical KF(n+1) preserves source label KFn.",
+      "source_label": "KF25",
+      "frame_type": "FULL_PAGE",
+      "page_id": "RECOGNITION_RESULT",
+      "stage_id": "RESULT_DETAIL_05",
+      "atlas_bbox": [
+        1598,
+        880,
+        222,
+        412
+      ],
+      "frame_size": [
+        222,
+        412
+      ],
+      "viewport_id": "VP_KF26",
+      "viewport_type": "APP_VIEWPORT",
+      "viewport_bbox_frame": [
+        0,
+        17,
+        222,
+        395
+      ],
+      "viewport_bbox_atlas": [
+        1598,
+        897,
+        222,
+        395
+      ],
+      "viewport_size": [
+        222,
+        395
+      ],
+      "viewport_resolution": null,
+      "density": "UNKNOWN",
+      "dp_conversion": "NOT_AVAILABLE",
+      "components": [
+        "CMP_PAGE_VIEWPORT",
+        "CMP_PAGE_HEADER",
+        "CMP_BACK_BUTTON",
+        "CMP_PAGE_TITLE",
+        "CMP_RESULT_CARD",
+        "CMP_RESULT_PHOTO_THUMBNAIL",
+        "CMP_SPECIES_GLYPH",
+        "CMP_RESULT_METADATA",
+        "CMP_RESULT_ACTIONS"
+      ],
+      "previous_kf": "KF25",
+      "state_changes": "结果详情末帧；共享结果页结构。",
+      "confidence": 0.92,
+      "unresolved_items": [
+        "Native APP/device resolution, density, dp, system insets and breakpoints are not supplied.",
+        "Small stage captions and metadata text are not transcribed where the raster is too small."
+      ],
+      "evidence": {
+        "frame_boundary": "Per-card rounded outline manually traced in source PNG; exact crop retained.",
+        "viewport_boundary": "Displayed APP page below atlas title strip; not a native-resolution claim.",
+        "sequence": "Explicit numeric source label and visual order."
+      },
+      "component_states": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "state": "识别结果"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "state": "result-detail"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "state": "result-glyph"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "state": "visible"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "state": "visible"
+        }
+      ]
+    }
+  ]
+}

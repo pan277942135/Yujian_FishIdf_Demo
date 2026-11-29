@@ -1,0 +1,3093 @@
+{
+  "schema_version": "1.1.0",
+  "visual_order_semantics": "Observed bitmap ordering is separate from unverified runtime renderer ordering.",
+  "frames": [
+    {
+      "kf_id": "KF01",
+      "page_regions": [
+        {
+          "region_id": "VP_KF01",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            222,
+            395
+          ],
+          "bbox_atlas": [
+            0,
+            61,
+            222,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "home-title",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_HOME_CATCH_PREVIEW",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "recent-catch-preview",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CAMERA_TRAY",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "home-camera-entry",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CAPTURE_BUTTON",
+          "parent_component_id": "CMP_CAMERA_TRAY",
+          "visible": true,
+          "state": "home-camera-entry",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF02",
+      "page_regions": [
+        {
+          "region_id": "VP_KF02",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            229,
+            61,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CAMERA_VIEWFINDER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ZOOM_CONTROL",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CAMERA_TRAY",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CAPTURE_BUTTON",
+          "parent_component_id": "CMP_CAMERA_TRAY",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF03",
+      "page_regions": [
+        {
+          "region_id": "VP_KF03",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            458,
+            61,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF04",
+      "page_regions": [
+        {
+          "region_id": "VP_KF04",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            686,
+            61,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF05",
+      "page_regions": [
+        {
+          "region_id": "VP_KF05",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            914,
+            61,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF06",
+      "page_regions": [
+        {
+          "region_id": "VP_KF06",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            1142,
+            61,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF07",
+      "page_regions": [
+        {
+          "region_id": "VP_KF07",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            1370,
+            61,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF08",
+      "page_regions": [
+        {
+          "region_id": "VP_KF08",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            222,
+            395
+          ],
+          "bbox_atlas": [
+            1598,
+            61,
+            222,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF09",
+      "page_regions": [
+        {
+          "region_id": "VP_KF09",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            1827,
+            61,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF10",
+      "page_regions": [
+        {
+          "region_id": "VP_KF10",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            222,
+            395
+          ],
+          "bbox_atlas": [
+            0,
+            479,
+            222,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "parent_component_id": "CMP_PHOTO_CONTAINER",
+          "visible": true,
+          "state": "photo-subject",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF11",
+      "page_regions": [
+        {
+          "region_id": "VP_KF11",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            229,
+            479,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "parent_component_id": "CMP_PHOTO_CONTAINER",
+          "visible": true,
+          "state": "photo-subject",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "parent_component_id": "CMP_FISH_BODY",
+          "visible": true,
+          "state": "contour-progress-01",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "parent_component_id": "CMP_GOLD_CONTOUR",
+          "visible": true,
+          "state": "contour-glow-01",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_FISH_BODY",
+          "in_front": "CMP_GOLD_CONTOUR",
+          "evidence": "Gold contour visibly overlays the photographed fish."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_GOLD_CONTOUR",
+          "under_visual_component": "CMP_FISH_BODY",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Gold contour visibly overlays the photographed fish.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_CONTOUR_GLOW",
+          "under_visual_component": "CMP_GOLD_CONTOUR",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Diffuse glow surrounds the contour; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF12",
+      "page_regions": [
+        {
+          "region_id": "VP_KF12",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            458,
+            479,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "parent_component_id": "CMP_PHOTO_CONTAINER",
+          "visible": true,
+          "state": "photo-subject",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "parent_component_id": "CMP_FISH_BODY",
+          "visible": true,
+          "state": "contour-progress-02",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "parent_component_id": "CMP_GOLD_CONTOUR",
+          "visible": true,
+          "state": "contour-glow-02",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_FISH_BODY",
+          "in_front": "CMP_GOLD_CONTOUR",
+          "evidence": "Gold contour visibly overlays the photographed fish."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_GOLD_CONTOUR",
+          "under_visual_component": "CMP_FISH_BODY",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Gold contour visibly overlays the photographed fish.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_CONTOUR_GLOW",
+          "under_visual_component": "CMP_GOLD_CONTOUR",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Diffuse glow surrounds the contour; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF13",
+      "page_regions": [
+        {
+          "region_id": "VP_KF13",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            686,
+            479,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "parent_component_id": "CMP_PHOTO_CONTAINER",
+          "visible": true,
+          "state": "photo-subject",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "parent_component_id": "CMP_FISH_BODY",
+          "visible": true,
+          "state": "contour-progress-03",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "parent_component_id": "CMP_GOLD_CONTOUR",
+          "visible": true,
+          "state": "contour-glow-03",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_FISH_BODY",
+          "in_front": "CMP_GOLD_CONTOUR",
+          "evidence": "Gold contour visibly overlays the photographed fish."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_GOLD_CONTOUR",
+          "under_visual_component": "CMP_FISH_BODY",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Gold contour visibly overlays the photographed fish.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_CONTOUR_GLOW",
+          "under_visual_component": "CMP_GOLD_CONTOUR",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Diffuse glow surrounds the contour; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF14",
+      "page_regions": [
+        {
+          "region_id": "VP_KF14",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            914,
+            479,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "parent_component_id": "CMP_PHOTO_CONTAINER",
+          "visible": true,
+          "state": "photo-subject",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "parent_component_id": "CMP_FISH_BODY",
+          "visible": true,
+          "state": "contour-progress-04",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "parent_component_id": "CMP_GOLD_CONTOUR",
+          "visible": true,
+          "state": "contour-glow-04",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_FISH_BODY",
+          "in_front": "CMP_GOLD_CONTOUR",
+          "evidence": "Gold contour visibly overlays the photographed fish."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_GOLD_CONTOUR",
+          "under_visual_component": "CMP_FISH_BODY",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Gold contour visibly overlays the photographed fish.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_CONTOUR_GLOW",
+          "under_visual_component": "CMP_GOLD_CONTOUR",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Diffuse glow surrounds the contour; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF15",
+      "page_regions": [
+        {
+          "region_id": "VP_KF15",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            1142,
+            479,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_FISH_BODY",
+          "parent_component_id": "CMP_PHOTO_CONTAINER",
+          "visible": true,
+          "state": "photo-subject",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_GOLD_CONTOUR",
+          "parent_component_id": "CMP_FISH_BODY",
+          "visible": true,
+          "state": "contour-progress-05",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_CONTOUR_GLOW",
+          "parent_component_id": "CMP_GOLD_CONTOUR",
+          "visible": true,
+          "state": "contour-glow-05",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_FISH_BODY",
+          "in_front": "CMP_GOLD_CONTOUR",
+          "evidence": "Gold contour visibly overlays the photographed fish."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_GOLD_CONTOUR",
+          "under_visual_component": "CMP_FISH_BODY",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Gold contour visibly overlays the photographed fish.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_CONTOUR_GLOW",
+          "under_visual_component": "CMP_GOLD_CONTOUR",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Diffuse glow surrounds the contour; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF16",
+      "page_regions": [
+        {
+          "region_id": "VP_KF16",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            1370,
+            479,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF17",
+      "page_regions": [
+        {
+          "region_id": "VP_KF17",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            222,
+            395
+          ],
+          "bbox_atlas": [
+            1598,
+            479,
+            222,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "orb-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_CORE",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "core-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_GLASS_OPTICAL",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "glass-optics-visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-active",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF18",
+      "page_regions": [
+        {
+          "region_id": "VP_KF18",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            1827,
+            479,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "energy-transition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-transition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "forming-in-energy",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_AI_ORB_SCENE",
+          "in_front": "CMP_SPECIES_GLYPH",
+          "evidence": "Glyph-like form is visually embedded in task energy during formation."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_SPECIES_GLYPH",
+          "under_visual_component": "CMP_AI_ORB_SCENE",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Glyph-like form is visually embedded in task energy during formation.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF19",
+      "page_regions": [
+        {
+          "region_id": "VP_KF19",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            222,
+            395
+          ],
+          "bbox_atlas": [
+            0,
+            897,
+            222,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "energy-transition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-transition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "glyph-visible",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_AI_ORB_SCENE",
+          "in_front": "CMP_SPECIES_GLYPH",
+          "evidence": "Glyph-like form is visually embedded in task energy during formation."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_SPECIES_GLYPH",
+          "under_visual_component": "CMP_AI_ORB_SCENE",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Glyph-like form is visually embedded in task energy during formation.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF20",
+      "page_regions": [
+        {
+          "region_id": "VP_KF20",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            229,
+            897,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "拍照识鱼",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PHOTO_CONTAINER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-recognition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RECOGNITION_STATUS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "progress-caption",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_AI_ORB_SCENE",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "energy-transition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_ORB_TASK_ENERGY",
+          "parent_component_id": "CMP_AI_ORB_SCENE",
+          "visible": true,
+          "state": "energy-transition",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "photo-perimeter-effect",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "glyph-visible",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_AI_ORB_SCENE",
+          "in_front": "CMP_SPECIES_GLYPH",
+          "evidence": "Glyph-like form is visually embedded in task energy during formation."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_SPECIES_GLYPH",
+          "under_visual_component": "CMP_AI_ORB_SCENE",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Glyph-like form is visually embedded in task energy during formation.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_PHOTO_CONTAINER",
+          "under_visual_component": "CMP_PERIMETER_WATERLIGHT",
+          "relation": "OBSERVED_SPATIAL_ENCLOSURE",
+          "evidence": "Perimeter light surrounds/overlaps the photo edge; compositing order is unresolved.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF21",
+      "page_regions": [
+        {
+          "region_id": "VP_KF21",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            458,
+            897,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "识别结果",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_HERO_PHOTO",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "result-hero-glyph",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PERIMETER_WATERLIGHT",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "page-environment",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF22",
+      "page_regions": [
+        {
+          "region_id": "VP_KF22",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            686,
+            897,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "识别结果",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "result-detail",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "result-glyph",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_PAGE_VIEWPORT",
+          "in_front": "CMP_RESULT_CARD",
+          "evidence": "Result card visually overlays the page background."
+        },
+        {
+          "behind": "CMP_RESULT_CARD",
+          "in_front": "CMP_SPECIES_GLYPH",
+          "evidence": "Glyph appears within result card."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_RESULT_CARD",
+          "under_visual_component": "CMP_PAGE_VIEWPORT",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Result card visually overlays the page background.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_SPECIES_GLYPH",
+          "under_visual_component": "CMP_RESULT_CARD",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Glyph appears within result card.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF23",
+      "page_regions": [
+        {
+          "region_id": "VP_KF23",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            914,
+            897,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "识别结果",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "result-detail",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "result-glyph",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_PAGE_VIEWPORT",
+          "in_front": "CMP_RESULT_CARD",
+          "evidence": "Result card visually overlays the page background."
+        },
+        {
+          "behind": "CMP_RESULT_CARD",
+          "in_front": "CMP_SPECIES_GLYPH",
+          "evidence": "Glyph appears within result card."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_RESULT_CARD",
+          "under_visual_component": "CMP_PAGE_VIEWPORT",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Result card visually overlays the page background.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_SPECIES_GLYPH",
+          "under_visual_component": "CMP_RESULT_CARD",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Glyph appears within result card.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF24",
+      "page_regions": [
+        {
+          "region_id": "VP_KF24",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            1142,
+            897,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "识别结果",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "result-detail",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "result-glyph",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_PAGE_VIEWPORT",
+          "in_front": "CMP_RESULT_CARD",
+          "evidence": "Result card visually overlays the page background."
+        },
+        {
+          "behind": "CMP_RESULT_CARD",
+          "in_front": "CMP_SPECIES_GLYPH",
+          "evidence": "Glyph appears within result card."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_RESULT_CARD",
+          "under_visual_component": "CMP_PAGE_VIEWPORT",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Result card visually overlays the page background.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_SPECIES_GLYPH",
+          "under_visual_component": "CMP_RESULT_CARD",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Glyph appears within result card.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF25",
+      "page_regions": [
+        {
+          "region_id": "VP_KF25",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            221,
+            395
+          ],
+          "bbox_atlas": [
+            1370,
+            897,
+            221,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "识别结果",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "result-detail",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "result-glyph",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_PAGE_VIEWPORT",
+          "in_front": "CMP_RESULT_CARD",
+          "evidence": "Result card visually overlays the page background."
+        },
+        {
+          "behind": "CMP_RESULT_CARD",
+          "in_front": "CMP_SPECIES_GLYPH",
+          "evidence": "Glyph appears within result card."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_RESULT_CARD",
+          "under_visual_component": "CMP_PAGE_VIEWPORT",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Result card visually overlays the page background.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_SPECIES_GLYPH",
+          "under_visual_component": "CMP_RESULT_CARD",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Glyph appears within result card.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    },
+    {
+      "kf_id": "KF26",
+      "page_regions": [
+        {
+          "region_id": "VP_KF26",
+          "region_type": "APP_VIEWPORT",
+          "bbox_frame": [
+            0,
+            17,
+            222,
+            395
+          ],
+          "bbox_atlas": [
+            1598,
+            897,
+            222,
+            395
+          ],
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "CMP_PAGE_VIEWPORT",
+          "parent_component_id": null,
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_HEADER",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_BACK_BUTTON",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_PAGE_TITLE",
+          "parent_component_id": "CMP_PAGE_HEADER",
+          "visible": true,
+          "state": "识别结果",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_CARD",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "result-detail",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_PHOTO_THUMBNAIL",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_SPECIES_GLYPH",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "result-glyph",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_METADATA",
+          "parent_component_id": "CMP_RESULT_CARD",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        },
+        {
+          "component_id": "CMP_RESULT_ACTIONS",
+          "parent_component_id": "CMP_PAGE_VIEWPORT",
+          "visible": true,
+          "state": "visible",
+          "evidence_level": "OBSERVED"
+        }
+      ],
+      "observed_visual_order": [
+        {
+          "behind": "CMP_PAGE_VIEWPORT",
+          "in_front": "CMP_RESULT_CARD",
+          "evidence": "Result card visually overlays the page background."
+        },
+        {
+          "behind": "CMP_RESULT_CARD",
+          "in_front": "CMP_SPECIES_GLYPH",
+          "evidence": "Glyph appears within result card."
+        }
+      ],
+      "inferred_render_layer": "UNRESOLVED_WITHOUT_SOURCE_RENDERER_EVIDENCE",
+      "occlusion_relations": [
+        {
+          "front_visual_component": "CMP_RESULT_CARD",
+          "under_visual_component": "CMP_PAGE_VIEWPORT",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Result card visually overlays the page background.",
+          "runtime_render_order": "UNRESOLVED"
+        },
+        {
+          "front_visual_component": "CMP_SPECIES_GLYPH",
+          "under_visual_component": "CMP_RESULT_CARD",
+          "relation": "OBSERVED_VISUAL_OVERLAP",
+          "evidence": "Glyph appears within result card.",
+          "runtime_render_order": "UNRESOLVED"
+        }
+      ],
+      "unresolved_relations": [
+        "Bitmap does not show Compose View, Canvas/GL order, or hit-testing hierarchy."
+      ]
+    }
+  ]
+}
