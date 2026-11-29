@@ -71,6 +71,10 @@ Issue 的 Open / Closed 表示任务是否仍在处理中；`Status` 字段表�
 
 同一任务涉及代码和文档时，应在同一任务执行过程中保持一致；可以分多个连续 Commit，但每次有效变更都必须立即进入 `main`。
 
+## 9. Hosted Android Environment
+
+F1 Hosted API36 Runner、JDK/Gradle/AGP/Kotlin/SDK 冻结值、KVM 权限初始化与逐项诊断、Emulator profile 和加速门、环境 manifest 与 30 天 artifact 以 [Hosted Android Environment Contract V1.0](HOSTED_ANDROID_ENVIRONMENT_CONTRACT_V1_0.md) 为准。`main` push 仅运行 Host CI；API36 仅由人工选择的 `workflow_dispatch` 输入启动。KVM 或加速预检失败时保留证据并停止有效测试和 Tested-Binary 交付。
+
 ## 6. Commit 约定
 
 建议使用简洁前缀：

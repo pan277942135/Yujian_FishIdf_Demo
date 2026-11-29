@@ -3,6 +3,8 @@
 > 本文件从属于 [项目总规范 V1.3](PROJECT_RULES.md)。所有技术任务必须遵守 GitHub Only / Main Only 规则。
 >
 > **详细实施架构合同：** [Yujian_FishIdf_Demo｜26KF 全流程识别架构与业务流程设计 V1.0](architecture/YUJIAN_26KF_RECOGNITION_ARCHITECTURE_V1_0.md)。目录、迁移映射、三模型流程、数据合同和 F1–F6 依赖以该合同为准；本文件保留高层技术摘要。
+>
+> **Hosted API36 环境合同：** [Hosted Android Environment Contract V1.0](HOSTED_ANDROID_ENVIRONMENT_CONTRACT_V1_0.md)。该合同冻结 Hosted Runner、F1 构建工具链、KVM 预检、API36 Emulator profile 与环境证据格式。
 
 ## 1. 设计原则
 

@@ -7,12 +7,14 @@
 - 项目名称：Yujian Fish ID Demo
 - 仓库：`pan277942135/Yujian_FishIdf_Demo`
 - 项目类型：轻量级 AI 鱼类识别 Demo
-- 当前状态：双源审计与融合架构方向已冻结；F1 V1.2 图片输入修复和 Tested-Binary 工作流已提交；Exact-HEAD Host CI #15 对代码提交 `48754c1` 通过。API36 手动派发在 Runner 启动前被当前云环境的 GitHub API 网络访问阻断；无 API36 / APK PASS 结论。详见 [本轮 API36 阻断报告](reports/F1_V1_2_API36_ACCEPTANCE_ATTEMPT.md)。
+- 当前状态：双源审计与融合架构方向已冻结；F1 V1.2 图片输入修复和 Tested-Binary 工作流已提交；Exact-HEAD Host CI #15 对代码提交 `48754c1` 通过。API36 Run #18 在 KVM 预检失败后未启动 Emulator，19 项 Instrumentation 均 NOT RUN，未生成 APK；当前执行 Hosted Android Environment Standardization V1.0。此前 Run #18 的根因证据见 [原始阻断报告](reports/F1_V1_2_API36_ACCEPTANCE_ATTEMPT.md) 与 [Run #18](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46279537119)。
 - 客户端：Android 原生
 - AI：端侧真实推理
 - 项目治理：人工负责总方向、产品/架构决策和真机验收；ChatGPT 负责总体规划、方案设计、Codex 开发指令与结果审视；Codex 负责工程实施、基础/自动化测试、模拟器测试及 APK 交付
 - 唯一事实来源：本 GitHub 仓库
 - 开发方式：Main Only，所有变更直接提交 `main`
+
+Hosted API36 Android 环境配置遵循 [Hosted Android Environment Contract V1.0](HOSTED_ANDROID_ENVIRONMENT_CONTRACT_V1_0.md)；runner 规格和 SDK revisions 必须以实际运行 manifest 记录为依据。
 
 ## 2. 项目目标
 
@@ -97,7 +99,7 @@
 | M1 产品范围与用户流程冻结 | IN_PROGRESS | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
 | M1-A 双源代码与资源审计 | DONE | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[审计索引](audit/README.md) |
 | M2 技术方案与模型基线冻结 | IN_PROGRESS | [架构批准 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)；视觉/效果复用决策 [#12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)，资产归档与许可仍待完成 |
-| F1 V1.2 Android 图片输入闭环 | IN_REVIEW | [Issue #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)；代码与工作流提交 [48754c1](https://github.com/pan277942135/Yujian_FishIdf_Demo/commit/48754c180233ee82bfc64a1090c78e4c4fb67ae7)，[Exact-HEAD Host CI #15](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46274806384) 通过；API36 真实运行与 APK 未运行/未生成，当前派发阻断见 [报告](reports/F1_V1_2_API36_ACCEPTANCE_ATTEMPT.md) |
+| F1 V1.2 Android 图片输入闭环 | IN_PROGRESS | [Issue #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)；代码与工作流提交 [48754c1](https://github.com/pan277942135/Yujian_FishIdf_Demo/commit/48754c180233ee82bfc64a1090c78e4c4fb67ae7)，[Exact-HEAD Host CI #15](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46274806384) 通过；API36 Run #18 KVM gate 失败，0/19 Instrumentation、无 APK；Hosted 环境标准化正在进行 |
 | M3 核心 Demo 实现 | TODO | 依赖 M1、M2 |
 | M4 基础测试与交付 | TODO | 依赖 M3 |
 

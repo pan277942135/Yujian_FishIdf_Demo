@@ -37,6 +37,10 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Validate hosted Android diagnostics script
+        run: bash -n scripts/ci/hosted-android-env.sh
+      - name: Capture host environment manifest
+        run: bash scripts/ci/hosted-android-env.sh collect --phase host --output-dir delivery/environment
       - name: Confirm Kotlin compile tasks
         run: |
           set -euo pipefail
@@ -104,6 +108,9 @@ jobs:
                   import shutil; shutil.copy2(source, destination)
           (package / 'host-test-report.md').write_text((out / 'host-test-report.md').read_text())
           (package / 'host-test-counts.json').write_text((out / 'host-test-counts.json').read_text())
+          environment = Path('delivery/environment')
+          if environment.is_dir():
+              import shutil; shutil.copytree(environment, package / 'environment', dirs_exist_ok=True)
           PY
       - name: Upload host reports
         if: always()
@@ -129,27 +136,41 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Verify hosted KVM
+      - name: Capture pre-KVM runner and toolchain diagnostics
+        run: bash scripts/ci/hosted-android-env.sh collect --phase pre-kvm --output-dir delivery/environment
+      - name: Initialize hosted KVM and record before/after checks
         id: kvm
-        run: |
-          set -euo pipefail
-          test -e /dev/kvm
-          test -r /dev/kvm
-          test -w /dev/kvm
-          ls -l /dev/kvm
+        run: bash scripts/ci/hosted-android-env.sh initialize-kvm --output-dir delivery/environment
+      - name: Install frozen API36 SDK packages from stable channel
+        id: sdk_install
+        run: bash scripts/ci/hosted-android-env.sh install-sdk --output-dir delivery/environment
+      - name: Select the available frozen Pixel AVD profile
+        id: profile
+        run: bash scripts/ci/hosted-android-env.sh select-profile --output-dir delivery/environment
       - name: API36 emulator build, instrumentation and installed APK capture
         id: emulator
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@e89f39f1abbbd05b1113a29cf4db69e7540cae5a # v2.37.0: keep Build Tools 36.0.0
+        env:
+          F1_AVD_NAME: f1-api36
+          F1_AVD_PROFILE: ${{ steps.profile.outputs.profile }}
+          F1_EMULATOR_OPTIONS: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated
         with:
           api-level: 36
+          system-image-api-level: 36
           target: google_apis
           arch: x86_64
+          profile: ${{ steps.profile.outputs.profile }}
+          avd-name: f1-api36
           cores: 4
           ram-size: 4096M
           heap-size: 512M
           emulator-boot-timeout: 1200
+          emulator-build: '16970787'
+          channel: stable
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated
           disable-animations: true
+          disable-linux-hw-accel: false
+          pre-emulator-launch-script: bash scripts/ci/hosted-android-env.sh pre-emulator --output-dir delivery/environment
           script: |
             set -uo pipefail
             mkdir -p delivery/api36/device delivery/api36/apk delivery/api36/instrumentation
@@ -187,6 +208,29 @@ jobs:
             EOF
             if [ "$device_checks" -ne 0 ]; then
               echo 'API36 device environment validation failed' > delivery/api36/device/device-validation-error.txt
+              adb logcat -d -v threadtime > delivery/api36/device/logcat.txt 2>/dev/null || true
+              exit 1
+            fi
+            bash scripts/ci/hosted-android-env.sh collect --phase post-boot --output-dir delivery/environment
+            if ! python3 - <<'PY'
+            import json, sys
+            from pathlib import Path
+            try:
+                accel = json.loads(Path('delivery/environment/emulator-accel-check.json').read_text()).get('passed') is True
+            except (OSError, ValueError):
+                accel = False
+            try:
+                profile = json.loads(Path('delivery/environment/emulator-validation.json').read_text()).get('passed') is True
+            except (OSError, ValueError):
+                profile = False
+            if not profile:
+                print('EMULATOR_PROFILE_MISMATCH; instrumentation not started')
+            if not accel:
+                print('EMULATOR_ACCEL_CHECK_FAILED; instrumentation not started')
+            sys.exit(0 if profile and accel else 1)
+            PY
+            then
+              echo 'Emulator profile or acceleration gate failed; instrumentation not started' > delivery/api36/device/emulator-preflight-gate.txt
               adb logcat -d -v threadtime > delivery/api36/device/logcat.txt 2>/dev/null || true
               exit 1
             fi
@@ -233,6 +277,7 @@ jobs:
         if: always()
         env:
           KVM_OUTCOME: ${{ steps.kvm.outcome }}
+          SDK_INSTALL_OUTCOME: ${{ steps.sdk_install.outcome }}
           EMULATOR_OUTCOME: ${{ steps.emulator.outcome }}
         run: |
           python3 - <<'PY'
@@ -241,6 +286,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('delivery/api36')
           root.mkdir(parents=True, exist_ok=True)
+          environment_root = Path('delivery/environment')
           expected = {
             'homeAndPickerCancel', 'realCameraCaptureAndReset', 'realDecodeAndExif',
             'photoPickerSelectsRealJpegThenPngAndReplacesContentIdentity',
@@ -294,10 +340,44 @@ jobs:
           installed_apks = {p.name: digest(p) for p in sorted((root/'apk').glob('installed-*.apk'))}
           sha_match = len(apk_hashes) == 2 and len(set(apk_hashes.values())) == 1
           missing = sorted(expected - results.keys())
+          def read_json(path):
+              try: return json.loads(path.read_text())
+              except (OSError, json.JSONDecodeError): return {}
+          kvm_detail = read_json(environment_root/'kvm-diagnostic.json')
+          accel_detail = read_json(environment_root/'emulator-accel-check.json')
+          emulator_validation = read_json(environment_root/'emulator-validation.json')
+          sdk_detail = read_json(environment_root/'sdk-install.json')
+          api_sdk_manifest = read_json(environment_root/'sdk-manifest.json')
+          host_sdk_manifest = read_json(root/'host/environment/sdk-manifest.json')
+          api_sdk_revisions = api_sdk_manifest.get('actual_revisions', {})
+          host_sdk_revisions = host_sdk_manifest.get('actual_revisions', {})
+          sdk_revision_changes = [
+            {'package': key, 'host_revision': host_sdk_revisions.get(key), 'api36_revision': api_sdk_revisions.get(key)}
+            for key in sorted(set(host_sdk_revisions) | set(api_sdk_revisions))
+            if host_sdk_revisions.get(key) != api_sdk_revisions.get(key)
+          ]
+          sdk_revision_delta = {
+            'status': 'HOST_SNAPSHOT_MISSING' if not host_sdk_revisions else ('REVISION_CHANGED_FROM_HOST' if sdk_revision_changes else 'UNCHANGED_FROM_HOST'),
+            'host_revisions': host_sdk_revisions,
+            'api36_revisions': api_sdk_revisions,
+            'changes': sdk_revision_changes,
+          }
           report = {
             'source_sha': os.environ['GITHUB_SHA'],
             'run_url': f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
             'kvm_check': os.environ.get('KVM_OUTCOME'), 'emulator_job': os.environ.get('EMULATOR_OUTCOME'),
+            'sdk_install': os.environ.get('SDK_INSTALL_OUTCOME'),
+            'hosted_environment': {
+              'kvm_classification': kvm_detail.get('classification', 'NOT RUN'),
+              'kvm_access_pass': kvm_detail.get('access_pass', False),
+              'sdk_install_classification': sdk_detail.get('classification', 'NOT RUN'),
+              'emulator_validation_classification': emulator_validation.get('classification', 'NOT RUN'),
+              'emulator_validation_pass': emulator_validation.get('passed', False),
+              'emulator_accel_check_classification': accel_detail.get('classification', 'NOT RUN'),
+              'emulator_accel_check_exit_code': accel_detail.get('exit_code'),
+              'selected_profile_id': read_json(environment_root/'emulator-profile-selection.json').get('selected_profile_id'),
+              'sdk_revision_delta_vs_host': sdk_revision_delta,
+            },
             'device': {'api_level': (root/'device/api-level.txt').read_text().strip() if (root/'device/api-level.txt').exists() else None,
                        'abi': (root/'device/abi.txt').read_text().strip() if (root/'device/abi.txt').exists() else None,
                        'model': (root/'device/model.txt').read_text().strip() if (root/'device/model.txt').exists() else None,
@@ -312,7 +392,13 @@ jobs:
           gradle_log = root/'gradle-api36.log'
           gradle_text = gradle_log.read_text(errors='replace') if gradle_log.is_file() else ''
           gradle_exit = (root/'gradle-exit-code.txt').read_text().strip() if (root/'gradle-exit-code.txt').exists() else None
-          if report['kvm_check'] != 'success' or report['device']['api_level'] != '36' or report['device']['abi'] != 'x86_64' or (report['emulator_job'] != 'success' and gradle_exit is None and not gradle_log.is_file()):
+          if report['kvm_check'] != 'success' or not report['hosted_environment']['kvm_access_pass'] or report['sdk_install'] != 'success':
+              failure_class = 'INFRA_BLOCKED'
+          elif report['hosted_environment']['emulator_accel_check_classification'] != 'EMULATOR_ACCEL_CHECK_PASSED':
+              failure_class = 'EMULATOR_ACCEL_CHECK_FAILED'
+          elif report['hosted_environment']['emulator_validation_classification'] != 'EMULATOR_PROFILE_VALIDATED':
+              failure_class = 'EMULATOR_PROFILE_MISMATCH'
+          elif report['device']['api_level'] != '36' or report['device']['abi'] != 'x86_64' or (report['emulator_job'] != 'success' and gradle_exit is None and not gradle_log.is_file()):
               failure_class = 'INFRA_BLOCKED'
           elif gradle_exit not in (None, '0') and (failures or errors or 'There were failing tests' in gradle_text):
               failure_class = 'TEST_FAIL'
@@ -328,24 +414,45 @@ jobs:
               failure_class = 'TEST_FAIL'
           else:
               failure_class = None
-          api_ok = report['kvm_check'] == 'success' and report['emulator_job'] == 'success' and report['device']['api_level'] == '36' and report['device']['abi'] == 'x86_64' and tests == 19 and failures == errors == skipped == 0 and not missing and all(v == 'PASS' for v in results.values()) and screenshots > 0 and hierarchies > 0 and sha_match and report['host_reports_present']
+          api_ok = report['kvm_check'] == 'success' and report['sdk_install'] == 'success' and report['hosted_environment']['kvm_access_pass'] and report['hosted_environment']['emulator_validation_classification'] == 'EMULATOR_PROFILE_VALIDATED' and report['hosted_environment']['emulator_accel_check_classification'] == 'EMULATOR_ACCEL_CHECK_PASSED' and report['emulator_job'] == 'success' and report['device']['api_level'] == '36' and report['device']['abi'] == 'x86_64' and tests == 19 and failures == errors == skipped == 0 and not missing and all(v == 'PASS' for v in results.values()) and screenshots > 0 and hierarchies > 0 and sha_match and report['host_reports_present']
           report['acceptance'] = 'PASS' if api_ok else 'FAIL'
           report['failure_classification'] = failure_class
           (root/'api36-test-report.json').write_text(json.dumps(report, indent=2) + '\n')
           lines = ['# F1 V1.2 API36 Runtime Acceptance', '', f"- Source SHA: `{report['source_sha']}`", f"- Exact-HEAD run: {report['run_url']}", f"- Acceptance: **{report['acceptance']}**", f"- Device: API {report['device']['api_level']}, {report['device']['abi']}, {report['device']['model']}", f"- Instrumentation: {tests}/19 actual test cases; {failures} failures, {errors} errors, {skipped} skipped", '', '| Instrumentation method | Result |', '|---|---|']
           lines += [f'| `{name}` | {results.get(name, "NOT RUN")} |' for name in sorted(expected)]
-          lines += ['', f'- Screenshots: {screenshots}; window hierarchy dumps: {hierarchies}', f'- APK hashes: `{json.dumps(apk_hashes, sort_keys=True)}`', f'- All installed APK files: `{json.dumps(installed_apks, sort_keys=True)}`', f'- Installed split APK count (excluding base): {report["installed_split_count"]}', f'- Gradle output APK equals emulator-installed base APK: {sha_match}', f'- KVM check: {report["kvm_check"]}; emulator step: {report["emulator_job"]}', f'- Failure classification: {failure_class or "none"}', '- See `device/`, `instrumentation/`, and `apk/` for raw evidence.']
+          lines += ['', f'- Screenshots: {screenshots}; window hierarchy dumps: {hierarchies}', f'- APK hashes: `{json.dumps(apk_hashes, sort_keys=True)}`', f'- All installed APK files: `{json.dumps(installed_apks, sort_keys=True)}`', f'- Installed split APK count (excluding base): {report["installed_split_count"]}', f'- Gradle output APK equals emulator-installed base APK: {sha_match}', f'- KVM check: {report["kvm_check"]} / `{report["hosted_environment"]["kvm_classification"]}`; SDK install: {report["sdk_install"]}', f'- SDK revision delta vs Host: `{report["hosted_environment"]["sdk_revision_delta_vs_host"]["status"]}`; changes `{json.dumps(sdk_revision_changes, sort_keys=True)}`', f'- Emulator profile: `{report["hosted_environment"]["emulator_validation_classification"]}`; acceleration: `{report["hosted_environment"]["emulator_accel_check_classification"]}` (exit {report["hosted_environment"]["emulator_accel_check_exit_code"]}); selected profile: `{report["hosted_environment"]["selected_profile_id"]}`', f'- Failure classification: {failure_class or "none"}', '- See `device/`, `instrumentation/`, and `apk/` for raw evidence.']
           (root/'api36-test-report.md').write_text('\n'.join(lines) + '\n')
           if os.environ.get('GITHUB_OUTPUT'):
               with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f"acceptance={'true' if api_ok else 'false'}\n")
           sys.exit(0 if api_ok else 1)
           PY
+      - name: Capture final API36 environment evidence
+        if: always()
+        run: bash scripts/ci/hosted-android-env.sh collect --phase api36-final --output-dir delivery/environment
       - name: Upload API36 tested output and evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: f1-api36-tested-output
           path: delivery/api36/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload hosted Android environment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f1-hosted-android-environment
+          path: |
+            delivery/environment/
+            delivery/api36/api36-test-report.md
+            delivery/api36/api36-test-report.json
+            delivery/api36/gradle-api36.log
+            delivery/api36/gradle-exit-code.txt
+            delivery/api36/device/
+            delivery/api36/instrumentation/
+            delivery/api36/apk/gradle-output.sha256
+            delivery/api36/apk/installed-apks.sha256
+            delivery/api36/host/
           if-no-files-found: warn
           retention-days: 30
 
@@ -446,6 +553,7 @@ jobs:
           - Binary parity: Gradle output = emulator installed base APK = delivered APK
           - Signature: apksigner verification passed
           - Artifact download: Actions run Artifacts tab; retention: 90 days
+          - Hosted environment and API36 evidence artifact: f1-hosted-android-environment; retention: 30 days
           EOF
           cat delivery/final/apk-size.txt
           cat delivery/final/SHA256SUMS
@@ -485,6 +593,7 @@ jobs:
 
           - API36 runtime, all 19 Instrumentation cases, and tested-binary parity passed.
           - Final APK and evidence artifact: $RUN_URL (Artifacts tab: \`Yujian-F1-V1.2-debug\`).
+          - Hosted runner, KVM, SDK, Emulator, and runtime evidence: artifact \`f1-hosted-android-environment\` in the same run.
           - Status remains \`IN_REVIEW\`; waiting for manual HUAWEI CMS-AL20 / Android 16 validation.
           EOF
           gh issue comment 4 --repo "$GH_REPO" --body-file "$RUNNER_TEMP/issue-comment.md"
