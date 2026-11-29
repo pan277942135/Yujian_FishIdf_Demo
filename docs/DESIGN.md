@@ -34,6 +34,8 @@ AI Orb 是识别能量来源：图片四周光效和鱼体轮廓绘画光效均�
 - 状态变化与下一步动作
 - 可验证的验收条件
 
+已批准 AIOrbScene V3 为唯一主视觉能量引擎，默认不迁移完整 WaterWorld；轮廓先验证 Compose Canvas Overlay 消费同一能量快照，失败需复审 GLES 候选。具体页面、动效时间和像素指标仍待冻结；见 [TECHNICAL.md](TECHNICAL.md) 与 [Issue #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)。
+
 ## 3. 页面与交互规格
 
 | 页面 / 状态 | 目的 | 关键内容 | 状态与交互 | 验收 |
