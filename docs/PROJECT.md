@@ -7,7 +7,7 @@
 - 项目名称：Yujian Fish ID Demo
 - 仓库：`pan277942135/Yujian_FishIdf_Demo`
 - 项目类型：轻量级 AI 鱼类识别 Demo
-- 当前状态：框架已初始化；双源代码与资源审计进行中
+- 当前状态：双源代码与资源审计已完成；等待人工架构决策，未开始代码整合
 - 客户端：Android 原生
 - AI：端侧真实推理
 - 项目治理：人工负责产品与架构决策，AI 负责工程实施与自动验证
@@ -86,7 +86,7 @@
 | --- | --- | --- |
 | M0 GitHub 项目框架初始化 | DONE | [初始化文档提交](https://github.com/pan277942135/Yujian_FishIdf_Demo/commits/main/) |
 | M1 产品范围与用户流程冻结 | IN_PROGRESS | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
-| M1-A 双源代码与资源审计 | IN_PROGRESS | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2) |
+| M1-A 双源代码与资源审计 | DONE | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[审计索引](audit/README.md) |
 | M2 技术方案与模型基线冻结 | TODO | 依赖 M1 |
 | M3 核心 Demo 实现 | TODO | 依赖 M1、M2 |
 | M4 基础测试与交付 | TODO | 依赖 M3 |
@@ -103,5 +103,6 @@
 | 2026-11-29 | 项目采用轻量流程：定义 → 设计 → 实现 → 验证 → 交付 | 项目初始化约定 | 不建设大型项目管理体系 |
 | 2026-11-29 | 冻结 Android 原生、端侧 AI、独立仓库 | 用户明确决策 | 不采用云端推理作为核心识别路径；源仓库只读参考 |
 | 2026-11-29 | 人工负责产品和架构决策，AI 负责工程实施与自动验证 | 用户明确决策 | AI 提案不等于架构批准 |
+| 2026-11-29 | 双源代码、功能、模型资源、冲突和融合候选审计完成；暂不开始代码整合 | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[FUSION_PROPOSAL.md](audit/FUSION_PROPOSAL.md) | 架构候选仍待人工批准；目标设备、模型范围、渲染路径和时间合同未冻结 |
 
 后续决策必须附对应 GitHub Issue 和 main Commit 链接。
