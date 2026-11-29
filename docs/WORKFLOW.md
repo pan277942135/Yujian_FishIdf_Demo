@@ -1,6 +1,6 @@
 # GitHub 唯一工作流
 
-> 本文件从属于 [项目总规范 V1.3](PROJECT_RULES.md)。如有冲突，以项目总规范为准。
+> 本文件从属于 [项目总规范 V1.4](PROJECT_RULES.md)。如有冲突，以项目总规范为准。
 
 ## 1. GitHub Only
 
@@ -8,20 +8,37 @@
 
 - GitHub Issues：任务、缺陷、需求变更、技术决策和状态
 - Markdown 文档：当前有效的产品、设计、技术和测试合同
-- `main` Commit 历史：源码、文档、资源和配置的唯一变更历史
+- `main` Commit 历史：常规主线源码、文档、资源和配置的唯一变更历史
+- Issue #13 专项分支 Commit 历史：仅记录 26KF 专项 Work 的过程变更
 - GitHub Actions：自动化构建和测试结果
 - GitHub Releases：正式 Demo 版本与交付产物
 
 聊天记录、口头约定、临时文件和外部工具页面均不构成项目权威基线。外部工具可以辅助制作或执行，但最终有效内容和证据必须回存本仓库。
 
-## 2. Main Only：直接更新 main
+## 2. Main Only 默认规则与 26KF 专项分支例外
 
-- 所有修改直接提交到 `main`。
-- 禁止创建功能分支、修复分支、临时分支或其他任何分支。
-- 不使用 Pull Request 作为项目变更流程。
-- 不进行分支合并、同步或 cherry-pick。
-- 每次修改完成必要检查后，直接在 `main` 产生 Commit。
-- 如果仓库保护规则或权限阻止直接写入 `main`，立即将任务标记为 `BLOCKED`，记录原因并等待用户处理；不得自行改用分支或 PR 绕过。
+### 2.1 默认主开发线
+
+- `main` 是常规产品开发的唯一默认主线。
+- 除 Issue #13 外，所有功能、修复、文档和测试仍直接提交 `main`。
+- 未经明确批准，禁止创建任何其他开发分支或使用 PR。
+
+### 2.2 唯一专项分支
+
+- 授权依据：[Issue #13｜26KF 页面资源拆解与双源实现直接迁移 V1.1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/13)
+- 分支：`feature/26kf-assets-and-dual-source-migration`
+- 创建基线：`23cf9e6d3e3e22023dfacb517a3a60965cc02afb`
+- 总体路线：[26KF 专项执行计划 V1.1](26KF_ASSET_AND_DUAL_SOURCE_MIGRATION_PLAN_V1_1.md)
+- 仅允许该计划中的 8 个 Work 及其必要测试、资源、文档和证据进入此分支。
+- Main 上其他工作继续独立推进；专项分支不直接写 Main、不回灌部分成果、不阻塞 Main。
+- 每个 Work 独立 Issue、独立实施、独立提交、独立测试和独立审视；前置 Work 未通过不得启动依赖 Work。
+- 在 P0-02 后、F5-01 前和最终合并前检查 Main 演进。需要同步时，将最新 Main 正常合并到专项分支并完整验证；禁止 force push、reset、覆盖或丢弃提交。
+- 全部 8 个 Work 通过审视后，更新专项分支到最新 Main，解决冲突并完成完整回归，再创建唯一最终 PR：专项分支 → Main。
+- 最终 PR 必须经用户明确批准后方可合并；禁止中途 PR 或提前合并部分成果。
+
+### 2.3 其他任务的阻塞处理
+
+如常规任务因仓库保护、权限或工具限制无法写入 `main`，必须标记 `BLOCKED` 并等待用户处理；不得借用 Issue #13 的专项例外。
 
 ## 3. 任务管理
 
@@ -49,12 +66,12 @@ Issue 的 Open / Closed 表示任务是否仍在处理中；`Status` 字段表�
 
 1. 人工确定总体方向及需要批准的产品/架构决策。
 2. ChatGPT 读取最新 Main、当前 Issue 和相关合同，进行方案设计、风险分析，生成可执行 Codex Work 指令并归档 Issue。
-3. Codex 核对 Main 最新 HEAD 和工作区，更新任务状态，按批准范围实施、基础测试、自动回归、Hosted CI/API36 模拟器测试。
-4. Codex 直接提交 Main，并提供实际 Commit、CI、APK 下载入口、大小、SHA256、证据及未完成项；更新 Issue 为 IN_REVIEW 或 BLOCKED。
+3. Codex 核对任务指定目标分支的最新 HEAD 和工作区：常规任务使用 `main`；Issue #13 的 26KF Work 使用专项分支。按批准范围实施、基础测试、自动回归及任务要求的 Hosted CI/API36 模拟器测试。
+4. Codex 将常规任务提交到 `main`；26KF 专项 Work 只提交到专项分支，并提供完整 Commit、CI、资源 SHA256、证据及未完成项；更新对应 Issue 为 IN_REVIEW 或 BLOCKED。
 5. ChatGPT 按总规范 §7.3 五项强制审视门（目标达成度、代码质量、测试质量、问题分析、下一轮决策）只读审视源码与证据，并即时归档结论，不代替 Codex 修改生产/测试/构建代码。
 6. 人工下载经审视的 APK，执行约定真机验证，提供截图/视频/日志和体验反馈。
 7. ChatGPT 归档验收结果；未达标则生成下一轮 Codex 修复指令；满足全部任务验收条件才更新 DONE 并关闭。
-8. 文档和工程提交串行，不并行更新 Main；最新 HEAD 变化时重新读取，禁止强制覆盖。
+8. 同一目标分支上的文档和工程提交串行；每次提交前重新读取该分支 HEAD。Main 与 26KF 专项分支允许独立推进，但不得相互覆盖。禁止强制覆盖。
 
 
 ## 5. 即时更新规则
@@ -64,12 +81,12 @@ Issue 的 Open / Closed 表示任务是否仍在处理中；`Status` 字段表�
 - 需求或设计决策确定：立即更新对应文档和 Issue。
 - 任务开始：Issue 更新为 `IN_PROGRESS`。
 - 发现阻塞：立即更新为 `BLOCKED`，并记录原因、影响和解除条件。
-- 实现完成：直接提交 `main`，记录 Commit SHA。
+- 实现完成：常规任务提交 `main`；Issue #13 专项任务提交 `feature/26kf-assets-and-dual-source-migration`，记录 Commit SHA。
 - 测试完成：立即记录真实测试结果和证据。
 - 验收完成：Issue 更新为 `DONE`，同步项目状态和必要文档。
 - 发布完成：创建 GitHub Release，记录 Commit、产物、校验值和已知限制。
 
-同一任务涉及代码和文档时，应在同一任务执行过程中保持一致；可以分多个连续 Commit，但每次有效变更都必须立即进入 `main`。
+同一任务涉及代码和文档时，应在同一任务执行过程中保持一致；可以分多个连续 Commit。常规任务立即进入 `main`；Issue #13 专项内容只进入获准专项分支，全部完成并通过最终 PR 后才进入 `main`。
 
 ## 6. Commit 约定
 
