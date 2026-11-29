@@ -1,6 +1,8 @@
 # 技术方案
 
 > 本文件从属于 [项目总规范 V1.3](PROJECT_RULES.md)。所有技术任务必须遵守 GitHub Only / Main Only 规则。
+>
+> **详细实施架构合同：** [Yujian_FishIdf_Demo｜26KF 全流程识别架构与业务流程设计 V1.0](architecture/YUJIAN_26KF_RECOGNITION_ARCHITECTURE_V1_0.md)。目录、迁移映射、三模型流程、数据合同和 F1–F6 依赖以该合同为准；本文件保留高层技术摘要。
 
 ## 1. 设计原则
 
@@ -55,7 +57,7 @@ Input 负责图片解码、EXIF、显示/工作图和生命周期；Recognition 
 - 外围 L1–L4、真实鱼体轮廓绘画、能量回流消费同一 session / energy / geometry 身份和快照；Resident 不等于 Task Energy。
 - 仅绘制可信、闭合的真实 Mask 轮廓。源 Fish 连续稳定 1 秒门保留为迁移基线，必须使用实际绘制回执，不允许以定时器假造；最终时间表仍待冻结。
 - 轮廓稳定后才能完成回收；回收结束才解体；揭晓必须消费当前会话真实分类终态，不提前显示固定标签。UNKNOWN / CONFIRM / NO_FISH / MASK_REJECTED / TIMEOUT / CANCELLED 等分支明确，不伪造成功。
-- Result 使用同一不可变 RecognitionResultSnapshot（图片、模型、检测、Mask/Contour、类别和终态身份）。字段详细类型、视觉时长、等待上限、失败页面与性能阈值需在相应实现前冻结。
+- Result 使用同一不可变 RecognitionResultSnapshot；13 个顶层视觉 Stage 标称 6,000ms，照片稳定第一帧为唯一时钟起点，模型等待上限 60,000ms；字段、事件、结果路线和 Handoff ACK 详见 [V1.0 架构合同](architecture/YUJIAN_26KF_RECOGNITION_ARCHITECTURE_V1_0.md)。性能预算仍须通过目标设备实测后另行批准。
 
 ### 2.4 前置风险和实施门
 
