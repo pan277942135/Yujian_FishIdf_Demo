@@ -119,6 +119,15 @@ WaterWorld AssetStaging 会把 65+ 场景纹理 / Mesh / Draw Bindings / Motion 
 - YOLOX 和 TFLite 分类器的来源 / 再分发许可在当前模型清单中不够完整，复制前必须补齐授权确认。
 - 分类器 metadata 记录了 GCS 训练资产来源 URI；这属于训练 / 模型溯源信息，不代表 Android 运行时调用 GCS。
 
+### 3.4 SlimSAM Tensor 与内存要点
+
+- Encoder 输入：FLOAT32 [1, 3, 1024, 1024]。
+- Encoder 两路输出：FLOAT32 [1, 256, 64, 64]。
+- Decoder 输出：3 个 256×256 Mask logits 和 3 个 IoU scores。
+- 两个 256×64×64 FP32 Embedding 各约 4 MiB，尚未计入输入 Bitmap、ONNX Session、临时 Tensor 和后处理缓存。
+- 当前 Session 并行初始化有 1.5 GiB 可用内存门；Encoder Warmup 有 512 MiB 可用内存门。
+- YOLOX 可选 NNAPI，但默认配置为 CPU；SlimSAM manifest 明确 CPU；TFLite classifier 使用 CPU 1 thread。
+
 ### 3.5 Fish 模型 / 资源消费者映射
 
 | 资源 | 代码消费者 | 迁移注意 |
@@ -130,17 +139,6 @@ WaterWorld AssetStaging 会把 65+ 场景纹理 / Mesh / Draw Bindings / Motion 
 | metrics.json | 模型质量审计 | 是离线数据集指标，不是实际场景承诺 |
 | test fixtures | SlimSamOnnxRuntimeTest / FishClassifierFourPhotoInstrumentationTest | 仅测试资源，不进入生产 APK |
 | font/*.ttf | 当前 `res/font` 中有 Cinzel / Plus Jakarta Sans 两个文件 | 本次静态代码搜索未确认实际引用；迁移前确认是否使用及许可 |
-
-## 4. Fish Mask 测试资源与证据
-
-### 3.4 SlimSAM Tensor 与内存要点
-
-- Encoder 输入：FLOAT32 [1, 3, 1024, 1024]。
-- Encoder 两路输出：FLOAT32 [1, 256, 64, 64]。
-- Decoder 输出：3 个 256×256 Mask logits 和 3 个 IoU scores。
-- 两个 256×64×64 FP32 Embedding 各约 4 MiB，尚未计入输入 Bitmap、ONNX Session、临时 Tensor 和后处理缓存。
-- 当前 Session 并行初始化有 1.5 GiB 可用内存门；Encoder Warmup 有 512 MiB 可用内存门。
-- YOLOX 可选 NNAPI，但默认配置为 CPU；SlimSAM manifest 明确 CPU；TFLite classifier 使用 CPU 1 thread。
 
 ## 4. Fish Mask 测试资源与证据
 
