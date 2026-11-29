@@ -4,11 +4,12 @@
 
 ## 项目状态
 
-- 当前阶段：项目初始化
-- 当前基线：首次框架提交
-- 产品功能范围：待在 `docs/PROJECT.md` 中冻结
-- 技术实现方案：待在 `docs/TECHNICAL.md` 中冻结
-- 测试与验收标准：见 `docs/TEST_PLAN.md`
+- 当前阶段：项目框架已初始化，正在冻结产品范围
+- 当前基线：GitHub 项目初始化提交
+- 当前执行任务：[Issue #1｜冻结 Demo 产品目标、核心用户流程与范围](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1)
+- 产品功能范围：以 `docs/PROJECT.md` 为准
+- 技术实现方案：以 `docs/TECHNICAL.md` 为准
+- 测试与验收标准：以 `docs/TEST_PLAN.md` 为准
 
 ## 唯一事实来源
 
