@@ -1,6 +1,6 @@
 # 项目定义与范围
 
-> 本文件从属于 [项目总规范 V1.3](PROJECT_RULES.md)。
+> 本文件从属于 [项目总规范 V1.4](PROJECT_RULES.md)。
 
 ## 1. 项目基本信息
 
@@ -12,7 +12,7 @@
 - AI：端侧真实推理
 - 项目治理：人工负责总方向、产品/架构决策和真机验收；ChatGPT 负责总体规划、方案设计、Codex 开发指令与结果审视；Codex 负责工程实施、基础/自动化测试、模拟器测试及 APK 交付
 - 唯一事实来源：本 GitHub 仓库
-- 开发方式：Main Only，所有变更直接提交 `main`
+- 开发方式：`main` 为默认主开发线；仅 Issue #13 的 26KF 专项使用获准独立分支，全部完成后通过唯一最终 PR 合入 Main
 
 ## 2. 项目目标
 
@@ -20,7 +20,7 @@
 
 已冻结：Android 原生客户端、端侧 AI 推理、拍照 / 选择图片输入、鱼体边框绘画与 AI Orb 能量回收 / 解体 / 鱼种揭晓、独立项目仓库、人工负责总方向、产品/架构决策和真机验收；ChatGPT 负责总体规划、方案设计、Codex 开发指令与结果审视；Codex 负责工程实施、基础/自动化测试、模拟器测试及 APK 交付。
 
-融合架构方向已获批准，见 [TECHNICAL.md](TECHNICAL.md) 与 [Issue #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)。唯一高保真视觉基准及既有 Orb/Contour 效果复用已于 2026-11-29 冻结，见 [DESIGN.md](DESIGN.md) 与 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)。以下具体事项仍不得自行假设：
+融合架构方向已获批准，见 [TECHNICAL.md](TECHNICAL.md) 与 [Issue #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)。唯一高保真视觉基准及既有 Orb/Contour 效果复用已于 2026-11-29 冻结，见 [DESIGN.md](DESIGN.md) 与 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)。26KF 页面资源拆解与双源实现迁移已获准使用独立专项分支，执行路线见 [Issue #13](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/13) 和 [专项计划 V1.1](26KF_ASSET_AND_DUAL_SOURCE_MIGRATION_PLAN_V1_1.md)。以下具体事项仍不得自行假设：
 - 最低系统版本及目标设备
 - 已批准 YOLOX + 15 类 TFLite + SlimSAM Q8；模型二进制一致性、来源和授权仍须核验
 - 已批准沿用源 15 类分类器；用户可见候选项及扩展字段待确认
@@ -97,6 +97,7 @@
 | M1 产品范围与用户流程冻结 | IN_PROGRESS | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
 | M1-A 双源代码与资源审计 | DONE | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[审计索引](audit/README.md) |
 | M2 技术方案与模型基线冻结 | IN_PROGRESS | [架构批准 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)；视觉/效果复用决策 [#12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)，资产归档与许可仍待完成 |
+| M2-B 26KF 页面资源与双源迁移专项 | IN_PROGRESS | [专项 Issue #13](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/13)；[专项分支计划 V1.1](26KF_ASSET_AND_DUAL_SOURCE_MIGRATION_PLAN_V1_1.md) |
 | M3 核心 Demo 实现 | TODO | 依赖 M1、M2 |
 | M4 基础测试与交付 | TODO | 依赖 M3 |
 
@@ -116,9 +117,10 @@
 | 2026-11-29 | 人工负责产品和架构决策，AI 负责工程实施与自动验证 | 用户明确决策 | AI 提案不等于架构批准 |
 | 2026-11-29 | 用户冻结唯一 26KF 高保真图；Orb 复用 AIOrbScene V3 / TASK_PERIMETER_DEMO；鱼体绘制复用 FishContourGlowCanvas 与真实 Mask/Contour | [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) | 视觉基准锁定；原图 GitHub 归档、许可证和源资产核验待完成 |
 | 2026-11-29 | 双源代码、功能、模型资源、冲突和融合候选审计完成；暂不开始代码整合 | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[FUSION_PROPOSAL.md](audit/FUSION_PROPOSAL.md) | 架构候选仍待人工批准；目标设备、模型范围、渲染路径和时间合同未冻结 |
+| 2026-11-29 | 用户批准 26KF 资源拆解与双源实现迁移使用唯一专项分支；Main 继续独立推进，全部 Work 完成后通过唯一最终 PR 合入 | [Issue #13](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/13) | 仅允许 `feature/26kf-assets-and-dual-source-migration` 承载 8 个专项 Work；其他任务继续 Main Only |
 
 后续决策必须附对应 GitHub Issue 和 main Commit 链接。
 
 ## 8. 实施任务
 
-当前架构方向已批准，实施前置条件仍须满足。任务顺序：[#4 F1 工程壳](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4) → [#5 F2 Orb](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/5) / [#6 F3 模型](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/6) → [#7 F4 轮廓](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/7) → [#8 F5 揭晓](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/8) → [#9 F6 验收](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/9)。所有 main 写入串行；具体状态以 Issue 为准。
+当前架构方向已批准，实施前置条件仍须满足。常规实施顺序：[#4 F1 工程壳](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4) → [#5 F2 Orb](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/5) / [#6 F3 模型](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/6) → [#7 F4 轮廓](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/7) → [#8 F5 揭晓](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/8) → [#9 F6 验收](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/9)。此外，26KF 页面资源拆解与双源实现迁移按 [Issue #13](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/13) 的 8 个 Work 在独立专项分支推进；Main 保持独立开发，最终仅通过一个经批准的 PR 合入。具体状态以 Issue 为准。
