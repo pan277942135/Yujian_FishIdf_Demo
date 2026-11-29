@@ -5,7 +5,7 @@
 - 项目名称：Yujian Fish ID Demo
 - 仓库：`pan277942135/Yujian_FishIdf_Demo`
 - 项目类型：轻量级 AI 鱼类识别 Demo
-- 当前状态：初始化；具体产品范围待冻结
+- 当前状态：框架已初始化；产品范围冻结中
 - 唯一事实来源：本 GitHub 仓库
 
 ## 2. 项目目标
@@ -71,9 +71,9 @@
 
 | 里程碑 | 状态 | 依据 |
 | --- | --- | --- |
-| M0 GitHub 项目框架初始化 | IN_PROGRESS | 初始化文档提交 |
-| M1 产品范围与用户流程冻结 | TODO | 待建立 Issue |
-| M2 技术方案与模型基线冻结 | TODO | 待建立 Issue |
+| M0 GitHub 项目框架初始化 | DONE | [初始化文档提交](https://github.com/pan277942135/Yujian_FishIdf_Demo/commits/main/) |
+| M1 产品范围与用户流程冻结 | IN_PROGRESS | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
+| M2 技术方案与模型基线冻结 | TODO | 依赖 M1 |
 | M3 核心 Demo 实现 | TODO | 依赖 M1、M2 |
 | M4 基础测试与交付 | TODO | 依赖 M3 |
 
@@ -86,5 +86,6 @@
 | 日期 | 决策 | 依据 / Issue | 影响 |
 | --- | --- | --- | --- |
 | 2026-11-29 | GitHub 作为任务、设计、开发、测试和交付的唯一事实来源 | 项目初始化约定 | 禁止维护第二套权威记录 |
+| 2026-11-29 | 项目采用轻量流程：定义 → 设计 → 实现 → 验证 → 交付 | 项目初始化约定 | 不建设大型项目管理体系 |
 
 后续决策必须附对应 Issue 或 PR 链接。
