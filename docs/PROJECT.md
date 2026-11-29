@@ -1,5 +1,7 @@
 # 项目定义与范围
 
+> 本文件从属于 [项目总规范 V1.0](PROJECT_RULES.md)。
+
 ## 1. 项目基本信息
 
 - 项目名称：Yujian Fish ID Demo
@@ -7,6 +9,7 @@
 - 项目类型：轻量级 AI 鱼类识别 Demo
 - 当前状态：框架已初始化；产品范围冻结中
 - 唯一事实来源：本 GitHub 仓库
+- 开发方式：Main Only，所有变更直接提交 `main`
 
 ## 2. 项目目标
 
@@ -22,6 +25,12 @@
 - 最终演示设备和发布形式
 
 上述事项通过 GitHub Issue 讨论并决策，确认后回写本文件。
+
+本项目融合以下两个来源 Demo 的有效能力：
+- [AI-Orb-Demo](https://github.com/pan277942135/AI-Orb-Demo)
+- [Fish-Mask-Gold-Contour-Lab-Demo](https://github.com/18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo)
+
+源仓库仅作参考，正式融合后的代码、资源和验收基线只保存在本项目仓库。
 
 ## 3. 范围管理
 
@@ -88,4 +97,4 @@
 | 2026-11-29 | GitHub 作为任务、设计、开发、测试和交付的唯一事实来源 | 项目初始化约定 | 禁止维护第二套权威记录 |
 | 2026-11-29 | 项目采用轻量流程：定义 → 设计 → 实现 → 验证 → 交付 | 项目初始化约定 | 不建设大型项目管理体系 |
 
-后续决策必须附对应 Issue 或 PR 链接。
+后续决策必须附对应 GitHub Issue 和 main Commit 链接。
