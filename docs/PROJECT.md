@@ -7,7 +7,7 @@
 - 项目名称：Yujian Fish ID Demo
 - 仓库：`pan277942135/Yujian_FishIdf_Demo`
 - 项目类型：轻量级 AI 鱼类识别 Demo
-- 当前状态：双源审计完成；融合架构方向已批准；F1 V1.2 四项图片输入修复已提交，Exact-HEAD Host CI 通过；API36、Instrumentation runtime 和 APK 本轮未运行
+- 当前状态：双源审计与融合架构方向已冻结；F1 V1.2 图片输入修复已提交；Main `d17c53d` 的 Exact-HEAD Host CI #14 通过；本轮正在闭环 API36 真实运行、Tested-Binary APK 和证据交付，人工真机验收待完成
 - 客户端：Android 原生
 - AI：端侧真实推理
 - 项目治理：人工负责总方向、产品/架构决策和真机验收；ChatGPT 负责总体规划、方案设计、Codex 开发指令与结果审视；Codex 负责工程实施、基础/自动化测试、模拟器测试及 APK 交付
@@ -97,7 +97,7 @@
 | M1 产品范围与用户流程冻结 | IN_PROGRESS | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
 | M1-A 双源代码与资源审计 | DONE | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[审计索引](audit/README.md) |
 | M2 技术方案与模型基线冻结 | IN_PROGRESS | [架构批准 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)；视觉/效果复用决策 [#12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)，资产归档与许可仍待完成 |
-| F1 V1.2 Android 图片输入闭环 | IN_REVIEW | [Issue #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)；代码提交 [f23a3cf](https://github.com/pan277942135/Yujian_FishIdf_Demo/commit/f23a3cf387a8f022214975e30d2e40f49d3ca2b4)，对应 [Exact-HEAD Host CI #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46257471315) 通过；API36、Instrumentation runtime、APK 未运行/未生成 |
+| F1 V1.2 Android 图片输入闭环 | IN_REVIEW | [Issue #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)；当前源码基线 [d17c53d](https://github.com/pan277942135/Yujian_FishIdf_Demo/commit/d17c53dfcee7b09b6e2224fdb598d0faaa23c60f)，[Exact-HEAD Host CI #14](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46268271231) 通过；本轮 API36 与 APK 交付待手动执行，未有新证据前仍为 NOT RUN |
 | M3 核心 Demo 实现 | TODO | 依赖 M1、M2 |
 | M4 基础测试与交付 | TODO | 依赖 M3 |
 

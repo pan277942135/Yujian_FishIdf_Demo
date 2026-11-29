@@ -1,4 +1,4 @@
-name: F1 Android host checks
+name: F1 Android host checks and API36 acceptance
 
 on:
   push:
@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       run_api36:
-        description: Run API36 emulator instrumentation
+        description: Run the API36 emulator acceptance suite
         type: boolean
         required: true
         default: false
       build_apk:
-        description: Build and upload a debug APK after API36 passes
+        description: Deliver the exact APK installed and tested by API36
         type: boolean
         required: true
         default: false
@@ -66,82 +66,60 @@ jobs:
           ANDROID_TEST_COMPILE_OUTCOME: ${{ steps.android_test_compile.outcome }}
         run: |
           python3 - <<'PY'
-          import json
-          import os
+          import json, os
           from pathlib import Path
           import xml.etree.ElementTree as ET
-
-          result_dir = Path("app/build/test-results/testDebugUnitTest")
-          xml_files = sorted(result_dir.glob("TEST-*.xml")) if result_dir.exists() else []
-          tests = failures = errors = skipped = 0
-          for path in xml_files:
+          result_dir = Path('app/build/test-results/testDebugUnitTest')
+          xmls = sorted(result_dir.glob('TEST-*.xml')) if result_dir.exists() else []
+          counts = {'tests': 0, 'failures': 0, 'errors': 0, 'skipped': 0}
+          for path in xmls:
               root = ET.parse(path).getroot()
-              cases = root.findall(".//testcase") if root.tag != "testcase" else [root]
-              tests += len(cases)
-              failures += sum(len(case.findall("failure")) for case in cases)
-              errors += sum(len(case.findall("error")) for case in cases)
-              skipped += sum(len(case.findall("skipped")) for case in cases)
-
-          steps = {
-              "unit_tests": os.environ.get("UNIT_OUTCOME", "unknown"),
-              "lint": os.environ.get("LINT_OUTCOME", "unknown"),
-              "main_kotlin_compile": os.environ.get("MAIN_COMPILE_OUTCOME", "unknown"),
-              "instrumentation_kotlin_compile": os.environ.get("ANDROID_TEST_COMPILE_OUTCOME", "unknown"),
-          }
-          counts = {
-              "source_sha": os.environ["GITHUB_SHA"],
-              "run_url": "https://github.com/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
-              "steps": steps,
-              "unit_test_xml_files": len(xml_files),
-              "unit_tests": tests,
-              "unit_failures": failures,
-              "unit_errors": errors,
-              "unit_skipped": skipped,
-              "api36_test": "NOT RUN by Host job",
-              "instrumentation_runtime": "NOT RUN",
-              "apk_build": "NOT RUN",
-          }
-          report_dir = Path("delivery")
-          report_dir.mkdir(exist_ok=True)
-          (report_dir / "test-counts.json").write_text(json.dumps(counts, indent=2) + "\n")
-          lines = [
-              "# F1 V1.2 Host Test Report",
-              "",
-              "- Commit SHA: " + counts["source_sha"],
-              "- Exact-HEAD Actions run: " + counts["run_url"],
-              "- API36: NOT RUN by Host job",
-              "- Instrumentation runtime: NOT RUN",
-              "- APK build and delivery: NOT RUN",
-              "",
-              "| Test category | Result | Tests | Failures | Errors | Skipped |",
-              "|---|---|---:|---:|---:|---:|",
-              "| Unit Tests | " + steps["unit_tests"] + " | " + str(tests) + " | " + str(failures) + " | " + str(errors) + " | " + str(skipped) + " |",
-              "| Lint | " + steps["lint"] + " | — | — | — | — |",
-              "| Main Kotlin compile | " + steps["main_kotlin_compile"] + " | — | — | — | — |",
-              "| Instrumentation Kotlin source compile | " + steps["instrumentation_kotlin_compile"] + " | — | — | — | — |",
-          ]
-          (report_dir / "F1-test-report.md").write_text("\n".join(lines) + "\n")
+              cases = root.findall('.//testcase') if root.tag != 'testcase' else [root]
+              counts['tests'] += len(cases)
+              counts['failures'] += sum(len(c.findall('failure')) for c in cases)
+              counts['errors'] += sum(len(c.findall('error')) for c in cases)
+              counts['skipped'] += sum(len(c.findall('skipped')) for c in cases)
+          outcomes = {key: os.environ.get(value, 'unknown') for key, value in {
+              'unit_tests': 'UNIT_OUTCOME', 'lint': 'LINT_OUTCOME',
+              'main_kotlin_compile': 'MAIN_COMPILE_OUTCOME',
+              'instrumentation_kotlin_compile': 'ANDROID_TEST_COMPILE_OUTCOME'}.items()}
+          report = {'source_sha': os.environ['GITHUB_SHA'], 'run_url': f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}", 'outcomes': outcomes, 'unit_xml_files': len(xmls), **counts, 'api36': 'NOT RUN by Host job', 'apk': 'NOT RUN by Host job'}
+          out = Path('delivery'); out.mkdir(exist_ok=True)
+          (out / 'host-test-counts.json').write_text(json.dumps(report, indent=2) + '\n')
+          (out / 'host-test-report.md').write_text('# F1 V1.2 Host Test Report\n\n' +
+              f"- Commit: `{report['source_sha']}`\n- Exact-HEAD run: {report['run_url']}\n" +
+              f"- Unit tests: {counts['tests']} total, {counts['failures']} failures, {counts['errors']} errors, {counts['skipped']} skipped\n" +
+              f"- Lint: {outcomes['lint']}\n- Main Kotlin compile: {outcomes['main_kotlin_compile']}\n" +
+              f"- Instrumentation Kotlin compile: {outcomes['instrumentation_kotlin_compile']}\n- API36 runtime: NOT RUN by Host job\n- APK: NOT RUN by Host job\n")
+          package = out / 'host-artifacts'
+          (package / 'junit').mkdir(parents=True, exist_ok=True)
+          (package / 'lint').mkdir(parents=True, exist_ok=True)
+          for source, destination in [
+              (Path('app/build/test-results/testDebugUnitTest'), package / 'junit/unit'),
+              (Path('app/build/reports/lint-results-debug.html'), package / 'lint/lint-results-debug.html'),
+              (Path('app/build/reports/lint-results-debug.txt'), package / 'lint/lint-results-debug.txt')]:
+              if source.is_dir():
+                  import shutil; shutil.copytree(source, destination, dirs_exist_ok=True)
+              elif source.is_file():
+                  import shutil; shutil.copy2(source, destination)
+          (package / 'host-test-report.md').write_text((out / 'host-test-report.md').read_text())
+          (package / 'host-test-counts.json').write_text((out / 'host-test-counts.json').read_text())
           PY
-      - name: Upload host test reports
+      - name: Upload host reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: F1-host-test-reports
-          path: |
-            app/build/test-results/testDebugUnitTest/
-            app/build/reports/lint-results-debug.html
-            app/build/reports/lint-results-debug.txt
-            delivery/F1-test-report.md
-            delivery/test-counts.json
+          path: delivery/host-artifacts/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 30
 
   api36:
-    name: Optional API36 instrumentation
+    name: API36 real-system instrumentation and tested APK capture
     if: github.event_name == 'workflow_dispatch' && inputs.run_api36
     needs: host
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - name: Verify exact source
@@ -151,7 +129,16 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - name: API36 emulator tests
+      - name: Verify hosted KVM
+        id: kvm
+        run: |
+          set -euo pipefail
+          test -e /dev/kvm
+          test -r /dev/kvm
+          test -w /dev/kvm
+          ls -l /dev/kvm
+      - name: API36 emulator build, instrumentation and installed APK capture
+        id: emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -164,19 +151,206 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated
           disable-animations: true
           script: |
-            set -euo pipefail
-            test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
-            test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 36
-            ./gradlew \
-              :app:assembleDebug \
-              :app:assembleDebugAndroidTest \
-              :app:connectedDebugAndroidTest \
-              --configuration-cache \
-              --configuration-cache-problems=fail \
-              -PgitSha="$GITHUB_SHA"
+            set -uo pipefail
+            mkdir -p delivery/api36/device delivery/api36/apk delivery/api36/instrumentation
+            adb wait-for-device || { echo 'adb wait-for-device failed'; exit 1; }
+            device_checks=0
+            adb get-state > delivery/api36/device/adb-state.txt 2>&1 || device_checks=1
+            adb shell getprop > delivery/api36/device/getprop.txt 2>&1 || device_checks=1
+            adb shell settings get global animator_duration_scale > delivery/api36/device/animation-scale.txt 2>&1 || true
+            adb shell getprop ro.build.version.sdk | tr -d '\r' > delivery/api36/device/api-level.txt || device_checks=1
+            adb shell getprop ro.build.version.release | tr -d '\r' > delivery/api36/device/android-release.txt || device_checks=1
+            adb shell getprop ro.product.cpu.abi | tr -d '\r' > delivery/api36/device/abi.txt || device_checks=1
+            adb shell getprop ro.product.model | tr -d '\r' > delivery/api36/device/model.txt || device_checks=1
+            adb shell getprop ro.build.fingerprint | tr -d '\r' > delivery/api36/device/build-fingerprint.txt || device_checks=1
+            adb shell getprop sys.boot_completed | tr -d '\r' > delivery/api36/device/boot-completed.txt || device_checks=1
+            adb devices -l > delivery/api36/device/adb-devices.txt || device_checks=1
+            test "$(cat delivery/api36/device/adb-state.txt 2>/dev/null | tr -d '\r')" = device || device_checks=1
+            test "$(cat delivery/api36/device/boot-completed.txt 2>/dev/null)" = 1 || device_checks=1
+            test "$(cat delivery/api36/device/api-level.txt 2>/dev/null)" = 36 || device_checks=1
+            test "$(cat delivery/api36/device/abi.txt 2>/dev/null)" = x86_64 || device_checks=1
+            grep -Eq '[[:space:]]device([[:space:]]|$)' delivery/api36/device/adb-devices.txt || device_checks=1
+            cat > delivery/api36/device/api36-environment.txt <<EOF
+            Runner: ubuntu-24.04
+            JDK: 21
+            Emulator: API 36, google_apis, x86_64
+            CPU cores: 4
+            RAM: 4096M
+            VM heap: 512M
+            Back camera: emulated
+            KVM: /dev/kvm checked readable and writable
+            Device model: $(cat delivery/api36/device/model.txt)
+            Android release: $(cat delivery/api36/device/android-release.txt)
+            API level: $(cat delivery/api36/device/api-level.txt)
+            ABI: $(cat delivery/api36/device/abi.txt)
+            Build fingerprint: $(cat delivery/api36/device/build-fingerprint.txt)
+            EOF
+            if [ "$device_checks" -ne 0 ]; then
+              echo 'API36 device environment validation failed' > delivery/api36/device/device-validation-error.txt
+              adb logcat -d -v threadtime > delivery/api36/device/logcat.txt 2>/dev/null || true
+              exit 1
+            fi
+            set +e
+            ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:connectedDebugAndroidTest \
+              --configuration-cache --configuration-cache-problems=fail \
+              -PgitSha="$GITHUB_SHA" 2>&1 | tee delivery/api36/gradle-api36.log
+            gradle_status=${PIPESTATUS[0]}
+            set -e
+            cp app/build/outputs/apk/debug/app-debug.apk delivery/api36/apk/gradle-output.apk 2>/dev/null || true
+            if [ -f delivery/api36/apk/gradle-output.apk ]; then
+              sha256sum delivery/api36/apk/gradle-output.apk > delivery/api36/apk/gradle-output.sha256
+            fi
+            adb shell pm path com.yujian.fishidf.demo | tr -d '\r' > delivery/api36/apk/installed-paths.txt || true
+            index=0
+            while IFS= read -r installed_line; do
+              installed_path=${installed_line#package:}
+              [ -n "$installed_path" ] || continue
+              installed_name=$(basename "$installed_path")
+              if [ "$installed_name" = base.apk ]; then installed_dest=delivery/api36/apk/installed-base.apk
+              else installed_dest="delivery/api36/apk/installed-split-${index}.apk"; fi
+              adb pull "$installed_path" "$installed_dest" || true
+              index=$((index + 1))
+            done < delivery/api36/apk/installed-paths.txt
+            find delivery/api36/apk -maxdepth 1 -name 'installed-*.apk' -type f -print0 | sort -z | xargs -0 -r sha256sum > delivery/api36/apk/installed-apks.sha256
+            adb shell pm list instrumentation | tr -d '\r' > delivery/api36/instrumentation/installed-instrumentations.txt || true
+            test_package=$(sed -n 's/^instrumentation:\([^/]*\)\/.*target=com.yujian.fishidf.demo).*/\1/p' delivery/api36/instrumentation/installed-instrumentations.txt | head -n1)
+            if [ -n "$test_package" ]; then
+              adb shell run-as "$test_package" sh -c 'cd cache && tar -cf - f1-evidence' > delivery/api36/instrumentation/instrumentation-ui.tar 2> delivery/api36/instrumentation/evidence-export.log || true
+            fi
+            adb logcat -d -v threadtime > delivery/api36/device/logcat.txt || true
+            if [ -d app/build/outputs/androidTest-results ]; then cp -R app/build/outputs/androidTest-results delivery/api36/instrumentation/; fi
+            if [ -d app/build/reports/androidTests ]; then cp -R app/build/reports/androidTests delivery/api36/instrumentation/; fi
+            printf '%s\n' "$gradle_status" > delivery/api36/gradle-exit-code.txt
+            exit "$gradle_status"
+      - name: Download host reports
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          name: F1-host-test-reports
+          path: delivery/api36/host
+      - name: Build API36 evidence report
+        id: report
+        if: always()
+        env:
+          KVM_OUTCOME: ${{ steps.kvm.outcome }}
+          EMULATOR_OUTCOME: ${{ steps.emulator.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, sys, tarfile
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path('delivery/api36')
+          root.mkdir(parents=True, exist_ok=True)
+          expected = {
+            'homeAndPickerCancel', 'realCameraCaptureAndReset', 'realDecodeAndExif',
+            'photoPickerSelectsRealJpegThenPngAndReplacesContentIdentity',
+            'cancellingSecondPickerKeepsThePreviouslyLoadedPhoto',
+            'allExifOrientationsNormalizeRealJpegPixelsAndRetainEncodedSha',
+            'missingExifOrientationKeepsNormalPixelOrder',
+            'displayAndWorkSizesPreserveAspectAndMapTheSameSourceCoordinates',
+            'unreadableUriShowsAnErrorAndAValidPhotoRecovers',
+            'corruptUnsupportedAndOverLimitImagesFailAndCleanStagingFiles',
+            'excessivePixelBoundsFailBeforeDecodeAndCleanStagingFile',
+            'newerPhotoWinsWhenOlderLoadReturnsAnErrorLate',
+            'newerPhotoWinsWhenOlderSuccessfulResultReturnsLate',
+            'resetDuringLoadCancelsWorkAndDeletesOwnedCaptureFile',
+            'loadedPhotoSurvivesActivityRecreationAndBackgroundReturn',
+            'cameraPermissionDenialKeepsGalleryAvailableAndAllowsRetry',
+            'permanentlyDeniedCameraPermissionOpensSettingsAndReturnsReady',
+            'cameraStartupAppOpFailureReturnsToGalleryAndCanRecover',
+            'instrumentationTargetContainsExactGradleSourceSha'
+          }
+          xmls = list(root.glob('instrumentation/**/TEST-*.xml'))
+          results = {}
+          tests = failures = errors = skipped = 0
+          for path in xmls:
+              try: doc = ET.parse(path).getroot()
+              except ET.ParseError: continue
+              for case in doc.findall('.//testcase'):
+                  name = case.attrib.get('name', '')
+                  status = 'PASS'
+                  if case.find('failure') is not None: status = 'FAIL'; failures += 1
+                  elif case.find('error') is not None: status = 'ERROR'; errors += 1
+                  elif case.find('skipped') is not None: status = 'SKIPPED'; skipped += 1
+                  tests += 1
+                  results[name] = status
+          screenshots = hierarchies = 0
+          archive = root / 'instrumentation/instrumentation-ui.tar'
+          if archive.exists():
+              try:
+                  with tarfile.open(archive) as tf:
+                      members = [m.name for m in tf.getmembers() if m.isfile()]
+                  screenshots = sum(n.endswith('.png') for n in members)
+                  hierarchies = sum(n.endswith('.xml') for n in members)
+              except tarfile.TarError: pass
+          def digest(path):
+              h = hashlib.sha256()
+              with path.open('rb') as f:
+                  for block in iter(lambda: f.read(1024*1024), b''): h.update(block)
+              return h.hexdigest()
+          apk_hashes = {}
+          for key, path in [('gradle_output', root/'apk/gradle-output.apk'), ('installed_base', root/'apk/installed-base.apk')]:
+              if path.is_file(): apk_hashes[key] = digest(path)
+          installed_apks = {p.name: digest(p) for p in sorted((root/'apk').glob('installed-*.apk'))}
+          sha_match = len(apk_hashes) == 2 and len(set(apk_hashes.values())) == 1
+          missing = sorted(expected - results.keys())
+          report = {
+            'source_sha': os.environ['GITHUB_SHA'],
+            'run_url': f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+            'kvm_check': os.environ.get('KVM_OUTCOME'), 'emulator_job': os.environ.get('EMULATOR_OUTCOME'),
+            'device': {'api_level': (root/'device/api-level.txt').read_text().strip() if (root/'device/api-level.txt').exists() else None,
+                       'abi': (root/'device/abi.txt').read_text().strip() if (root/'device/abi.txt').exists() else None,
+                       'model': (root/'device/model.txt').read_text().strip() if (root/'device/model.txt').exists() else None,
+                       'build_fingerprint': (root/'device/build-fingerprint.txt').read_text().strip() if (root/'device/build-fingerprint.txt').exists() else None},
+            'instrumentation': {'xml_files': len(xmls), 'tests': tests, 'passed': sum(v == 'PASS' for v in results.values()), 'failed': failures, 'errors': errors, 'skipped': skipped, 'expected_methods': len(expected), 'missing_methods': missing, 'method_results': results},
+            'picker_camera_ui_evidence': {'archive_present': archive.is_file(), 'screenshots': screenshots, 'window_hierarchy_xml': hierarchies},
+            'apk_sha256': apk_hashes, 'installed_apks': installed_apks,
+            'installed_split_count': sum(name != 'installed-base.apk' for name in installed_apks),
+            'gradle_installed_binary_match': sha_match,
+            'host_reports_present': (root/'host/host-test-report.md').is_file(),
+          }
+          gradle_log = root/'gradle-api36.log'
+          gradle_text = gradle_log.read_text(errors='replace') if gradle_log.is_file() else ''
+          gradle_exit = (root/'gradle-exit-code.txt').read_text().strip() if (root/'gradle-exit-code.txt').exists() else None
+          if report['kvm_check'] != 'success' or report['device']['api_level'] != '36' or report['device']['abi'] != 'x86_64' or (report['emulator_job'] != 'success' and gradle_exit is None and not gradle_log.is_file()):
+              failure_class = 'INFRA_BLOCKED'
+          elif gradle_exit not in (None, '0') and (failures or errors or 'There were failing tests' in gradle_text):
+              failure_class = 'TEST_FAIL'
+          elif gradle_exit not in (None, '0') or 'BUILD FAILED' in gradle_text:
+              failure_class = 'BUILD_FAIL'
+          elif report['emulator_job'] != 'success':
+              failure_class = 'INFRA_BLOCKED'
+          elif not sha_match:
+              failure_class = 'DELIVERY_BLOCKED'
+          elif screenshots == 0 or hierarchies == 0 or not report['host_reports_present']:
+              failure_class = 'DELIVERY_BLOCKED'
+          elif failures or errors or skipped or missing:
+              failure_class = 'TEST_FAIL'
+          else:
+              failure_class = None
+          api_ok = report['kvm_check'] == 'success' and report['emulator_job'] == 'success' and report['device']['api_level'] == '36' and report['device']['abi'] == 'x86_64' and tests == 19 and failures == errors == skipped == 0 and not missing and all(v == 'PASS' for v in results.values()) and screenshots > 0 and hierarchies > 0 and sha_match and report['host_reports_present']
+          report['acceptance'] = 'PASS' if api_ok else 'FAIL'
+          report['failure_classification'] = failure_class
+          (root/'api36-test-report.json').write_text(json.dumps(report, indent=2) + '\n')
+          lines = ['# F1 V1.2 API36 Runtime Acceptance', '', f"- Source SHA: `{report['source_sha']}`", f"- Exact-HEAD run: {report['run_url']}", f"- Acceptance: **{report['acceptance']}**", f"- Device: API {report['device']['api_level']}, {report['device']['abi']}, {report['device']['model']}", f"- Instrumentation: {tests}/19 actual test cases; {failures} failures, {errors} errors, {skipped} skipped", '', '| Instrumentation method | Result |', '|---|---|']
+          lines += [f'| `{name}` | {results.get(name, "NOT RUN")} |' for name in sorted(expected)]
+          lines += ['', f'- Screenshots: {screenshots}; window hierarchy dumps: {hierarchies}', f'- APK hashes: `{json.dumps(apk_hashes, sort_keys=True)}`', f'- All installed APK files: `{json.dumps(installed_apks, sort_keys=True)}`', f'- Installed split APK count (excluding base): {report["installed_split_count"]}', f'- Gradle output APK equals emulator-installed base APK: {sha_match}', f'- KVM check: {report["kvm_check"]}; emulator step: {report["emulator_job"]}', f'- Failure classification: {failure_class or "none"}', '- See `device/`, `instrumentation/`, and `apk/` for raw evidence.']
+          (root/'api36-test-report.md').write_text('\n'.join(lines) + '\n')
+          if os.environ.get('GITHUB_OUTPUT'):
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f"acceptance={'true' if api_ok else 'false'}\n")
+          sys.exit(0 if api_ok else 1)
+          PY
+      - name: Upload API36 tested output and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f1-api36-tested-output
+          path: delivery/api36/
+          if-no-files-found: warn
+          retention-days: 30
 
   apk:
-    name: Optional APK delivery
+    name: Deliver the API36-tested APK without rebuilding
     if: github.event_name == 'workflow_dispatch' && inputs.run_api36 && inputs.build_apk && needs.api36.result == 'success'
     needs: [host, api36]
     runs-on: ubuntu-24.04
@@ -185,25 +359,132 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify exact source
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - uses: actions/setup-java@v4
+      - uses: actions/download-artifact@v4
         with:
-          distribution: temurin
-          java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Build and verify APK
+          name: f1-api36-tested-output
+          path: delivery/api36
+      - uses: actions/download-artifact@v4
+        with:
+          name: F1-host-test-reports
+          path: delivery/host
+      - name: Install Android signing verifier
+        uses: android-actions/setup-android@v3
+      - name: Verify and package the exact tested binary
         run: |
           set -euo pipefail
-          ./gradlew :app:assembleDebug --configuration-cache --configuration-cache-problems=fail -PgitSha="$GITHUB_SHA"
-          mkdir -p delivery
-          cp app/build/outputs/apk/debug/app-debug.apk delivery/Yujian-F1-V1.2-debug.apk
-          sha256sum delivery/Yujian-F1-V1.2-debug.apk > delivery/SHA256SUMS
-          wc -c delivery/Yujian-F1-V1.2-debug.apk > delivery/apk-size.txt
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs delivery/Yujian-F1-V1.2-debug.apk > delivery/apksigner-verify.txt 2>&1
-          cat delivery/apk-size.txt
-          cat delivery/SHA256SUMS
-      - uses: actions/upload-artifact@v4
+          sdkmanager --install 'build-tools;36.0.0'
+          mkdir -p delivery/final
+          cp delivery/api36/apk/gradle-output.apk delivery/final/Yujian-F1-V1.2-debug.apk
+          sha256sum delivery/api36/apk/gradle-output.apk delivery/api36/apk/installed-base.apk delivery/final/Yujian-F1-V1.2-debug.apk > delivery/final/all-binary-sha256.txt
+          test "$(cut -d' ' -f1 delivery/api36/apk/gradle-output.sha256)" = "$(sha256sum delivery/api36/apk/installed-base.apk | cut -d' ' -f1)"
+          test "$(sha256sum delivery/final/Yujian-F1-V1.2-debug.apk | cut -d' ' -f1)" = "$(sha256sum delivery/api36/apk/gradle-output.apk | cut -d' ' -f1)"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs delivery/final/Yujian-F1-V1.2-debug.apk > delivery/final/apksigner-verify.txt 2>&1
+          wc -c delivery/final/Yujian-F1-V1.2-debug.apk > delivery/final/apk-size.txt
+          cp delivery/api36/api36-test-report.md delivery/final/
+          cp delivery/api36/api36-test-report.json delivery/final/
+          cp delivery/host/host-test-report.md delivery/final/
+          cp delivery/api36/device/api36-environment.txt delivery/final/api36-environment.txt
+          cp delivery/api36/api36-test-report.md delivery/final/test-report.md
+          cp "$(find delivery/api36/apk -maxdepth 1 -name gradle-output.apk -type f -print -quit)" delivery/final/tested-api36.apk
+          cat > delivery/final/build-sha.txt <<EOF
+          $GITHUB_SHA
+          EOF
+          cat > delivery/final/tested-binary-comparison.txt <<EOF
+          Gradle output SHA256: $(sha256sum delivery/api36/apk/gradle-output.apk | cut -d' ' -f1)
+          Emulator installed base APK SHA256: $(sha256sum delivery/api36/apk/installed-base.apk | cut -d' ' -f1)
+          Tested artifact SHA256: $(sha256sum delivery/final/tested-api36.apk | cut -d' ' -f1)
+          Final delivery APK SHA256: $(sha256sum delivery/final/Yujian-F1-V1.2-debug.apk | cut -d' ' -f1)
+          All binaries identical: YES
+          EOF
+          cp delivery/api36/gradle-api36.log delivery/final/ 2>/dev/null || true
+          cp delivery/api36/device/logcat.txt delivery/final/ 2>/dev/null || true
+          mkdir -p delivery/final/junit delivery/final/instrumentation delivery/final/screenshots delivery/final/logs
+          cp -R delivery/api36/host/junit/unit delivery/final/junit/host 2>/dev/null || true
+          find delivery/api36/instrumentation -type f -name 'TEST-*.xml' -exec cp --parents {} delivery/final/junit/api36 \; 2>/dev/null || true
+          cp -R delivery/api36/instrumentation/androidTest-results delivery/final/instrumentation/ 2>/dev/null || true
+          cp -R delivery/api36/instrumentation/androidTests delivery/final/instrumentation/ 2>/dev/null || true
+          mkdir -p delivery/final/lint
+          cp delivery/api36/host/lint/lint-results-debug.html delivery/final/lint/ 2>/dev/null || true
+          cp delivery/api36/host/lint/lint-results-debug.txt delivery/final/lint/ 2>/dev/null || true
+          cp delivery/api36/gradle-api36.log delivery/final/logs/ 2>/dev/null || true
+          cp delivery/api36/device/logcat.txt delivery/final/logs/ 2>/dev/null || true
+          cp delivery/api36/device/getprop.txt delivery/final/logs/ 2>/dev/null || true
+          cp delivery/api36/device/adb-devices.txt delivery/final/logs/ 2>/dev/null || true
+          python3 - <<'PY'
+          from pathlib import Path
+          import tarfile
+          archive = Path('delivery/api36/instrumentation/instrumentation-ui.tar')
+          if archive.is_file():
+              with tarfile.open(archive) as tf:
+                  for member in tf.getmembers():
+                      p = Path(member.name)
+                      if p.is_absolute() or '..' in p.parts or not member.isfile():
+                          continue
+                      source = tf.extractfile(member)
+                      if source is None: continue
+                      dest_dir = Path('delivery/final/screenshots') if p.suffix.lower() == '.png' else Path('delivery/final/instrumentation/ui-dumps') if p.suffix.lower() == '.xml' else Path('delivery/final/instrumentation/ui-text')
+                      dest_dir.mkdir(parents=True, exist_ok=True)
+                      (dest_dir / p.name).write_bytes(source.read())
+          PY
+          (cd delivery/final && sha256sum Yujian-F1-V1.2-debug.apk > SHA256SUMS)
+          (cd delivery/final && wc -c Yujian-F1-V1.2-debug.apk > apk-size.txt)
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          api = json.loads(Path('delivery/api36/api36-test-report.json').read_text())
+          host = json.loads(Path('delivery/api36/host/host-test-counts.json').read_text())
+          Path('delivery/final/test-summary.json').write_text(json.dumps({'source_sha': api['source_sha'], 'host': host, 'api36': api}, indent=2) + '\n')
+          PY
+          cat > delivery/final/delivery-report.md <<EOF
+          # F1 V1.2 Tested-Binary APK Delivery
+
+          - Commit SHA: $GITHUB_SHA
+          - Workflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          - APK: Yujian-F1-V1.2-debug.apk
+          - Size bytes: $(wc -c < delivery/final/Yujian-F1-V1.2-debug.apk)
+          - SHA256: $(sha256sum delivery/final/Yujian-F1-V1.2-debug.apk | cut -d' ' -f1)
+          - Binary parity: Gradle output = emulator installed base APK = delivered APK
+          - Signature: apksigner verification passed
+          - Artifact download: Actions run Artifacts tab; retention: 90 days
+          EOF
+          cat delivery/final/apk-size.txt
+          cat delivery/final/SHA256SUMS
+          cat delivery/final/tested-binary-comparison.txt
+          cat delivery/final/apksigner-verify.txt
+      - name: Upload final tested APK and evidence
+        uses: actions/upload-artifact@v4
         with:
           name: Yujian-F1-V1.2-debug
-          path: delivery/
+          path: delivery/final/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
+
+  update_issue:
+    name: Record successful automated acceptance on Issue 4
+    if: github.event_name == 'workflow_dispatch' && inputs.run_api36 && inputs.build_apk && needs.apk.result == 'success'
+    needs: [api36, apk]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Set Issue 4 to human review and attach evidence links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          state=$(gh issue view 4 --repo "$GH_REPO" --json state --jq .state)
+          if [ "$state" = CLOSED ]; then gh issue reopen 4 --repo "$GH_REPO"; fi
+          gh label create F1_V1_2_READY_FOR_HUMAN_QA --repo "$GH_REPO" --color 0E8A16 --description 'API36 automated acceptance passed; waiting for Huawei device validation' --force
+          gh issue edit 4 --repo "$GH_REPO" --add-label F1_V1_2_READY_FOR_HUMAN_QA
+          cat > "$RUNNER_TEMP/issue-comment.md" <<EOF
+          F1 V1.2 automated acceptance passed on exact Main commit \`$SOURCE_SHA\`.
+
+          - API36 runtime, all 19 Instrumentation cases, and tested-binary parity passed.
+          - Final APK and evidence artifact: $RUN_URL (Artifacts tab: \`Yujian-F1-V1.2-debug\`).
+          - Status remains \`IN_REVIEW\`; waiting for manual HUAWEI CMS-AL20 / Android 16 validation.
+          EOF
+          gh issue comment 4 --repo "$GH_REPO" --body-file "$RUNNER_TEMP/issue-comment.md"

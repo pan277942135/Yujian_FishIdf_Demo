@@ -1,6 +1,6 @@
 # F1 工程与图片输入合同
 
-版本：V1.2。关联 Issue #4。此合同定义 F1 的输入边界；本轮只运行 Host 回归。API36 设备运行与 APK 生成由独立手动 CI 输入控制，人工真机验收仍须单独记录。
+版本：V1.2。关联 Issue #4。此合同定义 F1 的输入边界。Main push 默认运行 Host 回归；API36 真实设备运行与 Tested-Binary APK 交付由手动 CI 输入控制，人工真机验收仍须单独记录。
 
 ## 1. 范围
 
@@ -60,7 +60,8 @@
 ## 7. Exact-HEAD 自动验收与执行边界
 
 - Main push 的默认 Job 只在 `ubuntu-24.04` / JDK 21 检查 Exact-HEAD 与 Configuration Cache，并运行 `:app:testDebugUnitTest`、`:app:lintDebug`、`:app:compileDebugKotlin`、`:app:compileDebugAndroidTestKotlin`。CI 保存 JUnit 与基础 Lint 报告，不生成或上传 APK。
-- 手动 `workflow_dispatch` 输入 `run_api36` 与 `build_apk` 均默认为 `false`。API36 运行仅在手动开启 `run_api36` 后执行；APK 生成/Artifact 仅在同时开启两项且 API36 成功后执行。
-- 后续 API36 手动 Job 仍使用 `ubuntu-24.04`、JDK 21、API36 `google_apis` x86_64、KVM、4 CPU、4096 MB RAM、512 MB heap 和 emulated back camera。只有该运行实际执行且通过，才可记录运行时验收 PASS。
+- 手动 `workflow_dispatch` 输入 `run_api36` 与 `build_apk` 均默认为 `false`。开启后，API36 Job 在同一 Gradle 输出 APK 上执行完整 Instrumentation，导出设备已安装 APK 并比较 SHA256；通过后上传 `f1-api36-tested-output`。APK Job 只消费此 Artifact，不重新构建，并比较 Gradle 输出、已安装、传递和最终 APK 的 SHA256，验证签名后上传 `Yujian-F1-V1.2-debug`。
+- API36 手动 Job 使用 `ubuntu-24.04`、JDK 21、API36 `google_apis` x86_64、KVM、4 CPU、4096 MB RAM、512 MB heap 和 emulated back camera；启动后实际检查 boot 状态、API、ADB 状态、设备型号和 Android 版本。报告逐项统计真实 Instrumentation XML，并归档系统 UI 截图、Window Hierarchy、设备信息、Gradle 日志和 logcat。
+- 只有 Host、API36、测试报告完整性、被测/安装/交付 APK 二进制比对和签名验证全部通过，才能记录自动化验收 PASS。成功运行将 Issue #4 标记 `F1_V1_2_READY_FOR_HUMAN_QA`，并保持 OPEN / `IN_REVIEW`。
 - Instrumentation 源码编译成功只证明测试可编译，不代表 Photo Picker、系统权限、CameraX 或其他 UI 行为已运行通过。本轮 Issue 状态与逐项实际结果以 Host CI 和测试报告为准。
-- API36 自动通过不等于人工真机通过。Issue #4 在 HUAWEI CMS-AL20 / Android 16 实测之前保持人工验收待办；不得据模拟器结果关闭 Issue。
+- API36 自动通过不等于人工真机通过。Issue #4 在 HUAWEI CMS-AL20 / Android 16 实测之前保持 OPEN / `IN_REVIEW`；不得据模拟器结果关闭 Issue。

@@ -104,4 +104,4 @@ Codex 执行基础测试、模拟器测试、生成 APK 并提交证据；ChatGP
 
 Instrumentation 源码应覆盖真实 MediaStore JPEG/PNG 经系统 Photo Picker 返回、结果预览/尺寸/SHA/Generation ID、选图替换、空状态和已有照片取消；真实系统相机权限拒绝、相册可用、再次授权及 CameraX 预览取消。后续 API36 手动运行还需执行 EXIF 1–8 像素方向、PhotoLoader 身份与 SHA、图片损坏/大小限制、竞争加载、Activity 重建、后台恢复和 PhotoGeometry 坐标回归。测试方法不得用 `currentPackageName` 或固定 Picker 包名判定 Picker 成功。源码编译不能替代这些系统 UI 测试的运行证据。
 
-API36 Instrumentation 与 APK 只保留在手动 `workflow_dispatch`，输入 `run_api36=false`、`build_apk=false` 为默认值；APK Job 还要求两个输入都开启并且 API36 Job 成功。本轮这些运行时任务状态必须记为 `NOT RUN`，不生成或上传 APK。人工 HUAWEI CMS-AL20 / Android 16 验收仍未完成前，Issue #4 保持打开。
+API36 Instrumentation 与 APK 只保留在手动 `workflow_dispatch`，输入 `run_api36=false`、`build_apk=false` 为默认值。API36 Job 必须在 Emulator 启动后验证 boot、API、ADB 状态和系统信息；构建并执行同一 Debug APK，导出已安装 APK、JUnit XML、截图、Window Hierarchy、日志和设备信息。APK Job 不允许重新构建，只从 API36 Artifact 取出被测 APK，核对 Gradle 输出、已安装 APK、Artifact 传递 APK和最终 APK 的 SHA256，并验证签名。报告必须从真实 XML 计算用例总数、PASS、FAIL、ERROR、SKIPPED，并展示全部 19 个方法的真实结果。未触发对应 Job 时必须记为 `NOT RUN`。Issue #4 只有自动化检查全部通过后才加 `F1_V1_2_READY_FOR_HUMAN_QA`，保持 OPEN / `IN_REVIEW`，等待 HUAWEI CMS-AL20 / Android 16 人工验收。
