@@ -7,7 +7,7 @@
 - 项目名称：Yujian Fish ID Demo
 - 仓库：`pan277942135/Yujian_FishIdf_Demo`
 - 项目类型：轻量级 AI 鱼类识别 Demo
-- 当前状态：双源代码与资源审计已完成；等待人工架构决策，未开始代码整合
+- 当前状态：双源审计完成；融合架构方向已批准；实施任务已建立，未开始代码整合
 - 客户端：Android 原生
 - AI：端侧真实推理
 - 项目治理：人工负责产品与架构决策，AI 负责工程实施与自动验证
@@ -20,12 +20,12 @@
 
 已冻结：Android 原生客户端、端侧 AI 推理、拍照 / 选择图片输入、鱼体边框绘画与 AI Orb 能量回收 / 解体 / 鱼种揭晓、独立项目仓库、人工负责产品和架构决策、AI 负责工程实施与自动验证。
 
-以下内容仍不得由 AI 或开发者自行假设，须经人工决策：
+融合架构方向已获批准，见 [TECHNICAL.md](TECHNICAL.md) 与 [Issue #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)。以下具体事项仍不得自行假设：
 - 最低系统版本及目标设备
-- 识别模型、模型来源和授权
-- 支持的鱼种类别及分类粒度
+- 已批准 YOLOX + 15 类 TFLite + SlimSAM Q8；模型二进制一致性、来源和授权仍须核验
+- 已批准沿用源 15 类分类器；用户可见候选项及扩展字段待确认
 - 鱼种名称为必需揭晓内容；置信度、候选项和扩展结果字段待人工确认
-- 具体检测、分割、轮廓算法及模型组合
+- 已批准检测/分割/轮廓复用方向；详细接口、验收与参数变更需按技术合同确认
 - 最终演示设备和发布形式
 
 上述事项通过 GitHub Issue 讨论并决策，确认后回写本文件。
@@ -87,7 +87,7 @@
 | M0 GitHub 项目框架初始化 | DONE | [初始化文档提交](https://github.com/pan277942135/Yujian_FishIdf_Demo/commits/main/) |
 | M1 产品范围与用户流程冻结 | IN_PROGRESS | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
 | M1-A 双源代码与资源审计 | DONE | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[审计索引](audit/README.md) |
-| M2 技术方案与模型基线冻结 | TODO | 依赖 M1 |
+| M2 技术方案与模型基线冻结 | IN_PROGRESS | [架构批准 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)；剩余具体合同待冻结 |
 | M3 核心 Demo 实现 | TODO | 依赖 M1、M2 |
 | M4 基础测试与交付 | TODO | 依赖 M3 |
 
@@ -106,3 +106,7 @@
 | 2026-11-29 | 双源代码、功能、模型资源、冲突和融合候选审计完成；暂不开始代码整合 | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[FUSION_PROPOSAL.md](audit/FUSION_PROPOSAL.md) | 架构候选仍待人工批准；目标设备、模型范围、渲染路径和时间合同未冻结 |
 
 后续决策必须附对应 GitHub Issue 和 main Commit 链接。
+
+## 8. 实施任务
+
+当前架构方向已批准，实施前置条件仍须满足。任务顺序：[#4 F1 工程壳](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4) → [#5 F2 Orb](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/5) / [#6 F3 模型](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/6) → [#7 F4 轮廓](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/7) → [#8 F5 揭晓](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/8) → [#9 F6 验收](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/9)。所有 main 写入串行；具体状态以 Issue 为准。
