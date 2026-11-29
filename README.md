@@ -1,18 +1,18 @@
 # Yujian Fish ID Demo
 
-> 轻量级 AI 鱼类识别 Demo。GitHub Only · Main Only。所有后续任务必须遵守 [项目总规范 V1.1](docs/PROJECT_RULES.md)。
+> 轻量级 AI 鱼类识别 Demo。GitHub Only · Main Only。所有后续任务必须遵守 [项目总规范 V1.2](docs/PROJECT_RULES.md)。
 
 ## 项目状态
 
-- 当前阶段：双源审计已完成；融合架构方向已批准；实施任务已建立，生产代码未开始
+- 当前阶段：双源审计已完成；融合架构方向已批准；F1 工程实施进入审视阶段
 - 已冻结：Android 原生、端侧 AI、独立仓库
-- 职责：人工负责产品与架构决策；AI 负责工程实施与自动验证
+- 职责：人工负责总方向、产品/架构决策和真机验收；ChatGPT 负责总体规划、方案设计、Codex 开发指令与结果审视；Codex 负责工程实施、基础/自动化测试、模拟器测试及 APK 交付
 - 项目执行规范：[docs/PROJECT_RULES.md](docs/PROJECT_RULES.md)（最高优先级）
 - 开发方式：只使用 `main`，禁止创建分支，不使用 PR
 - 当前基线：以 `main` 最新 Commit 为准
 - 已完成审计：[Issue #2｜双源代码与资源完整审计](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)
 - 现行架构：[技术合同 V1](docs/TECHNICAL.md)；[批准记录 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)
-- 首个实施任务：[F1 工程壳与图片输入 #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)（待前置合同冻结）
+- 首个实施任务：[F1 工程壳与图片输入 #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)（状态以 Issue 为准）
 - 审计文档索引：[docs/audit/README.md](docs/audit/README.md)
 - 产品功能范围：以 `docs/PROJECT.md` 为准
 - 技术实现方案：以 `docs/TECHNICAL.md` 为准
