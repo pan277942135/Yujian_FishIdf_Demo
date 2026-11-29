@@ -38,7 +38,7 @@
 
 ## 2.1 唯一高保真视觉基准与复用决策
 
-- 用户上传的 `AI_26KF_HighRes_Overview (1).png` 是唯一高保真视觉基准；原始 PNG 目标归档路径为 `design/references/AI_26KF_HighRes_Overview.png`，资产归档由 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) 跟踪。
+- 用户上传的 `26KF_HighRes_Overview.png` 是唯一高保真视觉基准；原始 PNG 目标归档路径为 `design/references/26KF_HighRes_Overview.png`，资产归档由 [Issue #12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12) 跟踪。
 - AI Orb 复用 AI-Orb-Demo 锁定版本中 `AIOrbScene V3 / TASK_PERIMETER_DEMO` 已实现效果。
 - 鱼体绘制复用 Fish-Mask-Gold-Contour-Lab-Demo 锁定版本中的真实 Mask、闭合 Contour 和 `FishContourGlowCanvas`。
 - 首页、拍照/选图、业务流程、识别状态、结果页和统一集成在本项目独立仓库持续开发；不得复制整个源工程。
