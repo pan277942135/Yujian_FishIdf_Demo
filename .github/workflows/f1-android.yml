@@ -172,6 +172,7 @@ jobs:
           disable-linux-hw-accel: false
           pre-emulator-launch-script: bash scripts/ci/hosted-android-env.sh pre-emulator --output-dir delivery/environment
           script: |
+            bash <<'F1_SCRIPT'
             set -uo pipefail
             mkdir -p delivery/api36/device delivery/api36/apk delivery/api36/instrumentation
             adb wait-for-device || { echo 'adb wait-for-device failed'; exit 1; }
@@ -266,6 +267,7 @@ jobs:
             if [ -d app/build/reports/androidTests ]; then cp -R app/build/reports/androidTests delivery/api36/instrumentation/; fi
             printf '%s\n' "$gradle_status" > delivery/api36/gradle-exit-code.txt
             exit "$gradle_status"
+            F1_SCRIPT
       - name: Download host reports
         if: always()
         uses: actions/download-artifact@v4
