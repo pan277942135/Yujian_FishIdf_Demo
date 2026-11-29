@@ -177,3 +177,46 @@ Layer Map 的 observed_visual_order 和 observed overlap 只描述静态图像�
 ## 11. 下一步
 
 本轮只交付 PASS_CANDIDATE。Issue #14 保持 open / IN_REVIEW，等待独立检查帧裁剪、视口、组件框和坐标映射后再关闭。没有执行 P0-02、生产代码开发、迁移、APK 构建。
+
+## P0-01 R1｜SVG Component Coverage Closure
+
+### Scope and source lock
+
+R1 closes the JSON-to-SVG component occurrence coverage gap. It does not repeat visual extraction, recrop frames, edit the source atlas or revise any of the four V1.1 JSON maps. The frozen source atlas SHA-256 remains `55fae4da07a9d7880b535d470c71bc7f123e7a608810fe5dfe989055a3060e53`.
+
+### SVG occurrence mapping
+
+Each occurrence is represented by one stable `occ-{KF_ID}-{COMPONENT_ID}` group. The group carries the JSON-derived KF/component identity, component type, evidence level, confidence, state, source atlas bbox and parent component ID where applicable. Its one bounds rectangle uses the occurrence's `bbox_atlas` without coordinate conversion.
+
+The 146 existing marker geometries and 26 existing `VP_KFxx` rectangle IDs/bounds are retained. R1 adds the 102 previously absent UI component bounds and nests each viewport rectangle under the matching `CMP_PAGE_VIEWPORT` occurrence. The three added UI layers are Page Shell UI, Camera UI and Recognition UI; the existing semantic layers remain. SVG group order is explicitly marked as audit organization only and is not runtime Z-order evidence.
+
+`CMP_FISH_MASK` has zero occurrences and remains unrendered as a component. The bottom-right timing panel remains a non-frame annotation; the keyframe index still contains exactly KF01–KF26. No dp, density, safe-area or breakpoint values were inferred.
+
+### Automated verification
+
+The standard-library verifier is `qa/verify_26kf_svg_coverage.py`. It writes the machine-generated gate results to `qa/26KF_SVG_COVERAGE_AUDIT_R1.json`, checks the complete manifest, and performs an Inkscape headless PNG export plus rendered-element query. The audit JSON is the source of the measured counts, tool version and commit evidence for this R1 run.
+
+### Status
+
+`PASS_CANDIDATE` is the highest status permitted by this work item. Independent visual review remains outstanding; technical mapping does not establish production runtime layout or Z-order.
+
+### R1 measured results (before GitHub delivery)
+
+| Check | Measured result |
+|---|---:|
+| JSON occurrences / SVG groups | 274 / 274 |
+| Original marker pairs and source bboxes retained | 146 / 146 |
+| Newly mapped UI component bounds | 102 |
+| Viewport groups tied to the original `VP_KF01`–`VP_KF26` rects | 26 / 26 |
+| Unique SVG IDs / duplicate IDs | 586 / 0 |
+| JSON/SVG missing or extra pairs | 0 / 0 |
+| Coordinate mismatches | 0 |
+| Parent relations and layer assignments | all valid |
+| CMP_FISH_MASK occurrences | 0 |
+| Frame/source-label and frame-bbox checks | 26 / 26 |
+| Inkscape headless render and rendered component rectangles | 2048×1327; 274 / 274 |
+| SHA256 manifest | 63 entries expected |
+
+The two unchanged large baseline PNGs (`keyframes/KF_CONTACT_SHEET.png` and `qa/26KF_REGION_OVERLAY.png`) exceed this execution connector's inline binary transfer limit. Their Git blob SHAs were re-read from the exact baseline branch tree and match the frozen V1.1 blobs; their original SHA-256 manifest rows are retained. The other 61 manifest entries are hashed from their local bytes. A full repository checkout can run the verifier without the two remote-baseline flags and rehashes every file directly.
+
+The task contract recorded Main at `e2461c8a3b3e0ee4ab0f9d2fa324c130b18544fe`; before R1 began, GitHub reported Main at `d17c53dfcee7b09b6e2224fdb598d0faaa23c60f`. R1 does not modify Main. The pre-existing SHA discrepancy is recorded as context, not as an R1 change.

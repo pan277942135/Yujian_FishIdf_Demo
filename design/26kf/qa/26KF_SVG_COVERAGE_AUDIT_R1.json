@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "task_id": "YUJIAN_26KF_VISUAL_STRUCTURE_EXTRACTION_P0_01_R1_SVG_COMPONENT_COVERAGE_CLOSURE",
+  "overall_status": "BLOCKED",
+  "commit_sha": null,
+  "target_branch": "feature/26kf-assets-and-dual-source-migration",
+  "baseline_commit_sha": "ef771da183aa28968985ca18d010cc904ad41dd9",
+  "baseline_svg_git_blob_sha": "363be423e8c8de8e5ef5c437e63f0c1a4519a40b",
+  "source_sha256": "55fae4da07a9d7880b535d470c71bc7f123e7a608810fe5dfe989055a3060e53",
+  "svg_sha256": "c3deeedcb034a75754ec5b6cad2c77d3fc890f19df87758750e44875fdccbb39",
+  "component_map_sha256": "eb7fe2dbb86c44b067ae7438c0622ed522486c3a55774f8e06c9eb8304861c48",
+  "counts": {
+    "json_occurrences": 274,
+    "svg_occurrence_groups": 274,
+    "initial_existing_markers_preserved": 146,
+    "new_ui_occurrences": 102,
+    "viewport_component_associations": 26,
+    "unique_svg_ids": 586,
+    "duplicate_svg_ids": 0,
+    "missing_pairs": 0,
+    "extra_pairs": 0,
+    "coordinate_mismatches": 0
+  },
+  "inkscape": {
+    "available": true,
+    "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+    "rendered": true,
+    "dimensions": [
+      2048,
+      1327
+    ],
+    "rendered_component_rectangles": 274,
+    "missing_rendered_component_rectangles": []
+  },
+  "manifest": {
+    "entries": 63,
+    "expected_entries": 63,
+    "all_entries_verified": true,
+    "remote_unchanged_files": {
+      "keyframes/KF_CONTACT_SHEET.png": {
+        "baseline_git_blob_sha": "51a54dfcfbe6525e4befb335e616b105aab55a9c",
+        "baseline_sha256_manifest_entry": "9d2cbf24a18196c58ca96fd0f2e13d2f46eff0766f163819299bd01d9368f0ff"
+      },
+      "qa/26KF_REGION_OVERLAY.png": {
+        "baseline_git_blob_sha": "c9aef861b3342b0407c74beffdb16ab4ec423a76",
+        "baseline_sha256_manifest_entry": "f945cfc40c5ba13304a5687e49ece4d9aaed243d68a8d407b3bb1fa741aefa23"
+      }
+    }
+  },
+  "gates": {
+    "G01_SOURCE_LOCK": {
+      "status": "PASS",
+      "detail": {
+        "expected_sha256": "55fae4da07a9d7880b535d470c71bc7f123e7a608810fe5dfe989055a3060e53",
+        "actual_sha256": "55fae4da07a9d7880b535d470c71bc7f123e7a608810fe5dfe989055a3060e53",
+        "path": "design/references/26KF_HighRes_Overview.png"
+      }
+    },
+    "G11_SVG_XML": {
+      "status": "PASS",
+      "detail": {
+        "status": "well-formed XML"
+      }
+    },
+    "G05_STABLE_SVG_IDS": {
+      "status": "PASS",
+      "detail": {
+        "unique_id_count": 586,
+        "duplicate_id_count": 0,
+        "duplicate_ids": [],
+        "baseline_ids_missing": [],
+        "original_stable_ids_preserved": 61
+      }
+    },
+    "G04_COMPONENT_COVERAGE": {
+      "status": "PASS",
+      "detail": {
+        "json_occurrences": 274,
+        "svg_occurrence_groups": 274,
+        "expected": 274,
+        "original_146_pairs_preserved": 146,
+        "original_marker_drift": [],
+        "missing_original_pairs": []
+      }
+    },
+    "G06_JSON_SVG_PAIR": {
+      "status": "PASS",
+      "detail": {
+        "unique_pairs": 274,
+        "missing_count": 0,
+        "extra_count": 0,
+        "repeated_count": 0,
+        "missing_pairs": [],
+        "extra_pairs": []
+      }
+    },
+    "G07_COORDINATE_PARITY": {
+      "status": "PASS",
+      "detail": {
+        "matched_bbox_count": 274,
+        "mismatch_count": 0,
+        "examples": []
+      }
+    },
+    "G08_PARENT_RELATION": {
+      "status": "PASS",
+      "detail": {
+        "validated_parent_relations": 248,
+        "errors": []
+      }
+    },
+    "G09_LAYER_ASSIGNMENT": {
+      "status": "PASS",
+      "detail": {
+        "component_groups": 274,
+        "layer_errors": [],
+        "required_layers_present": [
+          "layer-04-photo-regions",
+          "layer-05-orb-and-waterlight-regions",
+          "layer-06-fish-and-contour-regions",
+          "layer-07-glyph-and-result-regions",
+          "layer-camera-ui",
+          "layer-page-shell-ui",
+          "layer-recognition-ui",
+          "layer-viewports"
+        ],
+        "independently_toggleable_inkscape_layers": 8,
+        "svg_order_marked_non_runtime": true
+      }
+    },
+    "G10_UNOBSERVED_COMPONENT": {
+      "status": "PASS",
+      "detail": {
+        "fish_mask_json_occurrences": 0,
+        "fish_mask_svg_groups": 0
+      }
+    },
+    "G02_FRAME_INTEGRITY": {
+      "status": "PASS",
+      "detail": {
+        "keyframes": 26,
+        "frame_bbox_matches": 26,
+        "source_label_pairs": {
+          "KF01": "KF00",
+          "KF02": "KF01",
+          "KF03": "KF02",
+          "KF04": "KF03",
+          "KF05": "KF04",
+          "KF06": "KF05",
+          "KF07": "KF06",
+          "KF08": "KF07",
+          "KF09": "KF08",
+          "KF10": "KF09",
+          "KF11": "KF10",
+          "KF12": "KF11",
+          "KF13": "KF12",
+          "KF14": "KF13",
+          "KF15": "KF14",
+          "KF16": "KF15",
+          "KF17": "KF16",
+          "KF18": "KF17",
+          "KF19": "KF18",
+          "KF20": "KF19",
+          "KF21": "KF20",
+          "KF22": "KF21",
+          "KF23": "KF22",
+          "KF24": "KF23",
+          "KF25": "KF24",
+          "KF26": "KF25"
+        },
+        "annotation_is_not_kf27": true,
+        "errors": []
+      }
+    },
+    "G03_VIEWPORT_INTEGRITY": {
+      "status": "PASS",
+      "detail": {
+        "viewport_rectangles": 26,
+        "viewport_component_associations": 26,
+        "errors": []
+      }
+    },
+    "SOURCE_REFERENCE_CHECK": {
+      "status": "PASS",
+      "detail": {
+        "image_references_checked": 1,
+        "errors": []
+      }
+    },
+    "G12_INKSCAPE_RENDER": {
+      "status": "PASS",
+      "detail": {
+        "available": true,
+        "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+        "rendered": true,
+        "dimensions": [
+          2048,
+          1327
+        ],
+        "rendered_component_rectangles": 274,
+        "missing_rendered_component_rectangles": []
+      }
+    },
+    "G14_DOCUMENTATION": {
+      "status": "PASS",
+      "detail": {
+        "readme_section": true,
+        "report_section": true,
+        "v1_1_preserved": true
+      }
+    },
+    "G13_SHA256_MANIFEST": {
+      "status": "PASS",
+      "detail": {
+        "entry_count": 63,
+        "expected_entry_count": 63,
+        "unique_paths": 63,
+        "duplicate_paths": [],
+        "malformed_lines": [],
+        "hash_mismatches": [],
+        "missing_unverified": [],
+        "unexpected_files": [],
+        "remote_unchanged_verified_by_git_blob": {
+          "keyframes/KF_CONTACT_SHEET.png": {
+            "baseline_git_blob_sha": "51a54dfcfbe6525e4befb335e616b105aab55a9c",
+            "baseline_sha256_manifest_entry": "9d2cbf24a18196c58ca96fd0f2e13d2f46eff0766f163819299bd01d9368f0ff"
+          },
+          "qa/26KF_REGION_OVERLAY.png": {
+            "baseline_git_blob_sha": "c9aef861b3342b0407c74beffdb16ab4ec423a76",
+            "baseline_sha256_manifest_entry": "f945cfc40c5ba13304a5687e49ece4d9aaed243d68a8d407b3bb1fa741aefa23"
+          }
+        }
+      }
+    },
+    "FROZEN_INPUTS_GUARD": {
+      "status": "PASS",
+      "detail": {
+        "baseline_files": 58,
+        "errors": []
+      }
+    },
+    "G15_GITHUB_PUSH": {
+      "status": "FAIL",
+      "detail": {
+        "target_branch_head_after_push": null
+      }
+    },
+    "G16_MAIN_ISOLATION": {
+      "status": "PASS",
+      "detail": {
+        "main_before": "d17c53dfcee7b09b6e2224fdb598d0faaa23c60f",
+        "main_after": "d17c53dfcee7b09b6e2224fdb598d0faaa23c60f",
+        "contract_expected_main": "e2461c8a3b3e0ee4ab0f9d2fa324c130b18544fe",
+        "contract_baseline_mismatch_pre_existing": true
+      }
+    }
+  },
+  "failed_gates": [
+    "G15_GITHUB_PUSH"
+  ]
+}

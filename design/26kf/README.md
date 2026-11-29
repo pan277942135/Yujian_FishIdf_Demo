@@ -29,3 +29,14 @@ Native device resolution, density, dp, safe-area insets, breakpoints, minimum an
 - qa/SHA256SUMS_P0_01: hashes for all deliverable files except the manifest itself.
 
 These PNGs are analysis references only; they are not production assets and must not be used as Android dp.
+
+## P0-01 R1｜SVG Component Coverage Closure
+
+Status: `PASS_CANDIDATE` pending independent visual review.
+
+- The editable SVG maps all 274 `Component Map` occurrences to one stable group each, using `occ-{KF_ID}-{COMPONENT_ID}`. Each group carries the canonical KF, component type, evidence level, confidence, state, source atlas bbox and parent component ID where present.
+- All bounds use `bbox_atlas` coordinates. The original 146 marker geometries remain unchanged; 102 missing UI occurrence bounds were added. The existing `VP_KF01`–`VP_KF26` rectangles are retained and nested in their matching `CMP_PAGE_VIEWPORT` groups.
+- Page Shell UI, Camera UI and Recognition UI have separate Inkscape layers. Existing Photo, Orb/WaterLight, Fish/Contour, Glyph/Result and Viewport layers remain available for isolated review. The layer and DOM order is an audit organization aid and is not runtime Z-order evidence.
+- `CMP_FISH_MASK` remains a definition with zero occurrences; no mask geometry is fabricated. Native dp, density, safe area, breakpoints and runtime layout remain unresolved where the evidence does not supply them.
+- Run the standard-library verifier from the repository root: `python3 design/26kf/qa/verify_26kf_svg_coverage.py`. It checks JSON/SVG pairs, stable IDs, coordinates, parent and layer relations, 26 frame/viewport identities, source-image SHA-256, manifest coverage and an Inkscape headless render.
+- R1 machine-generated evidence: `qa/26KF_SVG_COVERAGE_AUDIT_R1.json`. The original V1.1 data extraction and audit remain intact in `qa/26KF_VISUAL_STRUCTURE_REPORT.md`.
