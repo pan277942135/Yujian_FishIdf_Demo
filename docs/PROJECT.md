@@ -7,7 +7,7 @@
 - 项目名称：Yujian Fish ID Demo
 - 仓库：`pan277942135/Yujian_FishIdf_Demo`
 - 项目类型：轻量级 AI 鱼类识别 Demo
-- 当前状态：Hosted Android Stage A 已在 Exact-HEAD Host CI #462951 对 `80cee39ac6966c57bea8e1621c2ab39202cb4865` 通过。API36 Run #462951 实际启动 API 36 x86_64 Emulator，KVM 与加速检查通过，19 项 Instrumentation 为 9 PASS、10 FAIL。八项在旧 `/sdcard/Download/f1-evidence` 证据目录检查处中断，另有 owned capture 删除时序与后台恢复用例失败。F1 V1.3 正在修复测试证据通道、业务/Evidence Gate 解耦和生命周期验证；无最终 APK，Issue #4 保持 OPEN。运行证据见 [Run #462951](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46295110992) 与 [V1.3 测试合同](F1_V1_3_TEST_HARNESS_CLOSURE.md)。
+- 当前状态：Main `fc31b380324422123c576ebb4071d272c7c38204` 的 Exact-HEAD Host CI #463297 已通过。API36 Run #463300 已启动 API 36 x86_64 Emulator，KVM/加速、SDK 和 AVD 预检通过；Instrumentation runner 在发现测试方法 `loadedPhotoSurvivesActivityRecreationAndBackgroundReturn()` 返回类型非 `void` 后停止，19 项业务测试均未执行，APK Delivery 未运行。Host ADB shell uid 2000 的 `/sdcard/Download/f1-evidence` 创建探测成功（退出码 0）；由于测试 runner 未初始化，Instrumentation 侧路径探测尚未执行，旧 `UiDevice.executeShellCommand()` 无输出的根因待第二次也是最后一次 API36 验收确认。已进行最小测试签名修复并更正测试启动失败分类；自动化仍为 BLOCKED、无最终 APK，Issue #4 保持 OPEN。证据见 [Run #463300](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46330018634) 与 [V1.3 测试合同](F1_V1_3_TEST_HARNESS_CLOSURE.md)。
 - 客户端：Android 原生
 - AI：端侧真实推理
 - 项目治理：人工负责总方向、产品/架构决策和真机验收；ChatGPT 负责总体规划、方案设计、Codex 开发指令与结果审视；Codex 负责工程实施、基础/自动化测试、模拟器测试及 APK 交付

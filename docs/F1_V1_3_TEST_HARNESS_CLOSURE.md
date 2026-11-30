@@ -94,6 +94,12 @@ MainActivity RESUMED → Home → MainActivity STOPPED → Recent Apps
 
 最多两次完整 API36 验证：第一次执行完整诊断与回归；只有在首次根因被明确定位时，才允许针对性最小修复后进行第二次。第二次仍失败即保存证据并停止。
 
+### Run 1 诊断记录
+
+Exact-HEAD Run [46330018634](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46330018634) 的 Host CI、KVM、API36 Emulator、SDK 和 AVD 预检均通过。Instrumentation JUnit XML 仅有 1 个 `initializationError`，19 项业务用例均未执行。AndroidJUnitRunner 给出的根因是 `loadedPhotoSurvivesActivityRecreationAndBackgroundReturn()` 的 JVM 返回类型不是 `void`；JUnit 因而拒绝实例化整个测试类。run-as 的 `unknown package` 和无证据目录是 runner 启动失败的后果。
+
+旧共享路径的 Host ADB 原始探测以 `uid=2000(shell)` 执行并成功创建目录：`mkdir_rc=0`、`test_rc=0`，stdout/stderr 与退出码随 Run Artifact 保存。Instrumentation Shell 的同类探测因测试类未初始化而未运行，所以旧 `UiDevice.executeShellCommand()` 空输出的底层原因尚未确认。Run 1 报告将 `initializationError` 错分为 `TEST_FAIL`；第二次尝试前已将 runner 初始化错误归类为 `TEST_HARNESS_FAIL`。最小代码修复是在该测试方法尾部明确返回 `Unit`，让 JUnit 看到 `void` 方法签名。
+
 ## 7. Tested-Binary 与 Issue
 
 仅当 Host CI、19/19 Instrumentation、Evidence、Lifecycle 全部通过时，APK Delivery Job 才能运行。Delivery 不得重新构建 APK。Gradle 输出、模拟器安装 APK、API36 Artifact APK、最终 APK 四方 SHA256 必须相同；`apksigner verify --verbose --print-certs` 必须通过。最终 Artifact 名称为 `Yujian-F1-V1.2-debug`，文件名为 `Yujian-F1-V1.2-debug.apk`。

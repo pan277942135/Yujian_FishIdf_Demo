@@ -239,6 +239,11 @@ jobs:
                   if failure_element is None: failure_element = case.find('error')
                   if failure_element is not None:
                       test_details[name] = (failure_element.attrib.get('message', '') + ' ' + (failure_element.text or '')).strip()
+          harness_failure_markers = ('TEST_HARNESS_FAIL', 'initializationError',
+                                     'Failed to instantiate test runner', 'InvalidTestClassError')
+          def is_harness_failure(name):
+              detail = name + ' ' + test_details.get(name, '')
+              return any(marker in detail for marker in harness_failure_markers)
           def read_json(path):
               try: return json.loads(path.read_text())
               except (OSError, json.JSONDecodeError): return {}
@@ -365,8 +370,8 @@ jobs:
             'business_tests': {
               'total': tests,
               'passed': sum(value == 'PASS' for value in results.values()),
-              'failed': sum(value in ('FAIL', 'ERROR') and 'TEST_HARNESS_FAIL' not in test_details.get(name, '') for name, value in results.items()),
-              'harness_failed': [name for name, detail in test_details.items() if 'TEST_HARNESS_FAIL' in detail],
+              'failed': sum(value in ('FAIL', 'ERROR') and not is_harness_failure(name) for name, value in results.items()),
+              'harness_failed': [name for name, value in results.items() if value in ('FAIL', 'ERROR') and is_harness_failure(name)],
               'errors': errors,
               'skipped': skipped,
               'not_run': len(missing),
@@ -418,7 +423,7 @@ jobs:
           if harness_failures or tests != len(expected) or missing or skipped:
               failure_categories.append('TEST_HARNESS_FAIL')
           business_failure_names = [name for name, status in results.items()
-                                    if status in ('FAIL', 'ERROR') and 'TEST_HARNESS_FAIL' not in test_details.get(name, '')]
+                                    if status in ('FAIL', 'ERROR') and not is_harness_failure(name)]
           if business_failure_names:
               failure_categories.append('TEST_FAIL')
           evidence_ok = (report['evidence']['write'] == 'PASS' and

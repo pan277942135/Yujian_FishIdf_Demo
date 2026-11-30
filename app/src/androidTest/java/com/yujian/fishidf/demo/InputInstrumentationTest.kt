@@ -623,6 +623,7 @@ class InputInstrumentationTest {
             bitmap.recycle()
             fixture.delete()
         }
+        Unit
     }
 
     @Test fun cameraPermissionDenialKeepsGalleryAvailableAndAllowsRetry() {
