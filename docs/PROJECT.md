@@ -7,7 +7,7 @@
 - 项目名称：Yujian Fish ID Demo
 - 仓库：`pan277942135/Yujian_FishIdf_Demo`
 - 项目类型：轻量级 AI 鱼类识别 Demo
-- 当前状态：双源审计与融合架构方向已冻结；F1 V1.2 图片输入修复和 Tested-Binary 工作流已提交。Hosted Android Stage A 在 Exact-HEAD Host CI #462925 对 `e8fa414` 通过。API36 Run #462926 在 KVM、加速检查、SDK 安装和 API36 启动均通过后实际运行了 19 项 Instrumentation（9 PASS、10 FAIL）；失败原因为 UI 证据写入路径、超像素测试图片无效及 ActivityScenario 返回测试使用不匹配的 Launcher Intent。当前任务正在修复这些测试/证据问题并重新执行 Exact-HEAD Stage A/B；未交付 APK，Issue #4 保持 OPEN。Run #18 的 KVM 根因证据见 [原始阻断报告](reports/F1_V1_2_API36_ACCEPTANCE_ATTEMPT.md) 与 [Run #18](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46279537119)。
+- 当前状态：Hosted Android Stage A 已在 Exact-HEAD Host CI #462951 对 `80cee39ac6966c57bea8e1621c2ab39202cb4865` 通过。API36 Run #462951 实际启动 API 36 x86_64 Emulator，KVM 与加速检查通过，19 项 Instrumentation 为 9 PASS、10 FAIL。八项在旧 `/sdcard/Download/f1-evidence` 证据目录检查处中断，另有 owned capture 删除时序与后台恢复用例失败。F1 V1.3 正在修复测试证据通道、业务/Evidence Gate 解耦和生命周期验证；无最终 APK，Issue #4 保持 OPEN。运行证据见 [Run #462951](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46295110992) 与 [V1.3 测试合同](F1_V1_3_TEST_HARNESS_CLOSURE.md)。
 - 客户端：Android 原生
 - AI：端侧真实推理
 - 项目治理：人工负责总方向、产品/架构决策和真机验收；ChatGPT 负责总体规划、方案设计、Codex 开发指令与结果审视；Codex 负责工程实施、基础/自动化测试、模拟器测试及 APK 交付
@@ -99,7 +99,7 @@ Hosted API36 Android 环境配置遵循 [Hosted Android Environment Contract V1.
 | M1 产品范围与用户流程冻结 | IN_PROGRESS | [Issue #1](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/1) |
 | M1-A 双源代码与资源审计 | DONE | [Issue #2](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/2)；[审计索引](audit/README.md) |
 | M2 技术方案与模型基线冻结 | IN_PROGRESS | [架构批准 #3](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/3)；视觉/效果复用决策 [#12](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/12)，资产归档与许可仍待完成 |
-| F1 V1.2 Android 图片输入闭环 | IN_PROGRESS | [Issue #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)；Stage A Exact-HEAD Host CI #462925 通过；API36 Run #462926 设备启动通过但 9/19 PASS、10/19 FAIL，当前正在修复测试证据与夹具问题；无 APK 交付，等待完整自动化及 HUAWEI 真机验收 |
+| F1 V1.3 API36 测试取证与生命周期闭环 | IN_PROGRESS | [Issue #4](https://github.com/pan277942135/Yujian_FishIdf_Demo/issues/4)；起始 Main `80cee39ac6966c57bea8e1621c2ab39202cb4865`；前次 Run #462951：Host PASS，API36 实际 9/19 PASS、10/19 FAIL；按 [V1.3 测试合同](F1_V1_3_TEST_HARNESS_CLOSURE.md) 重新执行，尚无最终 APK |
 | M3 核心 Demo 实现 | TODO | 依赖 M1、M2 |
 | M4 基础测试与交付 | TODO | 依赖 M3 |
 

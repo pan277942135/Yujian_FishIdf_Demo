@@ -1,5 +1,6 @@
 package com.yujian.fishidf.demo
 
+import android.app.Activity
 import android.content.ContentValues
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -8,6 +9,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.net.Uri
 import android.os.Environment
+import android.os.SystemClock
 import android.provider.MediaStore
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
@@ -25,6 +27,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleCallback
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
@@ -36,6 +41,7 @@ import com.yujian.fishidf.demo.input.PhotoInput
 import com.yujian.fishidf.demo.input.PhotoLoadOperation
 import com.yujian.fishidf.demo.input.PhotoLoader
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -48,6 +54,8 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.AfterClass
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,6 +73,20 @@ import java.util.zip.DeflaterOutputStream
 class InputInstrumentationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
+    companion object {
+        @BeforeClass
+        @JvmStatic
+        fun initializeEvidenceHarness() {
+            InputTestEvidence.initialize(UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()))
+        }
+
+        @AfterClass
+        @JvmStatic
+        fun finishEvidenceHarness() {
+            InputTestEvidence.finish()
+        }
+    }
+
     private val cameraPermission = "android.permission.CAMERA"
 
     @Test fun homeAndPickerCancel() {
@@ -77,6 +99,7 @@ class InputInstrumentationTest {
         rule.onNodeWithTag("loading").assertDoesNotExist()
         rule.onNodeWithTag("inputError").assertDoesNotExist()
         assertEquals(InputState(), viewModel().state.value)
+        saveEvidence("picker-cancel-returned-home")
     }
 
     @Test fun realCameraCaptureAndReset() {
@@ -189,6 +212,7 @@ class InputInstrumentationTest {
             assertEquals(fixture.sha256, viewModel().state.value.photo?.sourceSha256)
             assertEquals(original?.generationId, viewModel().state.value.photo?.generationId)
             assertEquals(fixture.sha256, viewModel().state.value.photo?.geometry?.sourceSha256)
+            saveEvidence("picker-cancel-kept-existing-photo")
         } finally {
             resolver.delete(fixture.uri, null, null)
         }
@@ -234,6 +258,7 @@ class InputInstrumentationTest {
             }
         }
         saveEvidence("exif-eight-orientation-pixel-report")
+        Unit
     }
 
     @Test fun missingExifOrientationKeepsNormalPixelOrder() = runBlocking {
@@ -289,22 +314,29 @@ class InputInstrumentationTest {
 
     @Test fun unreadableUriShowsAnErrorAndAValidPhotoRecovers() {
         val vm = viewModel()
-        vm.accept(Uri.parse("content://com.yujian.fishidf.demo.missing/photos/1"))
+        val unreadableOwned = File.createTempFile("capture-error-owned-", ".jpg", rule.activity.cacheDir)
+        unreadableOwned.writeBytes(byteArrayOf(1, 2, 3))
+        vm.accept(Uri.parse("content://com.yujian.fishidf.demo.missing/photos/1"), unreadableOwned)
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("inputError").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithTag("inputError").assertIsDisplayed()
         assertFalse(vm.state.value.loading)
         assertEquals(null, vm.state.value.photo)
+        rule.waitUntil(10_000) { !unreadableOwned.exists() }
+        assertFalse("owned file must be deleted after load error", unreadableOwned.exists())
 
         val fixture = File.createTempFile("photo-recovery-", ".jpg", rule.activity.cacheDir)
         val bitmap = quadrantBitmap()
         try {
             fixture.outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it)) }
-            vm.accept(Uri.fromFile(fixture))
+            vm.accept(Uri.fromFile(fixture), fixture)
             rule.waitUntil(15_000) { vm.state.value.photo != null }
             rule.onNodeWithTag("photoReady").assertIsDisplayed()
             assertEquals(null, vm.state.value.error)
+            rule.waitUntil(10_000) { !fixture.exists() }
+            assertFalse("owned file must be deleted after successful load", fixture.exists())
         } finally {
             bitmap.recycle()
+            unreadableOwned.delete()
             fixture.delete()
         }
     }
@@ -358,6 +390,9 @@ class InputInstrumentationTest {
         val bStarted = CompletableDeferred<Unit>()
         val uriA = Uri.parse("content://test/photo-a")
         val uriB = Uri.parse("content://test/photo-b")
+        val capturesBefore = captureFiles().map { it.name }.toSet()
+        val ownedA = File.createTempFile("capture-race-error-a-", ".jpg", rule.activity.cacheDir).apply { writeBytes(byteArrayOf(1, 2, 3)) }
+        val ownedB = File.createTempFile("capture-race-error-b-", ".jpg", rule.activity.cacheDir).apply { writeBytes(byteArrayOf(4, 5, 6)) }
         val operation = PhotoLoadOperation { _, uri ->
             if (uri == uriA) {
                 aStarted.complete(Unit)
@@ -376,19 +411,24 @@ class InputInstrumentationTest {
         val vm = InputViewModel(rule.activity.application, operation)
         store.put("input-race", vm)
         try {
-            vm.accept(uriA)
+            vm.accept(uriA, ownedA)
             withTimeout(10_000) { aStarted.await() }
-            vm.accept(uriB)
+            vm.accept(uriB, ownedB)
             withTimeout(10_000) { bStarted.await() }
             withTimeout(10_000) { vm.state.first { it.photo?.generationId == photoB.generationId } }
+            withTimeout(10_000) { while (ownedB.exists()) delay(25) }
             releaseA.complete(Unit)
             withTimeout(10_000) { aFinished.await() }
+            withTimeout(10_000) { while (ownedA.exists()) delay(25) }
             assertSame(photoB, vm.state.value.photo)
             assertFalse(vm.state.value.loading)
             assertEquals(null, vm.state.value.error)
+            assertEquals(capturesBefore, captureFiles().map { it.name }.toSet())
         } finally {
             releaseA.complete(Unit)
             store.clear()
+            ownedA.delete()
+            ownedB.delete()
         }
     }
 
@@ -400,6 +440,9 @@ class InputInstrumentationTest {
         val aFinished = CompletableDeferred<Unit>()
         val uriA = Uri.parse("content://test/late-photo-a")
         val uriB = Uri.parse("content://test/current-photo-b")
+        val capturesBefore = captureFiles().map { it.name }.toSet()
+        val ownedA = File.createTempFile("capture-race-success-a-", ".jpg", rule.activity.cacheDir).apply { writeBytes(byteArrayOf(1, 2, 3)) }
+        val ownedB = File.createTempFile("capture-race-success-b-", ".jpg", rule.activity.cacheDir).apply { writeBytes(byteArrayOf(4, 5, 6)) }
         val operation = PhotoLoadOperation { _, uri ->
             if (uri == uriA) {
                 aStarted.complete(Unit)
@@ -419,18 +462,23 @@ class InputInstrumentationTest {
         val vm = InputViewModel(rule.activity.application, operation)
         store.put("input-success-race", vm)
         try {
-            vm.accept(uriA)
+            vm.accept(uriA, ownedA)
             withTimeout(10_000) { aStarted.await() }
-            vm.accept(uriB)
+            vm.accept(uriB, ownedB)
             withTimeout(10_000) { vm.state.first { it.photo?.generationId == photoB.generationId } }
+            withTimeout(10_000) { while (ownedB.exists()) delay(25) }
             releaseA.complete(Unit)
             withTimeout(10_000) { aFinished.await() }
+            withTimeout(10_000) { while (ownedA.exists()) delay(25) }
             assertSame(photoB, vm.state.value.photo)
             assertNotEquals(photoA.generationId, vm.state.value.photo?.generationId)
             assertFalse(vm.state.value.loading)
+            assertEquals(capturesBefore, captureFiles().map { it.name }.toSet())
         } finally {
             releaseA.complete(Unit)
             store.clear()
+            ownedA.delete()
+            ownedB.delete()
         }
     }
 
@@ -449,15 +497,22 @@ class InputInstrumentationTest {
         val store = ViewModelStore()
         val vm = InputViewModel(rule.activity.application, operation)
         store.put("input-reset", vm)
+        val capturesBefore = captureFiles().map { it.name }.toSet()
         val capture = File.createTempFile("capture-owned-", ".jpg", rule.activity.cacheDir)
         try {
             capture.writeBytes(byteArrayOf(1, 2, 3))
+            assertTrue("owned input file must exist before accept", capture.exists())
             vm.accept(Uri.parse("content://test/capture"), capture)
             withTimeout(10_000) { started.await() }
             vm.reset()
             withTimeout(10_000) { cancelled.await() }
+            withTimeout(10_000) {
+                while (capture.exists()) delay(25)
+            }
             assertEquals(InputState(), vm.state.value)
             assertFalse(capture.exists())
+            assertEquals("reset must not publish a late photo or error", InputState(), vm.state.value)
+            assertEquals(capturesBefore, captureFiles().map { it.name }.toSet())
         } finally {
             store.clear()
             capture.delete()
@@ -468,35 +523,103 @@ class InputInstrumentationTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val bitmap = quadrantBitmap()
         val fixture = File.createTempFile("photo-lifecycle-", ".jpg", context.cacheDir)
+        val monitor = ActivityLifecycleMonitorRegistry.getInstance()
+        val lifecycleCallback = object : ActivityLifecycleCallback {
+            override fun onActivityLifecycleChanged(activity: Activity, stage: Stage) {
+                if (activity is MainActivity) {
+                    InputTestEvidence.recordLifecycleMarker("callback", activity, stage.toString())
+                    Log.i(
+                        "F1_LIFECYCLE",
+                        "elapsed=${SystemClock.elapsedRealtime()} instance=${System.identityHashCode(activity)} stage=$stage"
+                    )
+                }
+            }
+        }
+        monitor.addLifecycleCallback(lifecycleCallback)
         try {
             fixture.outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it)) }
             val originalVm = viewModel()
             originalVm.accept(Uri.fromFile(fixture))
             rule.waitUntil(15_000) { originalVm.state.value.photo != null }
             val original = originalVm.state.value.photo!!
+            val generationId = original.generationId
+            val sourceSha256 = original.sourceSha256
+            val geometry = original.geometry
+            val activityBeforeRecreation = rule.activity
+            InputTestEvidence.recordLifecycleMarker("before-recreation", activityBeforeRecreation, "RESUMED")
+            InputTestEvidence.recordPhotoState("before-recreation", activityBeforeRecreation, original)
 
             rule.activityRule.scenario.recreate()
             rule.waitForIdle()
             assertSame(original, viewModel().state.value.photo)
             rule.onNodeWithTag("photoReady").assertIsDisplayed()
+            assertEquals(generationId, viewModel().state.value.photo?.generationId)
+            assertEquals(sourceSha256, viewModel().state.value.photo?.sourceSha256)
+            assertEquals(geometry, viewModel().state.value.photo?.geometry)
+            InputTestEvidence.recordPhotoState("after-recreation", rule.activity, viewModel().state.value.photo)
+            saveEvidence("activity-recreated-photo-ready")
 
             val device = device()
+            val activityBeforeHome = rule.activity
+            InputTestEvidence.recordLifecycleMarker("before-home", activityBeforeHome, "RESUMED")
+            val homePressedAt = SystemClock.elapsedRealtime()
             device.pressHome()
             device.waitForIdle()
-            val returnIntent = android.content.Intent(rule.activity.intent).apply {
-                addFlags(
-                    android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
-                        android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                        android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
+            awaitActivityStage(monitor, activityBeforeHome, Stage.STOPPED, "TEST_HARNESS_FAIL: MainActivity did not enter STOPPED after Home")
+            val stoppedAt = SystemClock.elapsedRealtime()
+            Log.i(
+                "F1_LIFECYCLE",
+                "home_pressed=$homePressedAt stopped=$stoppedAt instance=${System.identityHashCode(activityBeforeHome)}"
+            )
+            saveEvidence("home-screen-background")
+
+            val recentAppsOpenedAt = SystemClock.elapsedRealtime()
+            if (!device.pressRecentApps()) throw TestHarnessFailure("TEST_HARNESS_FAIL: UiDevice could not open Recent Apps")
+            device.waitForIdle()
+            saveEvidence("system-recent-apps")
+            val appLabel = context.applicationInfo.loadLabel(context.packageManager).toString()
+            device.findObjects(By.clickable(true)).forEachIndexed { index, item ->
+                Log.i(
+                    "F1_RECENTS_CANDIDATE",
+                    "index=$index text=${item.text} description=${item.contentDescription} bounds=${item.visibleBounds}"
                 )
             }
-            InstrumentationRegistry.getInstrumentation().targetContext.startActivity(returnIntent)
-            rule.waitUntil(15_000) {
-                rule.onAllNodesWithTag("photoReady").fetchSemanticsNodes().isNotEmpty()
+            val existingTask = device.wait(Until.findObject(By.descContains(appLabel)), 10_000)
+                ?: device.wait(Until.findObject(By.textContains(appLabel)), 10_000)
+            if (existingTask == null) {
+                throw TestHarnessFailure("TEST_HARNESS_FAIL: Recent Apps did not expose the existing task '$appLabel'")
             }
+            Log.i(
+                "F1_LIFECYCLE",
+                "recent_apps_opened=$recentAppsOpenedAt task_label=$appLabel task_bounds=${existingTask.visibleBounds}"
+            )
+            existingTask.click()
+            val resumedAt = try {
+                withTimeout(20_000) {
+                    while (monitor.getActivitiesInStage(Stage.RESUMED).none { it === activityBeforeHome }) delay(50)
+                    SystemClock.elapsedRealtime()
+                }
+            } catch (timeout: Exception) {
+                throw TestHarnessFailure("TEST_HARNESS_FAIL: existing Recent Apps task did not resume MainActivity", timeout)
+            }
+            rule.waitForIdle()
+            InputTestEvidence.recordPhotoState("after-background-resume", rule.activity, viewModel().state.value.photo)
+            Log.i(
+                "F1_LIFECYCLE",
+                "resumed=$resumedAt home_to_resume_ms=${resumedAt - homePressedAt} instance=${System.identityHashCode(rule.activity)}"
+            )
+            saveEvidence("application-resumed-photo-ready")
+
+            val resumedPhoto = viewModel().state.value.photo
+            assertNotNull("PhotoInput must remain present after background return", resumedPhoto)
             assertSame(original, viewModel().state.value.photo)
-            assertEquals(original.geometry, viewModel().state.value.photo?.geometry)
+            assertEquals(generationId, resumedPhoto?.generationId)
+            assertEquals(sourceSha256, resumedPhoto?.sourceSha256)
+            assertEquals(geometry, resumedPhoto?.geometry)
+            rule.onNodeWithTag("photoReady").assertIsDisplayed()
         } finally {
+            monitor.removeLifecycleCallback(lifecycleCallback)
+            InputTestEvidence.finish()
             bitmap.recycle()
             fixture.delete()
         }
@@ -871,23 +994,31 @@ class InputInstrumentationTest {
     private fun captureFiles(): List<File> =
         rule.activity.cacheDir.listFiles()?.filter { it.name.startsWith("capture-") }.orEmpty()
 
-    private fun saveEvidence(name: String) {
-        val device = device()
-        val directory = "/sdcard/Download/f1-evidence"
-        val xmlPath = "$directory/$name.xml"
-        val pngPath = "$directory/$name.png"
-        val ready = device.executeShellCommand("mkdir -p '$directory' && test -d '$directory' && echo READY")
-        check(ready.trim() == "READY") { "could not prepare shared evidence directory: $ready" }
-        device.executeShellCommand("uiautomator dump '$xmlPath'")
-        val xmlSaved = device.executeShellCommand("test -s '$xmlPath' && echo SAVED")
-        check(xmlSaved.trim() == "SAVED") { "window hierarchy evidence was not written: $xmlPath" }
-        device.executeShellCommand("screencap -p '$pngPath'")
-        val pngSaved = device.executeShellCommand("test -s '$pngPath' && echo SAVED")
-        check(pngSaved.trim() == "SAVED") { "screenshot evidence was not written: $pngPath" }
+    private fun saveEvidence(name: String): EvidenceCaptureResult = InputTestEvidence.capture(name, device())
+
+    private suspend fun awaitActivityStage(
+        monitor: androidx.test.runner.lifecycle.ActivityLifecycleMonitor,
+        activity: Activity,
+        stage: Stage,
+        timeoutMessage: String
+    ) {
+        try {
+            withTimeout(15_000) {
+                while (monitor.getActivitiesInStage(stage).none { it === activity }) delay(50)
+            }
+        } catch (timeout: Exception) {
+            throw TestHarnessFailure(timeoutMessage, timeout)
+        }
     }
 
     private fun sha256(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it.toInt() and 0xff) }
 
     private data class MediaFixture(val uri: Uri, val sha256: String)
+
+    private class TestHarnessFailure(message: String, cause: Throwable? = null) : AssertionError(message) {
+        init {
+            if (cause != null) initCause(cause)
+        }
+    }
 }

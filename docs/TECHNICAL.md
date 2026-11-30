@@ -5,6 +5,7 @@
 > **详细实施架构合同：** [Yujian_FishIdf_Demo｜26KF 全流程识别架构与业务流程设计 V1.0](architecture/YUJIAN_26KF_RECOGNITION_ARCHITECTURE_V1_0.md)。目录、迁移映射、三模型流程、数据合同和 F1–F6 依赖以该合同为准；本文件保留高层技术摘要。
 >
 > **Hosted API36 环境合同：** [Hosted Android Environment Contract V1.0](HOSTED_ANDROID_ENVIRONMENT_CONTRACT_V1_0.md)。该合同冻结 Hosted Runner、F1 构建工具链、KVM 预检、API36 Emulator profile 与环境证据格式。
+> **F1 V1.3 Instrumentation 合同：** [F1 API36 Test Harness Reliability Closure V1.3](F1_V1_3_TEST_HARNESS_CLOSURE.md)。该合同定义测试私有证据存储、业务断言与证据 Gate 解耦、真实 Recent Apps 恢复和测试结果分类。
 
 ## 1. 设计原则
 
@@ -153,6 +154,14 @@ AI Orb 源 Main 的资源任务 sha256() 失败及离线视觉 Gate 失败尚未
 - 资源不足或设备不兼容
 
 模型资源应有明确的创建、复用和释放策略。不得通过吞掉异常或返回伪造成功结果掩盖问题。
+
+## 7.1 F1 Instrumentation 证据和生命周期
+
+- UI 截图与 Window Hierarchy 写入 AndroidTest APK 的私有缓存；Host 通过 `run-as com.yujian.fishidf.demo.test` 导出。不得依赖未验证的共享外部存储路径或增加宽泛存储权限。
+- Evidence 写入、设备端读取校验、ADB 导出和 Host SHA256 校验分别记录。Evidence 失败不得中断 Photo Picker、CameraX、EXIF 或权限业务断言；最终验收由独立 Evidence Gate 决定。
+- Activity 重建通过 ActivityScenario；后台恢复必须真实执行 Home → Recent Apps → 选择已有任务 → MainActivity RESUMED。禁止从后台进程直接 `startActivity` 伪造返回。
+- Owned capture 临时文件由交付它的加载任务负责清理。取消通知和 Job 完成回调是不同时间点，测试必须等待有界时间确认文件消失，再判断生产生命周期实现是否有缺陷。
+- API36 报告分别记录 `TEST_FAIL`、`TEST_HARNESS_FAIL`、`EVIDENCE_FAIL` 和 `DELIVERY_BLOCKED`；证据不全时总体不能 PASS。
 
 ## 8. 技术变更
 

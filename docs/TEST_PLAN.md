@@ -98,13 +98,15 @@ Codex 执行基础测试、模拟器测试、生成 APK 并提交证据；ChatGP
 
 交付审视按 [项目总规范 §7.3](PROJECT_RULES.md#73-chatgpt-五项交付审视门强制) 执行，并在对应 Issue 保留可检查的结论与证据。
 
-## 8. F1 V1.2 图片输入回归与执行边界
+## 8. F1 V1.3 图片输入、Instrumentation 证据和执行边界
 
-当前 F1 范围见 [F1 输入合同](F1_INPUT_CONTRACT.md)。Main push 的默认 CI 在 Exact-HEAD、JDK 21 和严格 Configuration Cache 下只执行 Unit Tests、Lint、主源码 Kotlin 编译和 Instrumentation Kotlin 源码编译。它上传必要的 JUnit 与 Lint 报告，不运行 Emulator、不生成 APK。
+当前图片输入行为见 [F1 输入合同](F1_INPUT_CONTRACT.md)，Instrumentation 可靠性与本轮验收门见 [F1 V1.3 Test Harness Closure](F1_V1_3_TEST_HARNESS_CLOSURE.md)。Main push 的默认 CI 在 Exact-HEAD、JDK 21 和严格 Configuration Cache 下执行 Unit Tests、Lint、主源码 Kotlin 编译和 Instrumentation Kotlin 源码编译。它上传必要的 JUnit 与 Lint 报告，不运行 Emulator、不生成 APK。
 
-Instrumentation 源码应覆盖真实 MediaStore JPEG/PNG 经系统 Photo Picker 返回、结果预览/尺寸/SHA/Generation ID、选图替换、空状态和已有照片取消；真实系统相机权限拒绝、相册可用、再次授权及 CameraX 预览取消。后续 API36 手动运行还需执行 EXIF 1–8 像素方向、PhotoLoader 身份与 SHA、图片损坏/大小限制、竞争加载、Activity 重建、后台恢复和 PhotoGeometry 坐标回归。测试方法不得用 `currentPackageName` 或固定 Picker 包名判定 Picker 成功。源码编译不能替代这些系统 UI 测试的运行证据。
+19 项 Instrumentation 必须保留并真实执行。Evidence Capture 写入测试 APK 私有缓存，逐项生成带状态、相对路径、大小、SHA256 和错误的 Manifest；业务断言不得因采集失败中断。Evidence Gate 独立检查截图 PNG、Window Hierarchy XML、设备端读回、`run-as` ADB 导出和 Host SHA256。Photo Picker JPEG/PNG 选择、权限弹窗、CameraX 预览/拍摄、Settings 和 EXIF 1–8 回归均需有对应系统 UI 证据。测试方法不得用 `currentPackageName` 或固定 Picker 包名判定 Picker 成功。源码编译不能替代这些系统 UI 测试的运行证据。
 
-API36 Instrumentation 与 APK 只保留在手动 `workflow_dispatch`，输入 `run_api36=false`、`build_apk=false` 为默认值。API36 Job 必须在 Emulator 启动后验证 boot、API、ADB 状态和系统信息；构建并执行同一 Debug APK，导出已安装 APK、JUnit XML、截图、Window Hierarchy、日志和设备信息。APK Job 不允许重新构建，只从 API36 Artifact 取出被测 APK，核对 Gradle 输出、已安装 APK、Artifact 传递 APK和最终 APK 的 SHA256，并验证签名。报告必须从真实 XML 计算用例总数、PASS、FAIL、ERROR、SKIPPED，并展示全部 19 个方法的真实结果。未触发对应 Job 时必须记为 `NOT RUN`。Issue #4 只有自动化检查全部通过后才加 `F1_V1_2_READY_FOR_HUMAN_QA`，保持 OPEN / `IN_REVIEW`，等待 HUAWEI CMS-AL20 / Android 16 人工验收。
+API36 Instrumentation 与 APK 只保留在手动 `workflow_dispatch`，输入 `run_api36=false`、`build_apk=false` 为默认值。API36 Job 必须在 Emulator 启动后验证 boot、API、ADB 状态和系统信息；构建并执行同一 Debug APK，导出已安装 APK、JUnit XML、截图、Window Hierarchy、Evidence Manifest、Logcat、存储路径 stdout/stderr/退出码和设备信息。APK Job 不允许重新构建，只从 API36 Artifact 取出被测 APK，核对 Gradle 输出、已安装 APK、Artifact 传递 APK和最终 APK 的 SHA256，并验证签名。报告必须从真实 XML 计算用例总数、PASS、FAIL、ERROR、SKIPPED，并展示全部 19 个方法的真实结果。报告分类为 `INFRA_BLOCKED`、`BUILD_FAIL`、`TEST_FAIL`、`TEST_HARNESS_FAIL`、`EVIDENCE_FAIL`、`DELIVERY_BLOCKED`，可并列记录多种来源并提供一个 Overall Classification。SDK revision 只比较 Host/API36 两边共同安装的组件；API36-only Emulator/System Image 单独列明。未触发对应 Job 时必须记为 `NOT RUN`。
+
+Activity recreation 与真正后台恢复分别验收。后台恢复要求 Home → Recent Apps → 选择已有应用任务 → 等待同一 MainActivity RESUMED，再检查照片状态和 `photoReady`。Reset 文件清理用有界等待检查 Job completion 后的最终状态；不得在断言前手工删除。每轮 Work 最多执行两次完整 API36 验证，第二次仅允许修复第一次明确定位的根因。验收全部通过后 Issue #4 保持 OPEN / `IN_REVIEW` 并加 `F1_V1_3_READY_FOR_HUMAN_QA`，等待 HUAWEI CMS-AL20 / Android 16 人工验收。
 
 ## 9. Hosted Android Environment V1.0
 

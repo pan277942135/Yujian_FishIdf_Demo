@@ -61,6 +61,32 @@ then
   adb logcat -d -v threadtime > delivery/api36/device/logcat.txt 2>/dev/null || true
   exit 1
 fi
+
+mkdir -p delivery/api36/instrumentation/storage-path-host
+capture_host_command() {
+  local name="$1"
+  shift
+  local base="delivery/api36/instrumentation/storage-path-host/$name"
+  printf '%s\n' "$*" > "$base.command.txt"
+  set +e
+  "$@" > "$base.stdout.txt" 2> "$base.stderr.txt"
+  local command_status=$?
+  set -e
+  printf '%s\n' "$command_status" > "$base.exit-code.txt"
+  printf 'HOST_DIAGNOSTIC name=%s exit=%s stdout=%s stderr=%s\n' \
+    "$name" "$command_status" "$base.stdout.txt" "$base.stderr.txt"
+  return 0
+}
+
+capture_host_command id adb shell id
+capture_host_command sdcard adb shell ls -ld /sdcard
+capture_host_command download adb shell ls -ld /sdcard/Download
+capture_host_command emulated-storage adb shell ls -ld /storage/emulated/0
+capture_host_command emulated-download adb shell ls -ld /storage/emulated/0/Download
+capture_host_command disk-free adb shell df -h /sdcard
+capture_host_command storage-mounts adb shell mount
+capture_host_command sdcard-readlink adb shell readlink -f /sdcard
+
 set +e
 ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:connectedDebugAndroidTest \
   --configuration-cache --configuration-cache-problems=fail \
@@ -105,15 +131,66 @@ while IFS= read -r installed_line; do
 done < delivery/api36/apk/installed-paths.txt
 find delivery/api36/apk -maxdepth 1 -name 'installed-*.apk' -type f -print0 | sort -z | xargs -0 -r sha256sum > delivery/api36/apk/installed-apks.sha256
 adb shell pm list instrumentation | tr -d '\r' > delivery/api36/instrumentation/installed-instrumentations.txt || true
-if adb pull /sdcard/Download/f1-evidence delivery/api36/instrumentation/ > delivery/api36/instrumentation/evidence-export.log 2>&1; then
-  if [ -d delivery/api36/instrumentation/f1-evidence ]; then
-    tar -cf delivery/api36/instrumentation/instrumentation-ui.tar -C delivery/api36/instrumentation/f1-evidence .
-  fi
+
+legacy_create_probe=$(cat <<'EOF'
+mkdir -pv /sdcard/Download/f1-evidence 2>&1
+mkdir_rc=$?
+test -d /sdcard/Download/f1-evidence
+test_rc=$?
+ls -ld /sdcard/Download/f1-evidence 2>&1
+printf "MKDIR_EXIT=%s TEST_EXIT=%s\n" "$mkdir_rc" "$test_rc"
+exit "$mkdir_rc"
+EOF
+)
+capture_host_command legacy-create-probe adb shell "$legacy_create_probe"
+find delivery/api36/instrumentation/storage-path-host -type f ! -name SHA256SUMS -print0 \
+  | sort -z | xargs -0 -r sha256sum \
+  > delivery/api36/instrumentation/storage-path-host/SHA256SUMS
+
+test_package=com.yujian.fishidf.demo.test
+export_root=delivery/api36/instrumentation/evidence-export
+mkdir -p "$export_root"
+printf '%s\n' "$test_package" > delivery/api36/instrumentation/evidence-test-package.txt
+set +e
+adb shell run-as "$test_package" ls -la cache/f1-evidence \
+  > delivery/api36/instrumentation/evidence-run-as-list.stdout.txt \
+  2> delivery/api36/instrumentation/evidence-run-as-list.stderr.txt
+run_as_list_status=$?
+printf '%s\n' "$run_as_list_status" > delivery/api36/instrumentation/evidence-run-as-list.exit-code.txt
+adb exec-out run-as "$test_package" tar -C cache/f1-evidence -cf - . \
+  > delivery/api36/instrumentation/instrumentation-ui.tar \
+  2> delivery/api36/instrumentation/evidence-export.stderr.txt
+export_status=$?
+printf '%s\n' "$export_status" > delivery/api36/instrumentation/evidence-export.exit-code.txt
+if [ "$export_status" -eq 0 ] && tar -tf delivery/api36/instrumentation/instrumentation-ui.tar \
+    > delivery/api36/instrumentation/evidence-export-tar-list.txt 2> delivery/api36/instrumentation/evidence-export-tar.stderr.txt; then
+  tar -xf delivery/api36/instrumentation/instrumentation-ui.tar -C "$export_root" \
+    > delivery/api36/instrumentation/evidence-extract.stdout.txt \
+    2> delivery/api36/instrumentation/evidence-extract.stderr.txt
+  extract_status=$?
 else
-  echo 'Could not pull shared Photo Picker and CameraX UI evidence.' >> delivery/api36/instrumentation/evidence-export.log
+  extract_status=1
 fi
+printf '%s\n' "$extract_status" > delivery/api36/instrumentation/evidence-extract.exit-code.txt
+set -e
+
+set +e
+python3 scripts/ci/verify-f1-evidence.py \
+  --root "$export_root" \
+  --archive delivery/api36/instrumentation/instrumentation-ui.tar \
+  --export-exit-code delivery/api36/instrumentation/evidence-export.exit-code.txt \
+  --list-exit-code delivery/api36/instrumentation/evidence-run-as-list.exit-code.txt \
+  --extract-exit-code delivery/api36/instrumentation/evidence-extract.exit-code.txt \
+  --source-sha "$GITHUB_SHA" \
+  --output delivery/api36/instrumentation/evidence-integrity.json \
+  --summary delivery/api36/instrumentation/evidence-integrity.md
+evidence_status=$?
+set -e
+printf '%s\n' "$evidence_status" > delivery/api36/instrumentation/evidence-integrity.exit-code.txt
+
 adb logcat -d -v threadtime > delivery/api36/device/logcat.txt || true
 if [ -d app/build/outputs/androidTest-results ]; then cp -R app/build/outputs/androidTest-results delivery/api36/instrumentation/; fi
 if [ -d app/build/reports/androidTests ]; then cp -R app/build/reports/androidTests delivery/api36/instrumentation/; fi
 printf '%s\n' "$gradle_status" > delivery/api36/gradle-exit-code.txt
+find delivery/api36 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > delivery/api36/SHA256SUMS
 exit "$gradle_status"

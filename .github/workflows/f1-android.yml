@@ -38,7 +38,15 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Validate hosted Android diagnostics script
-        run: bash -n scripts/ci/hosted-android-env.sh && bash -n scripts/ci/f1-api36-instrumentation.sh
+        run: |
+          set -euo pipefail
+          bash -n scripts/ci/hosted-android-env.sh
+          bash -n scripts/ci/f1-api36-instrumentation.sh
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          ast.parse(Path('scripts/ci/verify-f1-evidence.py').read_text())
+          PY
       - name: Capture host environment manifest
         run: bash scripts/ci/hosted-android-env.sh collect --phase host --output-dir delivery/environment
       - name: Confirm Kotlin compile tasks
@@ -214,6 +222,7 @@ jobs:
           }
           xmls = list(root.glob('instrumentation/**/TEST-*.xml'))
           results = {}
+          test_details = {}
           tests = failures = errors = skipped = 0
           for path in xmls:
               try: doc = ET.parse(path).getroot()
@@ -226,15 +235,29 @@ jobs:
                   elif case.find('skipped') is not None: status = 'SKIPPED'; skipped += 1
                   tests += 1
                   results[name] = status
-          screenshots = hierarchies = 0
+                  failure_element = case.find('failure')
+                  if failure_element is None: failure_element = case.find('error')
+                  if failure_element is not None:
+                      test_details[name] = (failure_element.attrib.get('message', '') + ' ' + (failure_element.text or '')).strip()
+          def read_json(path):
+              try: return json.loads(path.read_text())
+              except (OSError, json.JSONDecodeError): return {}
+          evidence_integrity = read_json(root/'instrumentation/evidence-integrity.json')
+          screenshots = evidence_integrity.get('screenshot_count', 0)
+          hierarchies = evidence_integrity.get('hierarchy_count', 0)
           archive = root / 'instrumentation/instrumentation-ui.tar'
           if archive.exists():
               try:
                   with tarfile.open(archive) as tf:
                       members = [m.name for m in tf.getmembers() if m.isfile()]
-                  screenshots = sum(n.endswith('.png') for n in members)
-                  hierarchies = sum(n.endswith('.xml') for n in members)
-              except tarfile.TarError: pass
+                  archive_screenshots = sum(n.endswith('.png') for n in members)
+                  archive_hierarchies = sum(n.endswith('.xml') for n in members)
+                  if archive_screenshots != screenshots or archive_hierarchies != hierarchies:
+                      evidence_integrity['evidence_integrity'] = 'FAIL'
+                      evidence_integrity.setdefault('failures', []).append('archive PNG/XML count does not match verified export')
+              except tarfile.TarError as error:
+                  evidence_integrity['evidence_integrity'] = 'FAIL'
+                  evidence_integrity.setdefault('failures', []).append(f'invalid evidence archive: {error}')
           def digest(path):
               h = hashlib.sha256()
               with path.open('rb') as f:
@@ -248,27 +271,75 @@ jobs:
           install_exit = (root/'apk/install-exit-code.txt').read_text().strip() if (root/'apk/install-exit-code.txt').exists() else None
           launch_exit = (root/'apk/launch-exit-code.txt').read_text().strip() if (root/'apk/launch-exit-code.txt').exists() else None
           missing = sorted(expected - results.keys())
-          def read_json(path):
-              try: return json.loads(path.read_text())
-              except (OSError, json.JSONDecodeError): return {}
           kvm_detail = read_json(environment_root/'kvm-diagnostic.json')
           accel_detail = read_json(environment_root/'emulator-accel-check.json')
           emulator_validation = read_json(environment_root/'emulator-validation.json')
           sdk_detail = read_json(environment_root/'sdk-install.json')
           api_sdk_manifest = read_json(environment_root/'sdk-manifest.json')
           host_sdk_manifest = read_json(root/'host/environment/sdk-manifest.json')
+          evidence_export_root = root/'instrumentation/evidence-export'
+          evidence_manifest = read_json(evidence_export_root/'evidence-manifest.json')
+          checkpoint_names = {item.get('checkpoint') for item in evidence_integrity.get('checkpoints', [])}
+          test_package = evidence_manifest.get('test_package')
+          lifecycle_trace = read_json(evidence_export_root/'lifecycle-events.json')
+          lifecycle_events = lifecycle_trace if isinstance(lifecycle_trace, list) else []
+          lifecycle_photo_trace = read_json(evidence_export_root/'lifecycle-photo-state.json')
+          lifecycle_photo_states = lifecycle_photo_trace if isinstance(lifecycle_photo_trace, list) else []
+          required_photo_states = {'before-recreation', 'after-recreation', 'after-background-resume'}
+          observed_photo_states = {item.get('checkpoint') for item in lifecycle_photo_states}
+          photo_identity_keys = ['generation_id', 'source_sha256', 'canonical_width', 'canonical_height',
+                                 'display_width', 'display_height', 'work_width', 'work_height']
+          photo_state_identity_stable = (required_photo_states <= observed_photo_states and
+              all(len({json.dumps(item.get(key), sort_keys=True) for item in lifecycle_photo_states
+                       if item.get('checkpoint') in required_photo_states}) == 1 for key in photo_identity_keys))
+          lifecycle_stages = [item.get('stage') for item in lifecycle_events]
+          lifecycle_test = 'loadedPhotoSurvivesActivityRecreationAndBackgroundReturn'
+          lifecycle_test_passed = results.get(lifecycle_test) == 'PASS'
+          lifecycle_report = {
+            'activity_recreation': 'PASS' if 'activity-recreated-photo-ready' in checkpoint_names else ('FAIL' if results.get(lifecycle_test) == 'FAIL' else 'NOT RUN'),
+            'background_resume': 'PASS' if lifecycle_test_passed and 'application-resumed-photo-ready' in checkpoint_names and 'STOPPED' in lifecycle_stages and lifecycle_stages.count('RESUMED') >= 2 else ('FAIL' if results.get(lifecycle_test) == 'FAIL' else 'NOT RUN'),
+            'reset_cleanup': 'PASS' if results.get('resetDuringLoadCancelsWorkAndDeletesOwnedCaptureFile') == 'PASS' else ('FAIL' if results.get('resetDuringLoadCancelsWorkAndDeletesOwnedCaptureFile') in ('FAIL', 'ERROR') else 'NOT RUN'),
+            'activity_instance_ids': sorted({item.get('instance_id') for item in lifecycle_events if item.get('instance_id') is not None}),
+            'lifecycle_event_count': len(lifecycle_events),
+            'lifecycle_events': lifecycle_events,
+            'photo_state_identity': 'PASS' if photo_state_identity_stable else 'FAIL',
+            'photo_states': lifecycle_photo_states,
+          }
+          host_storage_diagnostics = []
+          host_diagnostic_dir = root/'instrumentation/storage-path-host'
+          if host_diagnostic_dir.is_dir():
+              for command_file in sorted(host_diagnostic_dir.glob('*.command.txt')):
+                  name = command_file.name.removesuffix('.command.txt')
+                  base = host_diagnostic_dir/name
+                  def read_text(path):
+                      return path.read_text(errors='replace') if path.is_file() else None
+                  host_storage_diagnostics.append({
+                    'name': name,
+                    'command': read_text(base.with_suffix('.command.txt')),
+                    'stdout': read_text(base.with_suffix('.stdout.txt')),
+                    'stderr': read_text(base.with_suffix('.stderr.txt')),
+                    'exit_code': read_text(base.with_suffix('.exit-code.txt')),
+                  })
+          instrumentation_storage_diagnostics = evidence_manifest.get('storage_path_diagnostics', [])
           api_sdk_revisions = api_sdk_manifest.get('actual_revisions', {})
           host_sdk_revisions = host_sdk_manifest.get('actual_revisions', {})
+          common_sdk_packages = sorted(set(host_sdk_revisions) & set(api_sdk_revisions))
+          api36_only_packages = sorted(set(api_sdk_revisions) - set(host_sdk_revisions))
+          host_only_packages = sorted(set(host_sdk_revisions) - set(api_sdk_revisions))
           sdk_revision_changes = [
             {'package': key, 'host_revision': host_sdk_revisions.get(key), 'api36_revision': api_sdk_revisions.get(key)}
-            for key in sorted(set(host_sdk_revisions) | set(api_sdk_revisions))
+            for key in common_sdk_packages
             if host_sdk_revisions.get(key) != api_sdk_revisions.get(key)
           ]
           sdk_revision_delta = {
-            'status': 'HOST_SNAPSHOT_MISSING' if not host_sdk_revisions else ('REVISION_CHANGED_FROM_HOST' if sdk_revision_changes else 'UNCHANGED_FROM_HOST'),
+            'status': ('COMMON_COMPONENT_REVISION_CHANGED' if sdk_revision_changes else
+                       'API36_ONLY_COMPONENTS_PRESENT' if api36_only_packages else 'COMMON_COMPONENTS_UNCHANGED'),
             'host_revisions': host_sdk_revisions,
             'api36_revisions': api_sdk_revisions,
             'changes': sdk_revision_changes,
+            'common_packages_compared': common_sdk_packages,
+            'api36_only_packages': api36_only_packages,
+            'host_only_packages': host_only_packages,
           }
           report = {
             'source_sha': os.environ['GITHUB_SHA'],
@@ -290,7 +361,36 @@ jobs:
                        'abi': (root/'device/abi.txt').read_text().strip() if (root/'device/abi.txt').exists() else None,
                        'model': (root/'device/model.txt').read_text().strip() if (root/'device/model.txt').exists() else None,
                        'build_fingerprint': (root/'device/build-fingerprint.txt').read_text().strip() if (root/'device/build-fingerprint.txt').exists() else None},
-            'instrumentation': {'xml_files': len(xmls), 'tests': tests, 'passed': sum(v == 'PASS' for v in results.values()), 'failed': failures, 'errors': errors, 'skipped': skipped, 'expected_methods': len(expected), 'missing_methods': missing, 'method_results': results},
+            'instrumentation': {'xml_files': len(xmls), 'tests': tests, 'passed': sum(v == 'PASS' for v in results.values()), 'failed': failures, 'errors': errors, 'skipped': skipped, 'expected_methods': len(expected), 'missing_methods': missing, 'method_results': results, 'failure_details': test_details},
+            'business_tests': {
+              'total': tests,
+              'passed': sum(value == 'PASS' for value in results.values()),
+              'failed': sum(value in ('FAIL', 'ERROR') and 'TEST_HARNESS_FAIL' not in test_details.get(name, '') for name, value in results.items()),
+              'harness_failed': [name for name, detail in test_details.items() if 'TEST_HARNESS_FAIL' in detail],
+              'errors': errors,
+              'skipped': skipped,
+              'not_run': len(missing),
+              'missing_methods': missing,
+            },
+            'lifecycle': lifecycle_report,
+            'evidence': {
+              'write': evidence_integrity.get('evidence_write', 'FAIL'),
+              'device_read': evidence_integrity.get('evidence_device_read', 'FAIL'),
+              'export': evidence_integrity.get('evidence_export', 'FAIL'),
+              'integrity': evidence_integrity.get('evidence_integrity', 'FAIL'),
+              'checkpoint_count': evidence_integrity.get('checkpoint_count', 0),
+              'expected_checkpoint_count': evidence_integrity.get('expected_checkpoint_count', 0),
+              'missing_checkpoints': evidence_integrity.get('missing_checkpoints', []),
+              'screenshots': screenshots,
+              'window_hierarchy_xml': hierarchies,
+              'exported_file_count': evidence_integrity.get('exported_file_count', 0),
+              'exported_total_bytes': evidence_integrity.get('exported_total_bytes', 0),
+              'archive_size_bytes': evidence_integrity.get('archive_size_bytes'),
+              'archive_sha256': evidence_integrity.get('archive_sha256'),
+              'failures': evidence_integrity.get('failures', []),
+              'storage_path': {'host': host_storage_diagnostics, 'instrumentation': instrumentation_storage_diagnostics},
+              'integrity_report': evidence_integrity,
+            },
             'picker_camera_ui_evidence': {'archive_present': archive.is_file(), 'screenshots': screenshots, 'window_hierarchy_xml': hierarchies},
             'apk_sha256': apk_hashes, 'installed_apks': installed_apks,
             'tested_apk_reinstall_exit_code': install_exit,
@@ -302,36 +402,70 @@ jobs:
           gradle_log = root/'gradle-api36.log'
           gradle_text = gradle_log.read_text(errors='replace') if gradle_log.is_file() else ''
           gradle_exit = (root/'gradle-exit-code.txt').read_text().strip() if (root/'gradle-exit-code.txt').exists() else None
-          if report['kvm_check'] != 'success' or not report['hosted_environment']['kvm_access_pass'] or report['sdk_install'] != 'success':
-              failure_class = 'INFRA_BLOCKED'
-          elif report['hosted_environment']['emulator_accel_check_classification'] != 'EMULATOR_ACCEL_CHECK_PASSED':
-              failure_class = 'EMULATOR_ACCEL_CHECK_FAILED'
-          elif report['hosted_environment']['emulator_validation_classification'] != 'EMULATOR_PROFILE_VALIDATED':
-              failure_class = 'EMULATOR_PROFILE_MISMATCH'
-          elif report['device']['api_level'] != '36' or report['device']['abi'] != 'x86_64' or (report['emulator_job'] != 'success' and gradle_exit is None and not gradle_log.is_file()):
-              failure_class = 'INFRA_BLOCKED'
-          elif gradle_exit not in (None, '0') and (failures or errors or 'There were failing tests' in gradle_text):
-              failure_class = 'TEST_FAIL'
-          elif gradle_exit not in (None, '0') or 'BUILD FAILED' in gradle_text:
-              failure_class = 'BUILD_FAIL'
-          elif report['emulator_job'] != 'success':
-              failure_class = 'INFRA_BLOCKED'
-          elif not sha_match or install_exit != '0' or launch_exit != '0':
-              failure_class = 'DELIVERY_BLOCKED'
-          elif screenshots == 0 or hierarchies == 0 or not report['host_reports_present']:
-              failure_class = 'DELIVERY_BLOCKED'
-          elif failures or errors or skipped or missing:
-              failure_class = 'TEST_FAIL'
-          else:
-              failure_class = None
-          api_ok = report['kvm_check'] == 'success' and report['sdk_install'] == 'success' and report['hosted_environment']['kvm_access_pass'] and report['hosted_environment']['emulator_validation_classification'] == 'EMULATOR_PROFILE_VALIDATED' and report['hosted_environment']['emulator_accel_check_classification'] == 'EMULATOR_ACCEL_CHECK_PASSED' and report['emulator_job'] == 'success' and report['device']['api_level'] == '36' and report['device']['abi'] == 'x86_64' and tests == 19 and failures == errors == skipped == 0 and not missing and all(v == 'PASS' for v in results.values()) and screenshots > 0 and hierarchies > 0 and sha_match and install_exit == '0' and launch_exit == '0' and report['host_reports_present']
-          report['acceptance'] = 'PASS' if api_ok else 'FAIL'
+          failure_categories = []
+          infrastructure_failed = (report['kvm_check'] != 'success' or
+                                    not report['hosted_environment']['kvm_access_pass'] or
+                                    report['sdk_install'] != 'success' or
+                                    report['hosted_environment']['emulator_accel_check_classification'] != 'EMULATOR_ACCEL_CHECK_PASSED' or
+                                    report['hosted_environment']['emulator_validation_classification'] != 'EMULATOR_PROFILE_VALIDATED' or
+                                    report['device']['api_level'] != '36' or report['device']['abi'] != 'x86_64' or
+                                    (report['emulator_job'] != 'success' and gradle_exit is None and not gradle_log.is_file()))
+          if infrastructure_failed:
+              failure_categories.append('INFRA_BLOCKED')
+          if gradle_exit not in (None, '0') and not (failures or errors) and ('BUILD FAILED' in gradle_text or tests == 0):
+              failure_categories.append('BUILD_FAIL')
+          harness_failures = report['business_tests']['harness_failed']
+          if harness_failures or tests != len(expected) or missing or skipped:
+              failure_categories.append('TEST_HARNESS_FAIL')
+          business_failure_names = [name for name, status in results.items()
+                                    if status in ('FAIL', 'ERROR') and 'TEST_HARNESS_FAIL' not in test_details.get(name, '')]
+          if business_failure_names:
+              failure_categories.append('TEST_FAIL')
+          evidence_ok = (report['evidence']['write'] == 'PASS' and
+                         report['evidence']['device_read'] == 'PASS' and
+                         report['evidence']['export'] == 'PASS' and
+                         report['evidence']['integrity'] == 'PASS' and
+                         not report['evidence']['missing_checkpoints'] and
+                         screenshots > 0 and hierarchies > 0)
+          if not evidence_ok:
+              failure_categories.append('EVIDENCE_FAIL')
+          delivery_ok = sha_match and install_exit == '0' and launch_exit == '0' and report['host_reports_present']
+          if not delivery_ok:
+              failure_categories.append('DELIVERY_BLOCKED')
+          lifecycle_ok = all(lifecycle_report[key] == 'PASS' for key in ('activity_recreation', 'background_resume', 'reset_cleanup', 'photo_state_identity'))
+          if not lifecycle_ok and not any(item in failure_categories for item in ('TEST_FAIL', 'TEST_HARNESS_FAIL')):
+              failure_categories.append('TEST_HARNESS_FAIL')
+          if report['emulator_job'] != 'success' and not failure_categories:
+              failure_categories.append('TEST_HARNESS_FAIL')
+          priority = ['INFRA_BLOCKED', 'BUILD_FAIL', 'TEST_FAIL', 'TEST_HARNESS_FAIL', 'EVIDENCE_FAIL', 'DELIVERY_BLOCKED']
+          failure_class = next((item for item in priority if item in failure_categories), None)
+          api_ok = (not failure_categories and report['kvm_check'] == 'success' and
+                    report['sdk_install'] == 'success' and report['hosted_environment']['kvm_access_pass'] and
+                    report['hosted_environment']['emulator_validation_classification'] == 'EMULATOR_PROFILE_VALIDATED' and
+                    report['hosted_environment']['emulator_accel_check_classification'] == 'EMULATOR_ACCEL_CHECK_PASSED' and
+                    report['emulator_job'] == 'success' and report['device']['api_level'] == '36' and
+                    report['device']['abi'] == 'x86_64' and tests == 19 and failures == errors == skipped == 0 and
+                    not missing and all(value == 'PASS' for value in results.values()) and evidence_ok and
+                    lifecycle_ok and delivery_ok)
+          report['failure_categories'] = failure_categories
+          report['overall_classification'] = 'PASS' if api_ok else failure_class
           report['failure_classification'] = failure_class
+          report['acceptance'] = ('PASS' if api_ok else
+                                  'FAIL' if 'TEST_FAIL' in failure_categories else 'BLOCKED')
           (root/'api36-test-report.json').write_text(json.dumps(report, indent=2) + '\n')
-          lines = ['# F1 V1.2 API36 Runtime Acceptance', '', f"- Source SHA: `{report['source_sha']}`", f"- Exact-HEAD run: {report['run_url']}", f"- Acceptance: **{report['acceptance']}**", f"- Device: API {report['device']['api_level']}, {report['device']['abi']}, {report['device']['model']}", f"- Instrumentation: {tests}/19 actual test cases; {failures} failures, {errors} errors, {skipped} skipped", '', '| Instrumentation method | Result |', '|---|---|']
+          if archive.exists():
+              (root/'instrumentation/evidence-integrity.json').write_text(json.dumps(evidence_integrity, indent=2) + '\n')
+          lines = ['# F1 V1.3 API36 Test Harness Reliability Acceptance', '', f"- Source SHA: `{report['source_sha']}`", f"- Exact-HEAD run: {report['run_url']}", f"- Acceptance: **{report['acceptance']}**", f"- Overall classification: **{report['overall_classification']}**", f"- Failure categories: `{json.dumps(failure_categories)}`", f"- Device: API {report['device']['api_level']}, {report['device']['abi']}, {report['device']['model']}", f"- Instrumentation: {tests}/19 actual test cases; {failures} failures, {errors} errors, {skipped} skipped", '', '| Instrumentation method | Result |', '|---|---|']
           lines += [f'| `{name}` | {results.get(name, "NOT RUN")} |' for name in sorted(expected)]
-          lines += ['', f'- Screenshots: {screenshots}; window hierarchy dumps: {hierarchies}', f'- APK hashes: `{json.dumps(apk_hashes, sort_keys=True)}`', f'- All installed APK files: `{json.dumps(installed_apks, sort_keys=True)}`', f'- Installed split APK count (excluding base): {report["installed_split_count"]}', f'- Gradle output APK equals emulator-installed base APK: {sha_match}', f'- Tested APK reinstall / launch exit codes: `{install_exit}` / `{launch_exit}`', f'- KVM check: {report["kvm_check"]} / `{report["hosted_environment"]["kvm_classification"]}`; SDK install: {report["sdk_install"]}', f'- SDK revision delta vs Host: `{report["hosted_environment"]["sdk_revision_delta_vs_host"]["status"]}`; changes `{json.dumps(sdk_revision_changes, sort_keys=True)}`', f'- Emulator profile: `{report["hosted_environment"]["emulator_validation_classification"]}`; acceleration: `{report["hosted_environment"]["emulator_accel_check_classification"]}` (exit {report["hosted_environment"]["emulator_accel_check_exit_code"]}); selected profile: `{report["hosted_environment"]["selected_profile_id"]}`', f'- Failure classification: {failure_class or "none"}', '- See `device/`, `instrumentation/`, and `apk/` for raw evidence.']
+          lines += ['', '## Independent gates', '', f"- Business tests: {report['business_tests']['passed']} PASS, {report['business_tests']['failed']} FAIL, {len(harness_failures)} harness failure(s), {report['business_tests']['not_run']} NOT RUN", f"- Evidence Write / Device Read / Export / Integrity: {report['evidence']['write']} / {report['evidence']['device_read']} / {report['evidence']['export']} / {report['evidence']['integrity']}", f"- Evidence files: {report['evidence']['exported_file_count']} files, {report['evidence']['exported_total_bytes']} bytes; screenshots={screenshots}, hierarchy={hierarchies}; archive SHA256={report['evidence']['archive_sha256']}", f"- Lifecycle: Activity Recreation={lifecycle_report['activity_recreation']}, Home→Recent Apps→Resume={lifecycle_report['background_resume']}, Reset cleanup={lifecycle_report['reset_cleanup']}, Photo identity={lifecycle_report['photo_state_identity']}", f"- APK Gradle/installed SHA match={sha_match}; reinstall/launch exits={install_exit}/{launch_exit}", f"- KVM={report['hosted_environment']['kvm_classification']}; acceleration={report['hosted_environment']['emulator_accel_check_classification']}; common SDK revisions={sdk_revision_delta['status']}; API36-only components={sdk_revision_delta['api36_only_packages']}", '', '## Failure details', '']
+          lines += [f"- `{name}`: {detail[:1200]}" for name, detail in sorted(test_details.items())] or ['- None']
+          lines += ['', '- See `device/`, `instrumentation/`, `apk/`, and evidence-integrity report for raw evidence.']
           (root/'api36-test-report.md').write_text('\n'.join(lines) + '\n')
+          digest_lines = []
+          for path in sorted(root.rglob('*')):
+              if path.is_file() and path.name != 'SHA256SUMS':
+                  digest_lines.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(root).as_posix()}")
+          (root/'SHA256SUMS').write_text('\n'.join(digest_lines) + '\n')
           if os.environ.get('GITHUB_OUTPUT'):
               with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f"acceptance={'true' if api_ok else 'false'}\n")
           sys.exit(0 if api_ok else 1)
@@ -399,6 +533,9 @@ jobs:
           wc -c delivery/final/Yujian-F1-V1.2-debug.apk > delivery/final/apk-size.txt
           cp delivery/api36/api36-test-report.md delivery/final/
           cp delivery/api36/api36-test-report.json delivery/final/
+          cp delivery/api36/SHA256SUMS delivery/final/api36-evidence-SHA256SUMS
+          cp delivery/api36/instrumentation/evidence-integrity.md delivery/final/
+          cp delivery/api36/instrumentation/evidence-integrity.json delivery/final/
           cp delivery/host/host-test-report.md delivery/final/
           cp delivery/api36/device/api36-environment.txt delivery/final/api36-environment.txt
           cp delivery/api36/api36-test-report.md delivery/final/test-report.md
@@ -416,10 +553,15 @@ jobs:
           cp delivery/api36/gradle-api36.log delivery/final/ 2>/dev/null || true
           cp delivery/api36/device/logcat.txt delivery/final/ 2>/dev/null || true
           mkdir -p delivery/final/junit delivery/final/instrumentation delivery/final/screenshots delivery/final/logs
+          mkdir -p delivery/final/evidence
           cp -R delivery/api36/host/junit/unit delivery/final/junit/host 2>/dev/null || true
           find delivery/api36/instrumentation -type f -name 'TEST-*.xml' -exec cp --parents {} delivery/final/junit/api36 \; 2>/dev/null || true
           cp -R delivery/api36/instrumentation/androidTest-results delivery/final/instrumentation/ 2>/dev/null || true
           cp -R delivery/api36/instrumentation/androidTests delivery/final/instrumentation/ 2>/dev/null || true
+          cp delivery/api36/instrumentation/instrumentation-ui.tar delivery/final/evidence/ 2>/dev/null || true
+          cp -R delivery/api36/instrumentation/evidence-export delivery/final/evidence/ 2>/dev/null || true
+          cp -R delivery/api36/instrumentation/storage-path-host delivery/final/evidence/ 2>/dev/null || true
+          cp delivery/api36/instrumentation/evidence-export.* delivery/final/evidence/ 2>/dev/null || true
           mkdir -p delivery/final/lint
           cp delivery/api36/host/lint/lint-results-debug.html delivery/final/lint/ 2>/dev/null || true
           cp delivery/api36/host/lint/lint-results-debug.txt delivery/final/lint/ 2>/dev/null || true
@@ -478,15 +620,23 @@ jobs:
           retention-days: 90
 
   update_issue:
-    name: Record successful automated acceptance on Issue 4
-    if: github.event_name == 'workflow_dispatch' && inputs.run_api36 && inputs.build_apk && needs.apk.result == 'success'
-    needs: [api36, apk]
+    name: Record API36 acceptance outcome on Issue 4
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.run_api36
+    needs: [host, api36, apk]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       issues: write
     steps:
+      - name: Download API36 report for a blocked outcome
+        if: always() && needs.api36.result != 'skipped'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: f1-api36-tested-output
+          path: ${{ runner.temp }}/api36-outcome
       - name: Set Issue 4 to human review and attach evidence links
+        if: needs.api36.result == 'success' && needs.apk.result == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -496,14 +646,107 @@ jobs:
           set -euo pipefail
           state=$(gh issue view 4 --repo "$GH_REPO" --json state --jq .state)
           if [ "$state" = CLOSED ]; then gh issue reopen 4 --repo "$GH_REPO"; fi
-          gh label create F1_V1_2_READY_FOR_HUMAN_QA --repo "$GH_REPO" --color 0E8A16 --description 'API36 automated acceptance passed; waiting for Huawei device validation' --force
-          gh issue edit 4 --repo "$GH_REPO" --add-label F1_V1_2_READY_FOR_HUMAN_QA
-          cat > "$RUNNER_TEMP/issue-comment.md" <<EOF
-          F1 V1.2 automated acceptance passed on exact Main commit \`$SOURCE_SHA\`.
+          gh label create F1_V1_3_READY_FOR_HUMAN_QA --repo "$GH_REPO" --color 0E8A16 --description 'F1 V1.3 API36 harness, evidence, and tested-binary acceptance passed; waiting for Huawei device validation' --force
+          gh issue edit 4 --repo "$GH_REPO" --add-label F1_V1_3_READY_FOR_HUMAN_QA
+          gh issue view 4 --repo "$GH_REPO" --json body --jq .body > "$RUNNER_TEMP/issue4-body.md"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          path = Path(os.environ['RUNNER_TEMP']) / 'issue4-body.md'
+          body = path.read_text()
+          marker = '## 目标\n'
+          if marker not in body:
+              raise SystemExit('Issue #4 body marker missing; refusing to replace its history')
+          rest = body[body.index(marker):]
+          run = os.environ['RUN_URL']
+          sha = os.environ['SOURCE_SHA']
+          header = f'''## Status
+          `IN_REVIEW`
 
-          - API36 runtime, all 19 Instrumentation cases, and tested-binary parity passed.
-          - Final APK and evidence artifact: $RUN_URL (Artifacts tab: \`Yujian-F1-V1.2-debug\`).
+          - Stage A — Hosted Android environment: `PASS`
+          - Stage B — F1 V1.3 API36 harness, evidence, and Tested-Binary delivery: `PASS`
+          - Human validation: `WAITING_FOR_HUMAN_DEVICE_VALIDATION`
+
+          ## Current execution note
+          Automated acceptance passed on exact Main `{sha}`. Exact-HEAD run: {run}. The API36 report and `f1-api36-tested-output` evidence artifact include 19/19 Instrumentation results, independent evidence integrity gates, Host and Instrumentation storage-path diagnostics, lifecycle traces, and tested-binary parity. The final APK is available in artifact `Yujian-F1-V1.2-debug`; signature verification passed. Issue #4 remains OPEN for HUAWEI CMS-AL20 / Android 16 manual validation.
+
+          '''
+          path.write_text(header + rest)
+          PY
+          gh issue edit 4 --repo "$GH_REPO" --body-file "$RUNNER_TEMP/issue4-body.md"
+          cat > "$RUNNER_TEMP/issue-comment.md" <<EOF
+          F1 V1.3 automated acceptance passed on exact Main commit \`$SOURCE_SHA\`.
+
+          - API36 runtime and all 19 Instrumentation cases passed; evidence write, device validation, export, and Host integrity gates passed.
+          - Home → Recent Apps → Resume, Activity Recreation, and owned-file cleanup passed.
+          - Gradle APK, emulator-installed APK, API36 Artifact APK, and final APK SHA256 values match.
+          - Final APK: $RUN_URL (Artifacts tab: \`Yujian-F1-V1.2-debug\`).
           - Hosted runner, KVM, SDK, Emulator, and runtime evidence: artifact \`f1-hosted-android-environment\` in the same run.
           - Status remains \`IN_REVIEW\`; waiting for manual HUAWEI CMS-AL20 / Android 16 validation.
           EOF
+          gh issue comment 4 --repo "$GH_REPO" --body-file "$RUNNER_TEMP/issue-comment.md"
+      - name: Keep Issue 4 open and record blocked acceptance
+        if: needs.host.result != 'success' || needs.api36.result != 'success' || needs.apk.result != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SOURCE_SHA: ${{ github.sha }}
+          HOST_RESULT: ${{ needs.host.result }}
+          API36_RESULT: ${{ needs.api36.result }}
+          APK_RESULT: ${{ needs.apk.result }}
+          API36_REPORT: ${{ runner.temp }}/api36-outcome/api36-test-report.json
+        run: |
+          set -euo pipefail
+          state=$(gh issue view 4 --repo "$GH_REPO" --json state --jq .state)
+          if [ "$state" = CLOSED ]; then gh issue reopen 4 --repo "$GH_REPO"; fi
+          gh issue edit 4 --repo "$GH_REPO" --remove-label F1_V1_3_READY_FOR_HUMAN_QA 2>/dev/null || true
+          gh issue view 4 --repo "$GH_REPO" --json body --jq .body > "$RUNNER_TEMP/issue4-body.md"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report_path = Path(os.environ['API36_REPORT'])
+          report = {}
+          if report_path.is_file():
+              try: report = json.loads(report_path.read_text())
+              except (OSError, json.JSONDecodeError): pass
+          category = report.get('overall_classification')
+          if not category:
+              if os.environ['HOST_RESULT'] != 'success': category = 'BUILD_FAIL'
+              elif os.environ['API36_RESULT'] == 'success' and os.environ['APK_RESULT'] != 'success': category = 'DELIVERY_BLOCKED'
+              else: category = 'TEST_HARNESS_FAIL'
+          path = Path(os.environ['RUNNER_TEMP']) / 'issue4-body.md'
+          body = path.read_text()
+          marker = '## 目标\n'
+          if marker not in body:
+              raise SystemExit('Issue #4 body marker missing; refusing to replace its history')
+          rest = body[body.index(marker):]
+          run = os.environ['RUN_URL']
+          sha = os.environ['SOURCE_SHA']
+          header = f'''## Status
+          `BLOCKED`
+
+          - Stage A — Hosted Android environment and Host CI: `{os.environ['HOST_RESULT']}`
+          - Stage B — F1 V1.3 API36 acceptance: `{os.environ['API36_RESULT']}`
+          - Tested-Binary delivery: `{os.environ['APK_RESULT']}`
+          - Overall classification: `{category}`
+
+          ## Current execution note
+          F1 V1.3 automated acceptance is blocked on exact Main `{sha}`. Exact-HEAD run: {run}. The run artifact contains the API36 report and available raw environment, instrumentation, lifecycle, storage, and evidence diagnostics. Issue #4 remains OPEN; no human-QA-ready label was applied.
+
+          '''
+          path.write_text(header + rest)
+          Path(os.environ['RUNNER_TEMP'], 'issue-comment.md').write_text(
+              f'''F1 V1.3 automated acceptance is BLOCKED on exact Main commit `{sha}`.
+
+          - Host CI: `{os.environ['HOST_RESULT']}`
+          - API36 job: `{os.environ['API36_RESULT']}`
+          - Tested-Binary delivery job: `{os.environ['APK_RESULT']}`
+          - Overall classification: `{category}`
+          - Run and available diagnostics: {run}
+          - Issue #4 remains OPEN; no QA READY label was applied.
+          '''
+          )
+          PY
+          gh issue edit 4 --repo "$GH_REPO" --body-file "$RUNNER_TEMP/issue4-body.md"
           gh issue comment 4 --repo "$GH_REPO" --body-file "$RUNNER_TEMP/issue-comment.md"
