@@ -100,6 +100,57 @@ Exact-HEAD Run [46330018634](https://github.com/pan277942135/Yujian_FishIdf_Demo
 
 旧共享路径的 Host ADB 原始探测以 `uid=2000(shell)` 执行并成功创建目录：`mkdir_rc=0`、`test_rc=0`，stdout/stderr 与退出码随 Run Artifact 保存。Instrumentation Shell 的同类探测因测试类未初始化而未运行，所以旧 `UiDevice.executeShellCommand()` 空输出的底层原因尚未确认。Run 1 报告将 `initializationError` 错分为 `TEST_FAIL`；第二次尝试前已将 runner 初始化错误归类为 `TEST_HARNESS_FAIL`。最小代码修复是在该测试方法尾部明确返回 `Unit`，让 JUnit 看到 `void` 方法签名。
 
+### Run 2（本轮最后一次 API36 验证）
+
+- 测试实现 SHA：`c08dbe2b8e8825050b6aea847336b05e82662eae`。
+- Exact-HEAD Host CI：[Run #463309](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46330903806)，成功；Unit Tests 10/10、Lint、主 Kotlin 编译、Instrumentation Kotlin 编译均 PASS。
+- API36：[Run #463310](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46331073175)，失败；设备为 Android 16 / API 36 / x86_64 `sdk_gphone64_x86_64`，KVM、SDK 安装、AVD profile 和 Emulator acceleration 预检通过。
+- 生成的报告分类：`overall=TEST_FAIL`，`failure_categories=[TEST_HARNESS_FAIL, TEST_FAIL, EVIDENCE_FAIL]`。Report Builder 的步骤以 exit 1 结束是其按验收门拒绝非 PASS 结果；它已写出 JSON/Markdown，不是 Python 构建器异常。
+
+真实 JUnit XML 记录 12 项实际执行、7 PASS、5 FAIL、0 ERROR、0 SKIPPED；另有 7 项 NOT RUN，之后 instrumentation process 崩溃。19 项结果：
+
+| Instrumentation 方法 | Run #463310 结果 |
+|---|---|
+| `allExifOrientationsNormalizeRealJpegPixelsAndRetainEncodedSha` | NOT RUN |
+| `cameraPermissionDenialKeepsGalleryAvailableAndAllowsRetry` | NOT RUN |
+| `cameraStartupAppOpFailureReturnsToGalleryAndCanRecover` | NOT RUN |
+| `cancellingSecondPickerKeepsThePreviouslyLoadedPhoto` | FAIL：选图返回后 Compose hierarchy 不存在 |
+| `corruptUnsupportedAndOverLimitImagesFailAndCleanStagingFiles` | PASS |
+| `displayAndWorkSizesPreserveAspectAndMapTheSameSourceCoordinates` | PASS |
+| `excessivePixelBoundsFailBeforeDecodeAndCleanStagingFile` | NOT RUN |
+| `homeAndPickerCancel` | PASS |
+| `instrumentationTargetContainsExactGradleSourceSha` | NOT RUN |
+| `loadedPhotoSurvivesActivityRecreationAndBackgroundReturn` | FAIL / `TEST_HARNESS_FAIL`：Lifecycle monitor 被从非主线程查询；后台恢复未获证明 |
+| `missingExifOrientationKeepsNormalPixelOrder` | PASS |
+| `newerPhotoWinsWhenOlderLoadReturnsAnErrorLate` | NOT RUN |
+| `newerPhotoWinsWhenOlderSuccessfulResultReturnsLate` | PASS |
+| `permanentlyDeniedCameraPermissionOpensSettingsAndReturnsReady` | FAIL：JUnit failure 无错误文本，根因未定 |
+| `photoPickerSelectsRealJpegThenPngAndReplacesContentIdentity` | FAIL：选图返回后 Compose hierarchy 不存在 |
+| `realCameraCaptureAndReset` | FAIL：找不到 `cameraState=CAMERA_READY` 节点 |
+| `realDecodeAndExif` | NOT RUN |
+| `resetDuringLoadCancelsWorkAndDeletesOwnedCaptureFile` | PASS |
+| `unreadableUriShowsAnErrorAndAValidPhotoRecovers` | PASS |
+
+#### Evidence 根因与原始诊断
+
+Host ADB 诊断记录 UID `2000(shell)`、`/sdcard -> /storage/emulated/0`，挂载为 `/dev/fuse`，空间约 5.8 GB、可用 4.9 GB。Host Shell 创建 `/sdcard/Download/f1-evidence` 成功，`mkdir_rc=0`、`test_rc=0`。所以 Run #463310 没有 Host Shell 对该路径的权限拒绝证据。
+
+当前私有 Evidence 写入位置由 `InstrumentationRegistry.getInstrumentation().context.cacheDir` 决定，属于 `com.yujian.fishidf.demo.test`。CI 在 `:app:connectedDebugAndroidTest` 返回后才调用 `run-as` 导出。Logcat 于 `00:53:14.165` 记录目标 app 正在 instrumentation 时失败；随后 PackageManager 于 `00:53:25.045` 以 `deletePackageX` 停止并删除测试包。导出时 `run-as` stderr 为 `unknown package: com.yujian.fishidf.demo.test`，目录查询 exit 1；`adb exec-out` 虽回报 exit 0，输出实际只有 54 bytes 错误文本，无法解析为 tar，Host 解包 exit 1。该错误文件 SHA256：`acda0d2b80c77a203cae70e923df7f105837ac32365ccfac85e46bbba96a29d3`。
+
+因此，**本轮 run-as Evidence 导出根因已确认是导出时机晚于测试包清理**。不过 Evidence Manifest 未能导出，所以 instrumentation 内部实际截图/Hierarchy 写入状态与 Instrumentation Shell 的旧 `/sdcard/Download` 探测结果仍未知；旧 `UiDevice.executeShellCommand()` 的原始失败根因只得到部分确认。Overall 状态应视为 `ROOT_CAUSE_PARTIALLY_CONFIRMED`。Evidence Gate 报告为 Write / Device Read / Export / Integrity 全部 FAIL，23 个检查点均未导出，截图 0、Window Hierarchy XML 0；不能据此断言设备端写入本身失败。
+
+GitHub Artifact [f1-api36-tested-output](https://github.com/pan277942135/Yujian_FishIdf_Demo/actions/runs/46331073175/artifacts/15338650084) 报告大小 22,598,214 bytes，包含 122 个文件；`SHA256SUMS` 中 119 个条目已全部通过校验。它包含真实 JUnit XML、Logcat、设备/工具链信息、Host 存储探测和导出错误原文，但不含成功导出的截图、Hierarchy 或 Evidence Manifest。
+
+#### APK、Lifecycle 与遗留报告缺陷
+
+Run #463310 的 Gradle 输出 APK 与模拟器安装的 base APK 均为 11,065,361 bytes，SHA256 相同：`c4bbf81497f9dca02e53b6df629c0006103b22af62b4b1af22575b4d967edfed`；安装和启动 exit code 均为 0。由于 19/19 与 Evidence 门未通过，Delivery Job 按门禁跳过，没有四方 SHA256、最终签名验证或最终 APK 下载入口。Artifact 内的 APK 仅为诊断产物，不是交付 APK。
+
+Reset owned capture 文件清理有直接 JUnit PASS。Activity recreation 与真正后台恢复所在测试在 Home 后查询状态时抛出 `IllegalStateException: Querying activity state off main thread is not allowed`；该失败是测试 Harness 缺陷，不能解释为照片丢失，且 recreation 的独立检查结果未保存。Photo Picker 与 CameraX 相关的失败仅证明对应 UI 断言未满足，尚不足以单独定性为生产代码缺陷。
+
+此外，报告把 Host revision 为 null 的 `emulator` 和 `google_apis_api_36_x86_64` 组件计入 common package 比较，并输出 `api36_only_packages=[]`。原始 manifest 显示这些仅在 API36 环境安装；SDK 比较器结果不符合本合同的 API36-only 规则，需作为后续报告修复项审视。本轮不再修改代码或派发第三次 API36 验证。
+
+最小后续修复建议（未实施，等待独立审视）：把 Evidence 写到仍保留安装的目标 Debug APK 私有目录并通过目标包 `run-as` 导出，或在测试 APK 被卸载之前完成导出；同时显式保留远程 `run-as` 退出码并校验 tar 格式。后台 stage 查询需切回主线程或改用生命周期回调。先修订测试/报告实现并重新审查后，再另行决定是否启动新的 API36 工作。
+
 ## 7. Tested-Binary 与 Issue
 
 仅当 Host CI、19/19 Instrumentation、Evidence、Lifecycle 全部通过时，APK Delivery Job 才能运行。Delivery 不得重新构建 APK。Gradle 输出、模拟器安装 APK、API36 Artifact APK、最终 APK 四方 SHA256 必须相同；`apksigner verify --verbose --print-certs` 必须通过。最终 Artifact 名称为 `Yujian-F1-V1.2-debug`，文件名为 `Yujian-F1-V1.2-debug.apk`。
